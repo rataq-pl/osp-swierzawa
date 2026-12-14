@@ -15,11 +15,11 @@
             $link = '<a href="'.$link.'" target="_blank" class="theme-btn theme-bg">ZOBACZ FILM</a>';
             $tresc = $cz1.'<br />'.$link.'<br />'.$cz2;
         }
-            $tresc = str_replace('<img', '<img data-featherlight="image"', $tresc);
+            $tresc = str_replace('<img', '<img loading="lazy" decoding="async" data-featherlight="image"', \App\Support\Miniatura::wTresci($tresc, 1200));
     @endphp
     <section>
         <div class="gap black-layer opc8 overlap144">
-            <div class="fixed-bg2" style="background-image: url(/upload/blog/cars-burning-scaled.jpg); background-attachment:fixed;"></div>
+            <div class="fixed-bg2" style="background-image: url(/miniatury/1920/upload/blog/cars-burning-scaled.jpg.webp); background-attachment:fixed;"></div>
             <div class="container">
                 <div class="pg-tp-wrp">
                     <h1 itemprop="headline">{{$tytul}}</h1>
@@ -50,7 +50,7 @@
                         <div class="col-md-12 col-sm-12 col-lg-12">
                             <div class="blog-detail">
                                 <div class="event-detail-img brd-rd5">
-                                    <img src="{{$q -> zdjecie}}" alt="{{$q -> tytul}} - OSP Świerzawa" itemprop="image" style="width:100%;">
+                                    <img src="{{\App\Support\Miniatura::url($q -> zdjecie, 1200)}}" alt="{{$q -> tytul}} - OSP Świerzawa" itemprop="image" style="width:100%;">
                                 </div>
                                 <div class="blog-detail-inf">
                                     <h3 class="title" style="padding-top:2%;">{{$q -> tytul}}</h3>

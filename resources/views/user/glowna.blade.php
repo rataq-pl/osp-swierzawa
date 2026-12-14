@@ -5,7 +5,7 @@
         <div class="featured-area-wrap text-center">
             <div class="featured-car owl-carousel">
                 @foreach ($slider as $q)
-                    <div class="featured-item" style="background-image: url({{$q->zdjecie}});">
+                    <div class="featured-item" style="background-image: url({{\App\Support\Miniatura::url($q->zdjecie, 1920)}});">
                         <div class="featured-cap">
                             <span>{{$q->tytul}}</span>
                             <h2>{{$q->tytul}}</h2>
@@ -103,7 +103,7 @@
                     @foreach ($kampanie as $q)
                     <div class="camp-bx">
                         <div class="camp-thmb">
-                            <a href="/b/{{$q->url}}" title="{{$q->tytul}}" itemprop="url"><img src="{{$q->zdjecie}}" alt="{{$q->tytul}} - OSP Świerzawa" itemprop="image" loading="lazy" width="350" height="250"></a>
+                            <a href="/b/{{$q->url}}" title="{{$q->tytul}}" itemprop="url"><img src="{{\App\Support\Miniatura::url($q->zdjecie, 700)}}" alt="{{$q->tytul}} - OSP Świerzawa" itemprop="image" loading="lazy" decoding="async" width="350" height="250"></a>
                             <div class="camp-inf">
                                 <h5 itemprop="headline"><a href="/b/{{$q->url}}" title="{{$q->tytul}}" itemprop="url">{{$q->tytul}}</a></h5>
                             </div>
@@ -122,10 +122,12 @@
 <section>
     <div class="gap theme-bg-layer opc9 hlf-parallax">
         @if (!empty($ostatnieWideo->miniatura))
-            <div class="fixed-bg" style="background-image: url({{$ostatnieWideo->miniatura}});"></div>
+            <div class="fixed-bg" style="background-image: url({{\App\Support\Miniatura::url($ostatnieWideo->miniatura, 1200)}});"></div>
+        @elseif ($ostatnieWideo && ($plakat = \App\Support\Miniatura::plakatWideo($ostatnieWideo->url_video)))
+            <div class="fixed-bg" style="background-image: url({{$plakat}});"></div>
         @elseif ($ostatnieWideo)
             <div class="fixed-bg vdo-sec-bg">
-                <video src="{{$ostatnieWideo->url_video}}#t=1" preload="metadata" muted playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+                <video src="{{$ostatnieWideo->url_video}}#t=1" preload="none" muted playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
             </div>
         @endif
         <div class="sec-tl text-center">
@@ -138,9 +140,11 @@
                 <div class="vdo-bx">
                     <div class="vdo-thmb">
                         @if (!empty($film->miniatura))
-                            <img src="{{$film->miniatura}}" alt="{{$film->tytul}}" itemprop="image" loading="lazy" width="300" height="200">
+                            <img src="{{\App\Support\Miniatura::url($film->miniatura, 400)}}" alt="{{$film->tytul}}" itemprop="image" loading="lazy" decoding="async" width="300" height="200">
+                        @elseif ($plakat = \App\Support\Miniatura::plakatWideo($film->url_video))
+                            <img src="{{$plakat}}" alt="{{$film->tytul}}" itemprop="image" loading="lazy" decoding="async" width="300" height="200">
                         @else
-                            <video src="{{$film->url_video}}#t=1" preload="metadata" muted playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+                            <video src="{{$film->url_video}}#t=1" preload="none" muted playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
                         @endif
                     </div>
                     <a href="{{$film->url_video}}" data-fancybox="gallery" title="{{$film->tytul}}" itemprop="url"><i class="flaticon-play-button"></i></a>
@@ -170,7 +174,7 @@
                                 @endphp
                                 <div class="col-md-6 col-sm-6 col-lg-6">
                                     <div class="blg-bx">
-                                        <div class="blg-thmb"><a href="/b/{{$q->url}}" title="" itemprop="url"><img src="{{$q->zdjecie}}" alt="{{$q->tytul}} - OSP Świerzawa" itemprop="image" loading="lazy" width="250" height="180"></a></div>
+                                        <div class="blg-thmb"><a href="/b/{{$q->url}}" title="" itemprop="url"><img src="{{\App\Support\Miniatura::url($q->zdjecie, 400)}}" alt="{{$q->tytul}} - OSP Świerzawa" itemprop="image" loading="lazy" decoding="async" width="250" height="180"></a></div>
                                         <div class="blg-inf">
                                             <h6 itemprop="headline"><a href="/b/{{$q->url}}" title="" itemprop="url">{{$q->tytul}}</a></h6>
                                             <ul class="pst-mta">
@@ -262,7 +266,7 @@
                     <div class="col-md-4 col-sm-6 col-lg-4">
                         <div class="tm-bx">
                             <div class="tm-thmb">
-                                <a href="/konkurs/{{$q->url}}" title="{{$q->tytul}}" itemprop="url"><img src="{{$q->zdjecie}}" alt="{{$q->tytul}} - testy wiedzy z OSP Świerzawa" itemprop="image" loading="lazy" width="300" height="200"></a>
+                                <a href="/konkurs/{{$q->url}}" title="{{$q->tytul}}" itemprop="url"><img src="{{\App\Support\Miniatura::url($q->zdjecie, 700)}}" alt="{{$q->tytul}} - testy wiedzy z OSP Świerzawa" itemprop="image" loading="lazy" width="300" height="200"></a>
                             </div>
                             <div class="tm-inf nauka-inf">
                                 <h5 itemprop="headline"><a href="/konkurs/{{$q->url}}" title="" itemprop="url">{{$q->tytul}}</a></h5>

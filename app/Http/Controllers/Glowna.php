@@ -254,7 +254,12 @@ class Glowna extends Controller
         $id = config('services.ospanel.id');
         $klucz = config('services.ospanel.key');
 
-        // null (błąd API) nie zostaje w cache - spróbujemy ponownie przy kolejnym wejściu
+        // null (błąd API) nie zostaje w cache, ale przez 10 min nie odpytujemy API ponownie,
+        // żeby niedziałający OSPanel (timeout 2x5 s) nie spowalniał każdego wejścia na stronę główną
+        $kluczBledu = 'statystyki-ospanel-blad-'.$rok;
+        if (\Cache::has($kluczBledu)) {
+            return ['lista' => [], 'podpis' => ''];
+        }
         $wynik = \Cache::remember('statystyki-ospanel-rok-'.$rok.'-'.md5($token.$id), 3600, function () use ($rok, $url, $token, $id, $klucz) {
             $proby = [];
             if($token){
@@ -290,6 +295,9 @@ class Glowna extends Controller
             return null;
         });
 
+        if (!$wynik) {
+            \Cache::put($kluczBledu, true, 600);
+        }
         $lista = [];
         $podpis = '';
         if($wynik){

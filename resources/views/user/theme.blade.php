@@ -2,7 +2,9 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightslider/1.1.6/css/lightslider.css" integrity="sha512-+1GzNJIJQ0SwHimHEEDQ0jbyQuglxEdmQmKsu8KI7QkMPAnyDrL9TAnVyLPEttcTxlnLVzaQgxv2FpLCLtli0A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="Oficjalna strona internetowa - OSP Swierzawa" />
     <meta name="keywords" content="" />
@@ -17,20 +19,16 @@
     <link rel="stylesheet" href="/assets/css/featherlight.css">
     <link rel="stylesheet" href="/assets/css/featherlight.gallery.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
+    <link rel="shortcut icon" type="image/png" href="/assets/images/favicon-64.png"/>
     <link rel="stylesheet" href="/assets/css/colors/color.css" title="color" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-40869548-3"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'UA-40869548-3');
-    </script>
     <script src="/assets/js/jquery.min.js"></script>
 
+    {{-- reCAPTCHA (~400 KB JS) tylko tam, gdzie jest formularz --}}
+    @if (request()->is('kontakt'))
     {!! Lunaweb\RecaptchaV3\Facades\RecaptchaV3::initJs() !!}
+    @endif
 </head>
 <style>
     #zamknijOkno{
@@ -343,6 +341,10 @@
             <div></div>
         </div>
     </div>
+    <script>
+        // Preloader znika po zbudowaniu strony (DOMContentLoaded), a nie dopiero po pobraniu wszystkich zdjęć i filmów
+        $(function(){ $('.preloader').fadeOut(200); });
+    </script>
 
     <main>
         <header class="stick">
@@ -468,7 +470,7 @@
                                                 @endphp
                                                 @foreach ($sql as $q)
                                                 <div class="ltst-nws-bx">
-                                                    <a href="/konkurs/{{$q->url}}" title="" itemprop="url"><img src="{{$q->zdjecie}}" alt="{{$q->tytul}}" itemprop="image" loading="lazy"></a>
+                                                    <a href="/konkurs/{{$q->url}}" title="" itemprop="url"><img src="{{\App\Support\Miniatura::url($q->zdjecie, 400)}}" alt="{{$q->tytul}}" itemprop="image" loading="lazy" decoding="async"></a>
                                                     <div class="ltst-nws-inf">
                                                         <h6 itemprop="headline"><a href="/konkurs/{{$q->url}}" title="" itemprop="url">{{$q->tytul}}</a></h6>
                                                         <span><a href="/konkurs/{{$q->url}}" title="" itemprop="url">{{$q->opis}}</a></span>
@@ -527,7 +529,7 @@
     <div id="naborModal" role="dialog" aria-modal="true" aria-labelledby="naborModalTytul">
         <div class="nabor-okno">
             <button type="button" class="nabor-zamknij" aria-label="Zamknij">&times;</button>
-            <a href="/b/dolacz-do-osp-swierzawa-zostan-strazakiem-ratownikiem"><img src="/upload/wgrane/nabor-ratownikow-osp-2027.jpg?v=2" alt="Strażacy ratownicy gaszą pożar budynku – dołącz do OSP Świerzawa" width="1536" height="1024" loading="lazy"></a>
+            <a href="/b/dolacz-do-osp-swierzawa-zostan-strazakiem-ratownikiem"><img src="/miniatury/1200/upload/wgrane/nabor-ratownikow-osp-2027.jpg.webp" alt="Strażacy ratownicy gaszą pożar budynku – dołącz do OSP Świerzawa" width="1536" height="1024" loading="lazy"></a>
             <div class="nabor-tresc">
                 <h3 id="naborModalTytul">Zostań <span class="theme-clr">strażakiem ratownikiem</span> OSP Świerzawa!</h3>
                 <p>Szkolenie podstawowe strażaka ratownika OSP: <strong>29.01 – 14.03.2027</strong> w KP PSP Złotoryja.</p>

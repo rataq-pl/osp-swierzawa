@@ -32,7 +32,7 @@
 
         }
 
-            $tresc = str_replace('<img', '<img data-featherlight="image"', $tresc);
+            $tresc = str_replace('<img', '<img loading="lazy" decoding="async" data-featherlight="image"', \App\Support\Miniatura::wTresci($tresc, 1200));
 
     @endphp
 
@@ -40,7 +40,7 @@
 
         <div class="gap black-layer opc8 overlap144">
 
-            <div class="fixed-bg2" style="background-image: url(/upload/blog/cars-burning-scaled.jpg); background-attachment:fixed;"></div>
+            <div class="fixed-bg2" style="background-image: url(/miniatury/1920/upload/blog/cars-burning-scaled.jpg.webp); background-attachment:fixed;"></div>
 
             <div class="container">
 
@@ -102,7 +102,7 @@
 
                                 <div class="event-detail-img brd-rd5">
 
-                                    <img src="{{$q->zdjecie}}" alt="{{$q->tytul}} - OSP Swieriawa" itemprop="image" style="width:100%;" loading="lazy">
+                                    <img src="{{\App\Support\Miniatura::url($q->zdjecie, 1200)}}" alt="{{$q->tytul}} - OSP Swieriawa" itemprop="image" style="width:100%;">
 
                                 </div>
 
@@ -174,7 +174,7 @@
 
                                             <li>
 
-                                                <img src="{{$fota->url}}" class="col-md-12" loading="lazy"/>
+                                                <img src="{{\App\Support\Miniatura::url($fota->url, 1200)}}" class="col-md-12" loading="lazy" decoding="async"/>
 
                                             </li>
 
@@ -185,6 +185,7 @@
                                 </div>
 
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightslider/1.1.6/css/lightslider.css" integrity="sha512-+1GzNJIJQ0SwHimHEEDQ0jbyQuglxEdmQmKsu8KI7QkMPAnyDrL9TAnVyLPEttcTxlnLVzaQgxv2FpLCLtli0A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lightslider/1.1.6/js/lightslider.js" integrity="sha512-sww7U197vVXpRSffZdqfpqDU2SNoFvINLX4mXt1D6ZecxkhwcHmLj3QcL2cJ/aCxrTkUcaAa6EGmPK3Nfitygw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
 
@@ -264,7 +265,7 @@
 
                                         <div class="blg-bx">
 
-                                            <div class="blg-thmb"><a href="/b/{{$item->url}}" title="{{$item->zdjecie}}" itemprop="url"><img src="{{$item->zdjecie}}" alt="{{$item->tytul}} - OSP Swieriawa" itemprop="image" style="width:100%;" loading="lazy"></a></div>
+                                            <div class="blg-thmb"><a href="/b/{{$item->url}}" title="{{$item->zdjecie}}" itemprop="url"><img src="{{\App\Support\Miniatura::url($item->zdjecie, 400)}}" alt="{{$item->tytul}} - OSP Swieriawa" itemprop="image" style="width:100%;" loading="lazy" decoding="async"></a></div>
 
                                             <div class="blg-inf">
 
@@ -306,7 +307,7 @@
 
                                         <div class="blg-bx">
 
-                                            <div class="blg-thmb"><a href="/konkurs/{{$item->url}}" title="{{$item->zdjecie}}" itemprop="url"><img src="{{$item->zdjecie}}" alt="{{$item->tytul}} - OSP Swieriawa" itemprop="image" style="width:100%;" loading="lazy"></a></div>
+                                            <div class="blg-thmb"><a href="/konkurs/{{$item->url}}" title="{{$item->zdjecie}}" itemprop="url"><img src="{{\App\Support\Miniatura::url($item->zdjecie, 400)}}" alt="{{$item->tytul}} - OSP Swieriawa" itemprop="image" style="width:100%;" loading="lazy" decoding="async"></a></div>
 
                                             <div class="blg-inf">
 

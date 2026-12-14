@@ -2,7 +2,7 @@
 @section('tresci')
         <section>
             <div class="gap black-layer opc8 overlap144">
-                <div class="fixed-bg2" style="background-image: url(/upload/blog/cars-burning-scaled.jpg); background-attachment:fixed;"></div>
+                <div class="fixed-bg2" style="background-image: url(/miniatury/1920/upload/blog/cars-burning-scaled.jpg.webp); background-attachment:fixed;"></div>
                 <div class="container">
                     <div class="pg-tp-wrp">
                         <h1 itemprop="headline">{{$co}}</h1>
@@ -26,7 +26,7 @@
                                 @endphp
                             <div class="col-md-4 col-sm-6 col-lg-4 wpisBlog">
                                 <div class="blg-bx">
-                                    <div class="blg-thmb" style="height: 250px; background:url({{$wpis->zdjecie}}) no-repeat; background-size:cover;" loading="lazy"></div>
+                                    <div class="blg-thmb" style="height: 250px; background:url({{\App\Support\Miniatura::url($wpis->zdjecie, 700)}}) no-repeat; background-size:cover;" loading="lazy"></div>
                                     <div class="blg-inf">
                                         <h6 itemprop="headline"><a href="/b/{{$wpis -> url}}" title="{{$wpis -> tytul}}" itemprop="url">{{$wpis -> tytul}}</a></h6>
                                         <ul class="pst-mta">

@@ -2,7 +2,7 @@
 @section('tresci')
     <section>
         <div class="gap black-layer opc8 overlap144">
-            <div class="fixed-bg2" style="background-image: url(/upload/blog/cars-burning-scaled.jpg); background-attachment:fixed;"></div>
+            <div class="fixed-bg2" style="background-image: url(/miniatury/1920/upload/blog/cars-burning-scaled.jpg.webp); background-attachment:fixed;"></div>
             <div class="container">
                 <div class="pg-tp-wrp">
                     <h1 itemprop="headline">{{$tytul}}</h1>

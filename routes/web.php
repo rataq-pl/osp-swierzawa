@@ -8,6 +8,7 @@ use App\Http\Controllers\Blog;
 use App\Http\Controllers\Kontakt;
 use App\Http\Controllers\Konkursy;
 use App\Http\Controllers\Harnas;
+use App\Http\Controllers\Miniatury;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -18,6 +19,10 @@ use App\Http\Controllers\Harnas;
 | contains the "web" middleware group. Now create something great!
 |
 */
+
+Route::get('miniatury/{szerokosc}/{sciezka}', [Miniatury::class, 'pokaz'])
+    ->whereNumber('szerokosc')->where('sciezka', '.+')
+    ->withoutMiddleware([\Illuminate\Session\Middleware\StartSession::class, \Illuminate\View\Middleware\ShareErrorsFromSession::class, \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class, \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class, \Illuminate\Cookie\Middleware\EncryptCookies::class, \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class]);
 
 Route::get('/', [Glowna::class, 'generuj'])->name('glowna');
 Route::get('/sitemap', [Glowna::class, 'sitemap']);

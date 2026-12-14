@@ -527,15 +527,14 @@
     <div id="naborModal" role="dialog" aria-modal="true" aria-labelledby="naborModalTytul">
         <div class="nabor-okno">
             <button type="button" class="nabor-zamknij" aria-label="Zamknij">&times;</button>
-            <a href="/b/dolacz-do-osp-swierzawa-zostan-strazakiem-ratownikiem"><img src="/upload/wgrane/nabor-ratownikow-osp-2027.jpg" alt="Strażacy OSP Świerzawa przed remizą – dołącz do nas" width="1536" height="1024" loading="lazy"></a>
+            <a href="/b/dolacz-do-osp-swierzawa-zostan-strazakiem-ratownikiem"><img src="/upload/wgrane/nabor-ratownikow-osp-2027.jpg?v=2" alt="Strażacy ratownicy gaszą pożar budynku – dołącz do OSP Świerzawa" width="1536" height="1024" loading="lazy"></a>
             <div class="nabor-tresc">
                 <h3 id="naborModalTytul">Zostań <span class="theme-clr">strażakiem ratownikiem</span> OSP Świerzawa!</h3>
                 <p>Szkolenie podstawowe strażaka ratownika OSP: <strong>29.01 – 14.03.2027</strong> w KP PSP Złotoryja.</p>
                 <p>Masz 18 lat (lub 16–18 lat w MDP) i chcesz pomagać? Odezwij się do nas – pomożemy w formalnościach.</p>
-                <span class="nabor-termin">Zgłoś się do 4 stycznia 2027 r.</span>
+                <span class="nabor-termin">Zgłoś się już dziś!</span>
                 <div class="nabor-przyciski">
                     <a href="/b/dolacz-do-osp-swierzawa-zostan-strazakiem-ratownikiem" class="btn btn-danger text-white">Szczegóły naboru</a>
-                    <a href="tel:757135338" class="btn btn-dark text-white">Zadzwoń: 75 713 53 38</a>
                 </div>
             </div>
         </div>

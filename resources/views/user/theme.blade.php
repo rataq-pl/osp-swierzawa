@@ -510,6 +510,56 @@
     </a>
     --}}
 
+    @if (now('Europe/Warsaw')->lte(\Carbon\Carbon::parse('2027-01-04 23:59:59', 'Europe/Warsaw')) && !request()->is('b/dolacz-do-osp-swierzawa-zostan-strazakiem-ratownikiem'))
+    <style>
+        #naborModal{position:fixed;inset:0;z-index:99998;display:none;align-items:center;justify-content:center;padding:15px;background:rgba(0,0,0,.65);}
+        #naborModal.otwarty{display:flex;}
+        #naborModal .nabor-okno{position:relative;background:#fff;max-width:640px;width:100%;max-height:92vh;overflow-y:auto;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.4);}
+        #naborModal .nabor-okno img{display:block;width:100%;height:auto;}
+        #naborModal .nabor-tresc{padding:22px 26px 26px;text-align:center;}
+        #naborModal .nabor-tresc h3{margin:0 0 10px;font-size:24px;line-height:1.25;}
+        #naborModal .nabor-tresc p{margin:0 0 8px;font-size:15px;line-height:1.5;color:#333;}
+        #naborModal .nabor-termin{display:inline-block;margin:6px 0 16px;padding:6px 12px;background:#c1121f;color:#fff;font-weight:700;border-radius:4px;font-size:14px;}
+        #naborModal .nabor-przyciski a{display:inline-block;margin:4px;}
+        #naborModal .nabor-zamknij{position:absolute;top:8px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:22px;line-height:36px;cursor:pointer;}
+        @media (max-width:576px){#naborModal .nabor-tresc{padding:16px;} #naborModal .nabor-tresc h3{font-size:20px;}}
+    </style>
+    <div id="naborModal" role="dialog" aria-modal="true" aria-labelledby="naborModalTytul">
+        <div class="nabor-okno">
+            <button type="button" class="nabor-zamknij" aria-label="Zamknij">&times;</button>
+            <a href="/b/dolacz-do-osp-swierzawa-zostan-strazakiem-ratownikiem"><img src="/upload/wgrane/nabor-ratownikow-osp-2027.jpg" alt="Strażacy OSP Świerzawa przed remizą – dołącz do nas" width="1536" height="1024" loading="lazy"></a>
+            <div class="nabor-tresc">
+                <h3 id="naborModalTytul">Zostań <span class="theme-clr">strażakiem ratownikiem</span> OSP Świerzawa!</h3>
+                <p>Szkolenie podstawowe strażaka ratownika OSP: <strong>29.01 – 14.03.2027</strong> w KP PSP Złotoryja.</p>
+                <p>Masz 18 lat (lub 16–18 lat w MDP) i chcesz pomagać? Odezwij się do nas – pomożemy w formalnościach.</p>
+                <span class="nabor-termin">Zgłoś się do 4 stycznia 2027 r.</span>
+                <div class="nabor-przyciski">
+                    <a href="/b/dolacz-do-osp-swierzawa-zostan-strazakiem-ratownikiem" class="btn btn-danger text-white">Szczegóły naboru</a>
+                    <a href="tel:757135338" class="btn btn-dark text-white">Zadzwoń: 75 713 53 38</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function(){
+            var KLUCZ = 'naborModal2027Zamkniety';
+            var modal = document.getElementById('naborModal');
+            try {
+                var zamkniety = localStorage.getItem(KLUCZ);
+                if (zamkniety && Date.now() - parseInt(zamkniety, 10) < 24 * 60 * 60 * 1000) return;
+            } catch (e) {}
+            function zamknij(){
+                modal.classList.remove('otwarty');
+                try { localStorage.setItem(KLUCZ, String(Date.now())); } catch (e) {}
+            }
+            modal.querySelector('.nabor-zamknij').addEventListener('click', zamknij);
+            modal.addEventListener('click', function(e){ if (e.target === modal) zamknij(); });
+            document.addEventListener('keydown', function(e){ if (e.key === 'Escape') zamknij(); });
+            setTimeout(function(){ modal.classList.add('otwarty'); }, 1500);
+        })();
+    </script>
+    @endif
+
     <script src="/assets/js/bootstrap.min.js"></script>
     <script src="/assets/js/bootstrap-select.min.js"></script>
     <script src="/assets/js/downCount.js"></script>

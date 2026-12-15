@@ -32,7 +32,7 @@
 
         }
 
-            $tresc = str_replace('<img', '<img loading="lazy" decoding="async" data-featherlight="image"', \App\Support\Miniatura::wTresci($tresc, 1200));
+            $tresc = str_replace('<img', '<img loading="lazy" decoding="async"', \App\Support\Miniatura::wTresci($tresc, 1200));
 
     @endphp
 

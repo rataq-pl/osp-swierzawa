@@ -621,6 +621,13 @@
     <script src="/assets/js/featherlight.gallery.js"></script>
 
     <script>
+        // Lightbox: featherlight rozpoznaje zdjęcia po rozszerzeniu - dopisujemy .webp (miniatury), inaczej pokazuje plik jako tekst
+        if ($.featherlight) {
+            $.featherlight.contentFilters.image.regex = /\.(png|jpe?g|gif|tiff?|bmp|svg|webp)(\?\S*)?$/i;
+        }
+        function duzaWersja(src) {
+            return (src || '').replace('/miniatury/400/', '/miniatury/1920/').replace('/miniatury/700/', '/miniatury/1920/').replace('/miniatury/1200/', '/miniatury/1920/');
+        }
         // Treść wpisów/podstron: zdjęcia otwierają się w podglądzie, linki zewnętrzne w nowej karcie
         $('#trescWpisu a').each(function () {
             if (this.hostname && this.hostname !== location.hostname) {
@@ -628,11 +635,12 @@
                 this.rel = 'noopener';
             }
         });
-        $('#trescWpisu').on('click', 'a', function (e) {
-            // zdjęcia mają data-featherlight="image" i same otwierają podgląd - link nie może przy tym przeładować strony
-            if ($(this).find('img[data-featherlight]').length && !$(this).hasClass('justLink')) {
-                e.preventDefault();
-            }
+        $('#trescWpisu img').css('cursor', 'zoom-in').on('click', function (e) {
+            var link = $(this).closest('a');
+            // obrazek-link do innej strony (np. baner) zostawiamy jako zwykły link
+            if (link.length && !/\.(png|jpe?g|gif|webp)(\?\S*)?$/i.test(link.attr('href') || '')) return;
+            e.preventDefault();
+            $.featherlight(duzaWersja(this.currentSrc || this.src), {type: 'image'});
         });
 
         $('#close_popup').on('click', function() {

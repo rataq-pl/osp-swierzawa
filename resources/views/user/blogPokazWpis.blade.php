@@ -75,6 +75,11 @@
                         {!! $tresc !!}
                     </div>
 
+                    @if ($q->url === \App\Http\Controllers\Zgloszenia::WPIS)
+                        @include('user.partials.formularzNaboru')
+                        <script src="/js/nabor.js?v={{ filemtime(public_path('js/nabor.js')) }}" defer></script>
+                    @endif
+
                     @if (count($zdjecia) > 0)
                         <h2 style="font-size:22px;margin:40px 0 0;">Galeria zdjęć</h2>
                         <div class="osp-galeria" data-featherlight-gallery data-featherlight-filter="a">

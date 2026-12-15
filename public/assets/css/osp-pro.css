@@ -307,6 +307,19 @@ nav > div > ul ul{border-radius:0 0 10px 10px;overflow:hidden;box-shadow:0 18px 
 .osp-zgoda input{flex:0 0 auto;width:18px !important;height:18px !important;margin-top:2px;accent-color:var(--osp-red);}
 .osp-zgoda a{color:var(--osp-red);text-decoration:underline;}
 .osp-zgoda.osp-blad{background:#fff0f0;outline:1px solid var(--osp-red);}
+/* Formularz zgłoszeniowy naboru (pod wpisem „Dołącz do OSP”) */
+.osp-nabor-formularz{margin:44px 0 0;border-top:4px solid var(--osp-red);scroll-margin-top:24px;}
+.osp-nabor-etykieta{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;font-family:montserrat, sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--osp-red);}
+fieldset.osp-pole{margin:0;padding:0;border:0;min-width:0;}
+fieldset.osp-pole legend{margin:0 0 7px;font-family:montserrat, sans-serif;font-size:13.5px;font-weight:600;color:var(--osp-ink);}
+.osp-wybor{display:grid;gap:8px;}
+.osp-wybor-2{grid-template-columns:1fr 1fr;}
+@media (max-width: 640px){.osp-wybor-2{grid-template-columns:1fr;}}
+.osp-wybor label,.osp-wybor-pojedynczy{display:flex !important;align-items:center;gap:12px;margin:0;padding:12px 15px;border:1px solid #d6dade;border-radius:8px;background:#fff;font-family:inherit !important;font-size:15px !important;font-weight:400 !important;color:var(--osp-text) !important;cursor:pointer;}
+.osp-wybor label:has(input:checked),.osp-wybor-pojedynczy:has(input:checked){border-color:var(--osp-red);background:#fff6f6;}
+.osp-wybor input,.osp-wybor-pojedynczy input{flex:none;width:18px !important;height:18px !important;margin:0;padding:0;accent-color:var(--osp-red);}
+.osp-zgoda-dopisek{display:block;margin-top:6px;color:var(--osp-muted);font-size:13px;}
+.osp-pole-ukryte{position:absolute !important;left:-10000px;width:1px;height:1px;overflow:hidden;}
 .osp-formularz-stopka{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;}
 .osp-formularz-stopka small{color:var(--osp-muted);font-size:13px;}
 .osp-alert{grid-column:1 / -1;padding:18px 22px;border-radius:var(--osp-radius);background:#ecf8f0;border:1px solid #bfe5cc;}

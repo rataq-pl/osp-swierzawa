@@ -79,6 +79,10 @@
       <li class="nav-item dropdown">
         <a class="nav-link" href="/admin/dokumenty">Dokumenty <span class="sr-only">Główna</span></a>
       </li>
+      <li class="nav-item">
+        @php $noweZgloszenia = \App\Http\Controllers\Zgloszenia::nowych(); @endphp
+        <a class="nav-link" href="/admin/zgloszenia">Zgłoszenia @if ($noweZgloszenia)<span class="badge badge-danger">{{ $noweZgloszenia }}</span>@endif</a>
+      </li>
       <li class="nav-item dropdown">
         <a class="nav-link" href="/admin/sponsorzy">Sponsorzy</a>
       </li>

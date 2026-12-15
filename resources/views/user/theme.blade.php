@@ -537,7 +537,8 @@
                 <p>Masz 18 lat (lub 16–18 lat w MDP) i chcesz pomagać? Odezwij się do nas – pomożemy w formalnościach.</p>
                 <span class="nabor-termin">Zgłoś się już dziś!</span>
                 <div class="nabor-przyciski">
-                    <a href="/b/dolacz-do-osp-swierzawa-zostan-strazakiem-ratownikiem" class="btn btn-danger text-white">Szczegóły naboru</a>
+                    <a href="/b/dolacz-do-osp-swierzawa-zostan-strazakiem-ratownikiem#zgloszenie" class="btn btn-danger text-white">Wypełnij zgłoszenie</a>
+                    <a href="/b/dolacz-do-osp-swierzawa-zostan-strazakiem-ratownikiem" class="btn btn-outline-secondary">Szczegóły naboru</a>
                 </div>
             </div>
         </div>

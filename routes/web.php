@@ -45,6 +45,7 @@ Route::get('dzialania-ratownicze', [Blog::class, 'dzialaniaRatownicze']);
 Route::get('jakosc-powietrza', [Glowna::class, 'jakoscPowietrza']);
 Route::get('kontakt', [Glowna::class, 'kontakt']);
 Route::post('kontakt', [Glowna::class, 'kontaktPOST']);
+Route::post('dolacz', [\App\Http\Controllers\Zgloszenia::class, 'zapisz'])->middleware('throttle:5,10');
 Route::get('dokumenty', [Glowna::class, 'dokumenty']);
 Route::get('polityka-prywatnosci', [Glowna::class, 'politykaPrywatnosci']);
 Route::get('wysylkaWynikow', [Glowna::class, 'wysylkaWynikow']);
@@ -114,6 +115,12 @@ Route::middleware(['auth'])->group(function(){
     Route::get('admin/administratorzy/dodaj', [Admin::class, 'administratorzyDodaj']);
     Route::post('admin/administratorzy/dodaj', [Admin::class, 'administratorzyDodajPOST']);
     Route::post('admin/administratorzy/usun/{id}', [Admin::class, 'administratorzyUsun']);
+
+    // Zgłoszenia z formularza „Dołącz do nas”
+    Route::get('admin/zgloszenia', [\App\Http\Controllers\Zgloszenia::class, 'lista']);
+    Route::get('admin/zgloszenia/{id}', [\App\Http\Controllers\Zgloszenia::class, 'pokaz'])->whereNumber('id');
+    Route::post('admin/zgloszenia/{id}', [\App\Http\Controllers\Zgloszenia::class, 'aktualizuj'])->whereNumber('id');
+    Route::post('admin/zgloszenia/{id}/usun', [\App\Http\Controllers\Zgloszenia::class, 'usun'])->whereNumber('id');
 
     // Profile & API Tokens
     Route::get('admin/profile', [Admin::class, 'profile']);

@@ -644,6 +644,17 @@
             $.featherlight(duzaWersja(this.currentSrc || this.src), {type: 'image'});
         });
 
+        // Przyklejana kolumna boczna: jeśli jest wyższa niż okno, ujemny "top" - najpierw przewinie się do swojego dołu, potem zostaje na miejscu
+        document.querySelectorAll('.osp-przyklejony').forEach(function (kolumna) {
+            function ustaw() {
+                var top = Math.min(24, window.innerHeight - kolumna.offsetHeight - 24);
+                kolumna.style.setProperty('--osp-top', top + 'px');
+            }
+            ustaw();
+            window.addEventListener('resize', ustaw);
+            if (window.ResizeObserver) new ResizeObserver(ustaw).observe(kolumna);
+        });
+
         $('#close_popup').on('click', function() {
             $('#popup').remove();
         });

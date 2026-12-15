@@ -93,11 +93,12 @@
                     </div>
                 </article>
 
-                <div>
+                <div class="osp-przyklejony">
                     @include('user.partials.panelBoczny', ['bezMenu' => true])
-                    <a href="/b/wspieraj-osp-swierzawa-robiac-zakupy-online-program-fanimani-pl" style="display:block;margin-top:22px;border-radius:12px;overflow:hidden;">
-                        <img src="/assets/images/osp.jpg" alt="Wspieraj OSP Świerzawa, robiąc zakupy online" loading="lazy" style="display:block;width:100%;height:auto;">
+                    <a href="/b/wspieraj-osp-swierzawa-robiac-zakupy-online-program-fanimani-pl" class="osp-baner-fanimani">
+                        <img src="/assets/images/osp.jpg" alt="Wspieraj OSP Świerzawa, robiąc zakupy online" loading="lazy">
                     </a>
+                    @include('user.partials.ospanelBaner')
                 </div>
             </div>
         </div>

@@ -15,6 +15,8 @@
     --osp-shadow-hover:0 14px 36px rgba(16,24,32,.14);
 }
 body{color:var(--osp-text);-webkit-font-smoothing:antialiased;}
+/* style.css daje html,body{overflow-x:hidden} - to robi z body kontener przewijania i psuje position:sticky; clip ucina tak samo, bez tego efektu */
+html,body{overflow-x:clip;}
 p{color:var(--osp-text);}
 h1,h2,h3,h4,h5,h6{color:var(--osp-ink);}
 a{transition:color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;}
@@ -232,6 +234,26 @@ nav > div > ul ul{border-radius:0 0 10px 10px;overflow:hidden;box-shadow:0 18px 
 
 /* ---------- Panel boczny ---------- */
 .osp-panel{position:sticky;top:24px;display:grid;gap:22px;}
+/* Kolumna boczna wpisu: przykleja się podczas przewijania aż do końca treści.
+   Gdy jest wyższa niż okno, js/panel ustawia ujemne --osp-top - wtedy najpierw przewija się do swojego dołu, potem stoi. */
+.osp-przyklejony{position:sticky;top:var(--osp-top, 24px);display:grid;gap:22px;align-self:start;}
+.osp-przyklejony .osp-panel{position:static;}
+.osp-baner-fanimani{display:block;border-radius:12px;overflow:hidden;box-shadow:var(--osp-shadow);}
+.osp-baner-fanimani img{display:block;width:100%;height:auto;}
+/* Baner OSPanel.pl - kolorystyka materiałów OSPanel */
+.osp-ospanel{position:relative;display:block;padding:24px;border-radius:var(--osp-radius);overflow:hidden;color:#fff;
+    background:radial-gradient(circle at 0 0, #5a3323 0, rgba(90,51,35,0) 55%), linear-gradient(160deg, #241a22 0%, #0f1424 55%, #0b1733 100%);
+    box-shadow:var(--osp-shadow);transition:transform .25s ease, box-shadow .25s ease;}
+.osp-ospanel:hover{color:#fff;transform:translateY(-3px);box-shadow:0 18px 40px rgba(11,23,51,.35);}
+.osp-ospanel-marka{display:flex;align-items:center;gap:10px;font-family:inter, montserrat, sans-serif;font-weight:800;font-size:19px;letter-spacing:-.01em;}
+.osp-ospanel-marka img{width:44px;height:44px;border-radius:10px;}
+.osp-ospanel-marka em{font-style:normal;color:#f2883a;}
+.osp-ospanel-etykieta{display:inline-block;margin:18px 0 10px;padding:4px 12px;border:1px solid rgba(242,136,58,.45);border-radius:999px;background:rgba(242,136,58,.12);color:#f2a05a;font-size:12.5px;font-weight:600;}
+.osp-ospanel strong{display:block;font-family:montserrat, sans-serif;font-size:21px;line-height:1.25;font-weight:800;color:#fff;}
+.osp-ospanel-opis{display:block;margin:10px 0 18px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.7);}
+.osp-ospanel-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;background:linear-gradient(90deg,#f2883a,#e5483a);font-family:montserrat, sans-serif;font-weight:700;font-size:14px;color:#fff;}
+.osp-ospanel:hover .osp-ospanel-cta i{transform:translateX(3px);}
+.osp-ospanel-cta i{transition:transform .2s ease;}
 .osp-boks{padding:26px;background:#fff;border:1px solid var(--osp-line);border-radius:var(--osp-radius);box-shadow:var(--osp-shadow);}
 .osp-boks h4{margin:0 0 16px;font-size:17px;font-weight:700;}
 .osp-boks-menu{margin:0;padding:0;list-style:none;}
@@ -343,6 +365,7 @@ nav > div > ul ul{border-radius:0 0 10px 10px;overflow:hidden;box-shadow:0 18px 
     .osp-onas-foto:before{right:-10px;bottom:-10px;}
     .osp-uklad{grid-template-columns:1fr;}
     .osp-panel{position:static;}
+    .osp-przyklejony{position:static;}
     .osp-kontakt{grid-template-columns:1fr;}
     .osp-karta.osp-karta-duza{flex-direction:column;}
     .osp-karta.osp-karta-duza .osp-karta-foto{flex:none;min-height:0;aspect-ratio:16/10;}

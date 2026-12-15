@@ -195,6 +195,13 @@ class Glowna extends Controller
     public function podstrony(){
         $url = request()->segment(1);
         $q = DB::table('podstrony')->where('url', $url)->first();
+        // historia ma własny układ (oś czasu protokołów); gdyby treść nie dała się rozpoznać - zwykła podstrona
+        if ($url === 'historia' && $q) {
+            $historia = \App\Support\Historia::parsuj((string) $q->tresc);
+            if ($historia['protokoly']) {
+                return view('user.historia', ['q' => $q, 'tytul' => $q->tytul, 'historia' => $historia]);
+            }
+        }
         return view('user.podstrona', [
             'q' => $q,
             'tytul' => $q -> tytul

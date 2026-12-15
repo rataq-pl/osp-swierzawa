@@ -1,29 +1,92 @@
 @extends('user.theme')
 @section('tresci')
-<section>
-    <div class="gap no-gap">
-        <div class="featured-area-wrap">
-            <div class="featured-car owl-carousel">
-                @foreach ($slider as $q)
-                    <div class="featured-item" style="background-image: url({{\App\Support\Miniatura::url($q->zdjecie, 1920)}});">
-                        <div class="featured-cap">
-                            <div class="container">
-                                <div class="osp-hero-wnetrze">
-                                    <span class="osp-etykieta">{{ \App\Http\Controllers\Blog::nazwaKategorii($q->kategoria) }}</span>
-                                    <h2>{{$q->tytul}}</h2>
-                                    <div class="osp-hero-przyciski">
-                                        <a class="osp-btn osp-btn-red" href="/b/{{$q->url}}">Czytaj więcej <i class="fas fa-arrow-right"></i></a>
-                                        <a class="osp-btn osp-btn-ghost" href="/dzialania-ratownicze">Wszystkie aktualności</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+<section class="osp-slider" id="sliderWpisow" aria-roledescription="karuzela" aria-label="Najnowsze wpisy">
+    @foreach ($slider as $i => $q)
+        @php $data = \App\Http\Controllers\Blog::data($q); @endphp
+        <article class="osp-slajd{{ $i === 0 ? ' aktywny' : '' }}" data-ruch="{{ $i % 4 }}" aria-roledescription="slajd" aria-label="{{ $i + 1 }} z {{ count($slider) }}" @if($i > 0) aria-hidden="true" @endif>
+            <div class="osp-slajd-tlo">
+                <img src="{{ \App\Support\Miniatura::url($q->zdjecie, 1920) }}" alt="" decoding="async" @if($i === 0) fetchpriority="high" @else loading="lazy" @endif>
+            </div>
+            <div class="osp-slajd-cien"></div>
+            <div class="container osp-slajd-tresc">
+                <div class="osp-slajd-meta">
+                    <span class="osp-etykieta">{{ \App\Http\Controllers\Blog::nazwaKategorii($q->kategoria) }}</span>
+                    @if ($data)<span class="osp-slajd-data"><i class="far fa-calendar"></i>{{ $data }}</span>@endif
+                </div>
+                <h2>{{ $q->tytul }}</h2>
+                <p>{{ \App\Http\Controllers\Blog::zajawka($q->tresc, 22) }}</p>
+                <div class="osp-hero-przyciski">
+                    <a class="osp-btn osp-btn-red" href="/b/{{ $q->url }}" @if($i > 0) tabindex="-1" @endif>Czytaj więcej <i class="fas fa-arrow-right"></i></a>
+                    <a class="osp-btn osp-btn-ghost" href="/dzialania-ratownicze" @if($i > 0) tabindex="-1" @endif>Wszystkie aktualności</a>
+                </div>
+            </div>
+        </article>
+    @endforeach
+
+    @if (count($slider) > 1)
+        <div class="osp-slider-nawigacja container">
+            <div class="osp-slider-kropki" role="tablist" aria-label="Wybierz slajd">
+                @foreach ($slider as $i => $q)
+                    <button type="button" role="tab" class="{{ $i === 0 ? 'aktywna' : '' }}" aria-label="Slajd {{ $i + 1 }}: {{ $q->tytul }}" aria-selected="{{ $i === 0 ? 'true' : 'false' }}"><span></span></button>
                 @endforeach
             </div>
+            <div class="osp-slider-strzalki">
+                <button type="button" class="osp-slider-poprz" aria-label="Poprzedni slajd"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="osp-slider-nast" aria-label="Następny slajd"><i class="fas fa-chevron-right"></i></button>
+            </div>
         </div>
-    </div>
+    @endif
 </section>
+<script>
+    (function () {
+        var slider = document.getElementById('sliderWpisow');
+        var slajdy = slider.querySelectorAll('.osp-slajd');
+        if (slajdy.length < 2) return;
+        var kropki = slider.querySelectorAll('.osp-slider-kropki button');
+        var CZAS = 7000;
+        var biezacy = 0, timer = null, pauza = false;
+
+        function pokaz(n) {
+            n = (n + slajdy.length) % slajdy.length;
+            if (n === biezacy) return;
+            slajdy.forEach(function (s) { s.classList.remove('poprzedni'); });
+            var stary = slajdy[biezacy], nowy = slajdy[n];
+            stary.classList.remove('aktywny');
+            stary.classList.add('poprzedni');          // dalej się animuje podczas przenikania
+            stary.setAttribute('aria-hidden', 'true');
+            nowy.classList.add('aktywny');
+            nowy.removeAttribute('aria-hidden');
+            stary.querySelectorAll('a').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+            nowy.querySelectorAll('a').forEach(function (a) { a.removeAttribute('tabindex'); });
+            kropki.forEach(function (k, i) { k.classList.toggle('aktywna', i === n); k.setAttribute('aria-selected', i === n ? 'true' : 'false'); });
+            biezacy = n;
+            start();
+        }
+        function start() {
+            clearTimeout(timer);
+            slider.style.setProperty('--osp-czas', CZAS + 'ms');
+            if (!pauza) timer = setTimeout(function () { pokaz(biezacy + 1); }, CZAS);
+        }
+        kropki.forEach(function (k, i) { k.addEventListener('click', function () { pokaz(i); }); });
+        slider.querySelector('.osp-slider-nast').addEventListener('click', function () { pokaz(biezacy + 1); });
+        slider.querySelector('.osp-slider-poprz').addEventListener('click', function () { pokaz(biezacy - 1); });
+        slider.addEventListener('mouseenter', function () { pauza = true; slider.classList.add('pauza'); clearTimeout(timer); });
+        slider.addEventListener('mouseleave', function () { pauza = false; slider.classList.remove('pauza'); start(); });
+        slider.addEventListener('focusin', function () { pauza = true; slider.classList.add('pauza'); clearTimeout(timer); });
+        slider.addEventListener('focusout', function (e) { if (!slider.contains(e.relatedTarget) && !slider.matches(':hover')) { pauza = false; slider.classList.remove('pauza'); start(); } });
+        document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else start(); });
+
+        var x0 = null;
+        slider.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, {passive: true});
+        slider.addEventListener('touchend', function (e) {
+            if (x0 === null) return;
+            var dx = e.changedTouches[0].clientX - x0;
+            if (Math.abs(dx) > 50) pokaz(biezacy + (dx < 0 ? 1 : -1));
+            x0 = null;
+        });
+        start();
+    })();
+</script>
 
 <div class="osp-akcje">
     <div class="container">
@@ -40,9 +103,9 @@
                 <span class="osp-akcja-ikona"><i class="fas fa-user-plus"></i></span>
                 <span class="osp-akcja-txt"><strong>Dołącz do nas</strong><small>Zostań strażakiem ochotnikiem</small></span>
             </a>
-            <a class="osp-akcja" href="/wsparcie">
+            <a class="osp-akcja" href="/wsparcie" data-wsparcie>
                 <span class="osp-akcja-ikona"><i class="fas fa-hand-holding-heart"></i></span>
-                <span class="osp-akcja-txt"><strong>Wesprzyj jednostkę</strong><small>1,5% podatku, darowizny</small></span>
+                <span class="osp-akcja-txt"><strong>Wesprzyj jednostkę</strong><small>1,5% w PIT, przelew, FaniMani</small></span>
             </a>
         </div>
     </div>

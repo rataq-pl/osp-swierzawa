@@ -186,6 +186,12 @@ class Glowna extends Controller
             'q' => DB::table('podstrony')->where('url', 'jakosc-powietrza')->first()
         ]);
     }
+    public function wsparcie(){
+        return view('user.wsparcie', [
+            'tytul' => 'Wesprzyj OSP Świerzawa – 1,5% podatku, darowizna, FaniMani',
+            'opisStrony' => 'Jak wesprzeć OSP Świerzawa: 1,5% podatku w PIT (KRS 0000116212, cel szczegółowy: OSP Świerzawa 59-540), darowizna przelewem lub zakupy z FaniMani.pl.',
+        ]);
+    }
     public function podstrony(){
         $url = request()->segment(1);
         $q = DB::table('podstrony')->where('url', $url)->first();
@@ -435,7 +441,7 @@ class Glowna extends Controller
     public function generuj(){
         return view('user/glowna', [
             'tytul' => Api::tytulStrony(),
-            'slider' => DB::table('aktualnosci')->orderByDesc('id')->limit(4)->get(),
+            'slider' => DB::table('aktualnosci')->orderByDesc('id')->limit(5)->get(),
             'kampanie' => DB::table('aktualnosci')->where('kategoria', 'Kampanie')->orderByDesc('id')->limit(12)->get(),
             'filmy' => DB::table('video')->inRandomOrder()->limit(10)->get(),
             'ostatnieWideo' => DB::table('video')->orderByDesc('id')->first(),

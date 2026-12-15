@@ -37,7 +37,7 @@ Route::get('zarzad', [Glowna::class, 'podstrony']);
 Route::get('wyposazenie', [Glowna::class, 'podstrony']);
 Route::get('zarzad', [Glowna::class, 'podstrony']);
 Route::get('statut', [Glowna::class, 'podstrony']);
-Route::get('wsparcie', [Glowna::class, 'podstrony']);
+Route::get('wsparcie', [Glowna::class, 'wsparcie']);
 Route::get('zbiorka-elektro-smieci-osp-swierzawa', [Glowna::class, 'podstrony']);
 Route::get('kampanie', [Blog::class, 'kampanie']);
 Route::get('MDP', [Blog::class, 'mdp']);

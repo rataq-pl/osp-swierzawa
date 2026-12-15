@@ -360,7 +360,7 @@
                     <ul class="tp-lst">
                         <li class="osp-tb-alarm"><i class="fas fa-triangle-exclamation theme-clr"></i>Numer alarmowy: <b>112</b></li>
                         <li><i class="fas fa-envelope theme-clr"></i><a href="mailto:biuro@osp-swierzawa.pl" itemprop="url">biuro@osp-swierzawa.pl</a></li>
-                        <li class="osp-tb-wspieraj"><a href="#" id="wsparcieOSP" class="wspierajModal" itemprop="url"><i class="fas fa-hand-holding-heart"></i>Wspieraj nas</a></li>
+                        <li class="osp-tb-wspieraj"><a href="/wsparcie" data-wsparcie itemprop="url"><i class="fas fa-hand-holding-heart"></i>Wspieraj nas</a></li>
                     </ul>
                 </div>
             </div>
@@ -561,6 +561,50 @@
     </script>
     @endif
 
+    @include('user.partials.wsparcieModal')
+    <script>
+        (function () {
+            // Okno "Jak możesz nas wesprzeć" - otwierane z [data-wsparcie]
+            var modal = document.getElementById('wsparcieModal');
+            var poprzedni = null;
+            function otworz(e) {
+                e.preventDefault();
+                poprzedni = document.activeElement;
+                modal.hidden = false;
+                document.documentElement.classList.add('osp-bez-przewijania');
+                modal.querySelector('.osp-modal-zamknij').focus();
+            }
+            function zamknij() {
+                modal.hidden = true;
+                document.documentElement.classList.remove('osp-bez-przewijania');
+                if (poprzedni) poprzedni.focus();
+            }
+            document.querySelectorAll('[data-wsparcie]').forEach(function (el) { el.addEventListener('click', otworz); });
+            modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('[data-zamknij]')) zamknij(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) zamknij(); });
+
+            // Kopiowanie KRS, numeru konta itp.
+            document.addEventListener('click', function (e) {
+                var btn = e.target.closest('[data-kopiuj]');
+                if (!btn) return;
+                var tekst = btn.getAttribute('data-kopiuj');
+                var gotowe = function () {
+                    btn.classList.add('skopiowano');
+                    btn.querySelector('span').textContent = 'Skopiowano';
+                    setTimeout(function () { btn.classList.remove('skopiowano'); btn.querySelector('span').textContent = 'Kopiuj'; }, 2000);
+                };
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(tekst).then(gotowe);
+                } else {
+                    var pole = document.createElement('textarea');
+                    pole.value = tekst; document.body.appendChild(pole); pole.select();
+                    try { document.execCommand('copy'); gotowe(); } catch (err) {}
+                    pole.remove();
+                }
+            });
+        })();
+    </script>
+
     <script src="/assets/js/bootstrap.min.js"></script>
     <script src="/assets/js/bootstrap-select.min.js"></script>
     <script src="/assets/js/downCount.js"></script>
@@ -572,7 +616,6 @@
     <script src="/assets/js/custom-scripts.js"></script>
     <script src="/js/rataqPLtesty.js"></script>
     <script src="/js/wpisy.js?v=2"></script>
-    <script src="/js/rtqModal.js?v=2"></script>
     <script src="/js/harnas.js"></script>
     <script src="/assets/js/featherlight.js"></script>
     <script src="/assets/js/featherlight.gallery.js"></script>

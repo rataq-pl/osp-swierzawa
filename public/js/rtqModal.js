@@ -1,23 +1,3 @@
-if(document.getElementById('buttonNaviWspieraj') != undefined){
-    var button2 = document.getElementById('buttonNaviWspieraj')
-    setInterval(function(){
-        if(button2.style.background == 'blue'){
-            button2.style.background = ''
-        }else{
-            button2.style.background = 'blue'
-        }
-    }, 300)
-}
-if(document.getElementById('buttonNaviWspieraj2') != undefined){
-    var button2 = document.getElementById('buttonNaviWspieraj2')
-    setInterval(function(){
-        if(button2.style.background == 'blue'){
-            button2.style.background = ''
-        }else{
-            button2.style.background = 'blue'
-        }
-    }, 300)
-}
 if(document.getElementById('wsparcieOSP') != undefined){
     var button = document.getElementById('wsparcieOSP')
     button.addEventListener('click', function(){

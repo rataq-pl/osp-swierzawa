@@ -1,56 +1,34 @@
-window.addEventListener('load', function () {
-    var pokazWpisy = document.getElementById('pokazWiecejWpisow');
+// "Pokaż starsze wpisy" na listach aktualności
+(function () {
+    var przycisk = document.getElementById('pokazWiecejWpisow');
+    if (!przycisk) return;
+    var etykieta = przycisk.innerHTML;
 
-    if (pokazWpisy != undefined) {
-        console.log('dalej');
+    przycisk.addEventListener('click', function () {
+        var zaladowane = document.getElementsByClassName('wpisBlog').length;
+        przycisk.setAttribute('disabled', 'disabled');
+        przycisk.textContent = 'Wczytywanie…';
 
-        pokazWpisy.addEventListener('click', function () {
-
-            wpisyTeraz = document.getElementsByClassName('wpisBlog');
-
-            $.ajax({
-
-                type: "POST",
-
-                url: "/api/pobierzStarsze",
-
-                // The key needs to match your method's input parameter (case-sensitive).
-
-                data: {
-
-                    'url': pokazWpisy.getAttribute('data-src'),
-
-                    'pomin': wpisyTeraz.length,
-
-                    'klucz': 'fsa53rasfa'
-
-                },
-
-                dataType: "json",
-
-                success: function (data) {
-
-                    var wlaczamy = '#pomijamy' + wpisyTeraz.length;
-
-                    var wstawka = '<div id="pomijamy' + wpisyTeraz.length + '" style="display:none;">' + data['wynik'] + '</div>';
-
-                    $('#noweDodaj').append(wstawka).after(function () {
-
-                        $(wlaczamy).fadeIn(1000);
-
-                    })
-
-                },
-
-                error: function (errMsg) {
-
-                    console.log(errMsg);
-
-                }
-
-            });
-
-        })
-
-    }
-})
+        $.ajax({
+            type: 'POST',
+            url: '/api/pobierzStarsze',
+            data: {url: przycisk.getAttribute('data-src'), pomin: zaladowane, klucz: 'fsa53rasfa'},
+            dataType: 'json'
+        }).done(function (dane) {
+            if (dane && dane.wynik) {
+                $('#noweDodaj').before(dane.wynik);
+            }
+            var teraz = document.getElementsByClassName('wpisBlog').length;
+            var wszystkich = parseInt((dane && dane.ileWszystkich) || przycisk.getAttribute('data-wszystkich'), 10);
+            if (!dane || !dane.wynik || teraz >= wszystkich) {
+                przycisk.parentNode.removeChild(przycisk);
+                return;
+            }
+            przycisk.removeAttribute('disabled');
+            przycisk.innerHTML = etykieta;
+        }).fail(function () {
+            przycisk.removeAttribute('disabled');
+            przycisk.textContent = 'Spróbuj ponownie';
+        });
+    });
+})();

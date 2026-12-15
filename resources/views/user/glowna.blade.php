@@ -2,16 +2,20 @@
 @section('tresci')
 <section>
     <div class="gap no-gap">
-        <div class="featured-area-wrap text-center">
+        <div class="featured-area-wrap">
             <div class="featured-car owl-carousel">
                 @foreach ($slider as $q)
                     <div class="featured-item" style="background-image: url({{\App\Support\Miniatura::url($q->zdjecie, 1920)}});">
                         <div class="featured-cap">
-                            <span>{{$q->tytul}}</span>
-                            <h2>{{$q->tytul}}</h2>
-                            <div class="btns-grp">
-                                <a class="theme-btn brd-rd30" href="/b/{{$q->url}}" title="">Czytaj</a>
-                                <a class="wht-btn brd-rd30" href="/dzialania-ratownicze" title="">Działania</a>
+                            <div class="container">
+                                <div class="osp-hero-wnetrze">
+                                    <span class="osp-etykieta">{{ \App\Http\Controllers\Blog::nazwaKategorii($q->kategoria) }}</span>
+                                    <h2>{{$q->tytul}}</h2>
+                                    <div class="osp-hero-przyciski">
+                                        <a class="osp-btn osp-btn-red" href="/b/{{$q->url}}">Czytaj więcej <i class="fas fa-arrow-right"></i></a>
+                                        <a class="osp-btn osp-btn-ghost" href="/dzialania-ratownicze">Wszystkie aktualności</a>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -21,72 +25,86 @@
     </div>
 </section>
 
-<section>
-    <div class="gap">
-        <div class="container">
-            <div class="abt-sec style-edit">
-                <div class="row">
-                    <div class="col-md-7 col-sm-12 col-lg-7">
-                        <div class="abt-cnt">
-                            <div class="sec-tl">
-                                <span>Bogu na chwałę, ludziom na ratunek</span>
-                                <h2 itemprop="headline">OSP <span class="theme-clr">Świerzawa</span></h2>
-                            </div>
-                            <div class="abt-desc">
-                                <p itemprop="description">Ochotnicza Straż Pożarna w Świerzawie jest największą jednostką na terenie gminy. Jesteśmy w strukturach Krajowego Systemu Ratowniczo-Gaśniczego. Można zaryzykować stwierdzenie, że jest zarazem „małym posterunkiem PSP” na południu powiatu złotoryjskiego.</p>
-                                <p itemprop="description">Specyfika rejonu i spora odległość od JRG PSP w Złotoryi powodują, że OSP w Świerzawie musi radzić sobie z większością zdarzeń – przynajmniej w ich pierwszej fazie – sama lub przy współudziale innych jednostek gminy.</p>
-                                <a href="/kontakt" class="theme-btn brd-rd30 float-right">KONTAKT</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-5 col-sm-12 col-lg-5">
-                        <div class="abt-img style2">
-                            <img src="/assets/images/mainAll.jpg" alt="OSP Świerzawa" itemprop="image" loading="lazy" width="400" height="300">
-                        </div>
-                    </div>
+<div class="osp-akcje">
+    <div class="container">
+        <div class="osp-akcje-siatka">
+            <a class="osp-akcja osp-akcja-alarm" href="tel:112">
+                <span class="osp-akcja-ikona"><i class="fas fa-phone-volume"></i></span>
+                <span class="osp-akcja-txt"><strong>Alarm: 112</strong><small>Pożar, wypadek, zagrożenie życia</small></span>
+            </a>
+            <a class="osp-akcja" href="/dzialania-ratownicze">
+                <span class="osp-akcja-ikona"><i class="fas fa-fire-flame-curved"></i></span>
+                <span class="osp-akcja-txt"><strong>Działania ratownicze</strong><small>Relacje z naszych interwencji</small></span>
+            </a>
+            <a class="osp-akcja" href="/b/dolacz-do-osp-swierzawa-zostan-strazakiem-ratownikiem">
+                <span class="osp-akcja-ikona"><i class="fas fa-user-plus"></i></span>
+                <span class="osp-akcja-txt"><strong>Dołącz do nas</strong><small>Zostań strażakiem ochotnikiem</small></span>
+            </a>
+            <a class="osp-akcja" href="/wsparcie">
+                <span class="osp-akcja-ikona"><i class="fas fa-hand-holding-heart"></i></span>
+                <span class="osp-akcja-txt"><strong>Wesprzyj jednostkę</strong><small>1,5% podatku, darowizny</small></span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<section class="osp-sekcja">
+    <div class="container">
+        <div class="osp-onas">
+            <div>
+                <div class="osp-sekcja-tl osp-lewo" style="margin-bottom:22px">
+                    <span class="osp-etykieta">Bogu na chwałę, ludziom na ratunek</span>
+                    <h2>Ochotnicza Straż Pożarna w&nbsp;Świerzawie</h2>
                 </div>
+                <p itemprop="description">Jesteśmy największą jednostką na terenie gminy i działamy w strukturach Krajowego Systemu Ratowniczo-Gaśniczego. Można zaryzykować stwierdzenie, że jesteśmy „małym posterunkiem PSP” na południu powiatu złotoryjskiego.</p>
+                <p itemprop="description">Specyfika rejonu i spora odległość od JRG PSP w Złotoryi sprawiają, że z większością zdarzeń – przynajmniej w ich pierwszej fazie – radzimy sobie sami lub wspólnie z innymi jednostkami gminy.</p>
+                <ul class="osp-onas-cechy">
+                    <li><i class="fas fa-circle-check"></i>Jednostka KSRG</li>
+                    <li><i class="fas fa-circle-check"></i>Pożary i ratownictwo techniczne</li>
+                    <li><i class="fas fa-circle-check"></i>Kwalifikowana pierwsza pomoc</li>
+                    <li><i class="fas fa-circle-check"></i>Młodzieżowa Drużyna Pożarnicza</li>
+                </ul>
+                <div class="osp-przyciski">
+                    <a href="/historia" class="osp-btn osp-btn-red">Poznaj naszą historię</a>
+                    <a href="/kontakt" class="osp-btn osp-btn-outline">Kontakt</a>
+                </div>
+            </div>
+            <div class="osp-onas-foto">
+                <img src="/assets/images/mainAll.jpg" alt="Wozy bojowe OSP Świerzawa przed remizą" itemprop="image" loading="lazy" width="640" height="420">
             </div>
         </div>
     </div>
 </section>
 
-<section>
-    <div class="gap gray-bg">
-        <div class="container">
-            <div class="sec-tl text-center">
-                <span>Na nas możesz liczyć zawsze</span>
-                <h2 itemprop="headline">Czy <span class="theme-clr">wiesz, że?</span></h2>
+<section class="osp-sekcja osp-szara">
+    <div class="container">
+        <div class="osp-sekcja-tl">
+            <span class="osp-etykieta">Na nas możesz liczyć zawsze</span>
+            <h2>Czy wiesz, że…?</h2>
+        </div>
+        @php
+            $srvItems = [
+                ['icon' => 'srv-icn1-1.png', 'title' => 'Zadania specjalne', 'desc' => 'Nasze działania bywają niebezpieczne, jednak odpowiedni sprzęt dba o nasze względne bezpieczeństwo.'],
+                ['icon' => 'srv-icn1-2.png', 'title' => 'Sprzęt gaśniczy', 'desc' => 'Nieustannie dbamy o to, by nasz sprzęt był zawsze gotowy do działań. Dzięki temu możecie czuć się bezpiecznie.'],
+                ['icon' => 'srv-icn1-3.png', 'title' => 'Pomoc przedmedyczna', 'desc' => 'Szkolimy się nie tylko z gaszenia pożarów, ale w wielu dziedzinach – także z pierwszej pomocy.'],
+                ['icon' => 'srv-icn1-4.png', 'title' => 'Nie tak lekko', 'desc' => 'Pełne umundurowanie strażaka z aparatem ODO waży około 20 kg – a gdy nasiąknie wodą, jeszcze więcej.'],
+                ['icon' => 'srv-icn1-5.png', 'title' => 'Jeśli nas widzisz', 'desc' => 'Masz obowiązek ustąpić pierwszeństwa pojazdom uprzywilejowanym. Rób to z głową i bezpiecznie.'],
+                ['icon' => 'srv-icn1-6.png', 'title' => 'Nie zawsze gasimy', 'desc' => 'Nie każdy pożar gasi się od razu – w niektórych działaniach robi się to dopiero w końcowej fazie.'],
+                ['icon' => 'srv-icn1-7.png', 'title' => 'Zwracamy uwagę', 'desc' => 'Sprzęt gaśniczy wymaga regularnych przeglądów. To narzędzie, które może uratować Twoje życie lub majątek.'],
+                ['icon' => 'srv-icn1-8.png', 'title' => 'Zawsze na straży', 'desc' => 'Nie gniewaj się, gdy po akcji nie mamy ochoty rozmawiać. Często myślimy wtedy tylko o kąpieli i śnie.'],
+            ];
+        @endphp
+        <div class="osp-fakty">
+            @foreach($srvItems as $item)
+            <div class="osp-fakt">
+                <span class="osp-fakt-ikona"><img src="/assets/images/resources/{{$item['icon']}}" alt="" loading="lazy" width="30" height="30"></span>
+                <h3>{{$item['title']}}</h3>
+                <p>{{$item['desc']}}</p>
             </div>
-            <div class="srv-wrp remove-ext7">
-                <div class="row">
-                    @php
-                        $srvItems = [
-                            ['icon' => 'srv-icn1-1.png', 'title' => 'Zadania specjalne', 'desc' => 'Nasze działania bywają niekiedy niebezpieczne, jednak odpowiedni sprzęt dba o nasze względne bezpieczeństwo.'],
-                            ['icon' => 'srv-icn1-2.png', 'title' => 'Sprzęt gaśniczy', 'desc' => 'Nieustannie dbamy o to, by nasz sprzęt był zawsze gotowy do działań. Dzięki temu możecie czuć się bezpiecznie.'],
-                            ['icon' => 'srv-icn1-3.png', 'title' => 'Pomoc przedmedyczna', 'desc' => 'Nasze szkolenia to nie tylko techniki gaszenia pożarów. Szkolimy się w wielu dziedzinach, w tym w pierwszej pomocy.'],
-                            ['icon' => 'srv-icn1-4.png', 'title' => 'Nie tak lekko', 'desc' => 'Czy wiesz, że pełne umundurowanie strażaka (wraz z AODO) waży około 20 kg? Waga ta zwiększa się, gdy mundur nasiąknie wodą!'],
-                            ['icon' => 'srv-icn1-5.png', 'title' => 'Jeśli nas widzisz', 'desc' => 'Czy wiesz, że masz obowiązek ustąpienia nam pierwszeństwa podczas przejazdu alarmowego? Pamiętaj, aby robić to z głową!'],
-                            ['icon' => 'srv-icn1-6.png', 'title' => 'Nie zawsze gasimy', 'desc' => 'Czy wiesz, że nie wszystkie pożary powinny być gaszone od razu? Są takie rodzaje działań, w których pożar gasi się dopiero w końcowej fazie.'],
-                            ['icon' => 'srv-icn1-7.png', 'title' => 'Zwracamy uwage', 'desc' => 'Pamiętaj, że wszelki sprzęt gaśniczy wymaga terminowych przeglądów. To narzędzie, które może uratować Ci życie lub majątek.'],
-                            ['icon' => 'srv-icn1-8.png', 'title' => 'Zawsze na straży', 'desc' => 'Nie gniewaj się, gdy nie mamy ochoty rozmawiać po działaniach. Po wielu z nich jedyne, o czym w danej chwili możemy myśleć, to kąpiel i sen.'],
-                        ];
-                    @endphp
-                    @foreach($srvItems as $item)
-                    <div class="col-md-3 col-sm-6 col-lg-3">
-                        <div class="srv-bx text-center">
-                            <i class="brd-rd50"><img src="/assets/images/resources/{{$item['icon']}}" alt="{{$item['title']}}" itemprop="image" loading="lazy" width="60" height="60"></i>
-                            <div class="srv-inf">
-                                <h5 itemprop="headline">{{$item['title']}}</h5>
-                                <p itemprop="description">{{$item['desc']}}</p>
-                            </div>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-            </div>
-            <div class="vw-al text-center">
-                <a class="theme-btn brd-rd5" href="/kampanie" title="" itemprop="url">Kampanie społeczne</a>
-            </div>
+            @endforeach
+        </div>
+        <div class="osp-sekcja-stopka">
+            <a class="osp-btn osp-btn-outline" href="/kampanie">Zobacz kampanie społeczne <i class="fas fa-arrow-right"></i></a>
         </div>
     </div>
 </section>
@@ -94,9 +112,10 @@
 <section>
     <div class="gap">
         <div class="container">
-            <div class="sec-tl text-center">
-                <span>Człowiek uczy się całe życie!</span>
-                <h2 itemprop="headline">Włącz <span class="theme-clr">myślenie</span></h2>
+            <div class="osp-sekcja-tl">
+                <span class="osp-etykieta">Kampanie społeczne</span>
+                <h2>Włącz myślenie</h2>
+                <p>Porady i akcje, dzięki którym łatwiej uniknąć zagrożeń w domu i na drodze.</p>
             </div>
             <div class="camp-wrp">
                 <div class="camp-car owl-carousel">
@@ -109,7 +128,7 @@
                             </div>
                         </div>
                         <div class="camp-btn">
-                            <a class="theme-btn brd-rd5" href="/b/{{$q->url}}" title="{{$q->tytul}}" itemprop="url">Czytaj</a>
+                            <a class="theme-btn brd-rd5" href="/b/{{$q->url}}" title="{{$q->tytul}}" itemprop="url">Czytaj więcej</a>
                         </div>
                     </div>
                     @endforeach
@@ -120,7 +139,7 @@
 </section>
 
 <section>
-    <div class="gap theme-bg-layer opc9 hlf-parallax">
+    <div class="gap theme-bg-layer opc9 hlf-parallax osp-wideo">
         @if (!empty($ostatnieWideo->miniatura))
             <div class="fixed-bg" style="background-image: url({{\App\Support\Miniatura::url($ostatnieWideo->miniatura, 1200)}});"></div>
         @elseif ($ostatnieWideo && ($plakat = \App\Support\Miniatura::plakatWideo($ostatnieWideo->url_video)))
@@ -131,8 +150,8 @@
             </div>
         @endif
         <div class="sec-tl text-center">
-            <span>Nagrania od mieszkańców i nie tylko.</span>
-            <h2 itemprop="headline">Wideo, które otrzymujemy od Was</h2>
+            <span>Nagrania od mieszkańców i nie tylko</span>
+            <h2 itemprop="headline">Wideo, które od Was otrzymujemy</h2>
         </div>
         <div class="vdo-sec-wrp">
             <div class="vdo-car owl-carousel">
@@ -156,63 +175,20 @@
     </div>
 </section>
 
-<section>
-    <div class="gap remove-gap">
-        <div class="container">
-            <div class="sec-tl text-center">
-                <span>Ostatnie informacje udostępniane przez nas</span>
-                <h2 itemprop="headline">Wydarzenia &amp; <span class="theme-clr">Działania</span></h2>
-            </div>
-            <div class="blg-evnt-wrp">
-                <div class="row">
-                    <div class="col-md-6 col-sm-12 col-lg-6">
-                        <div class="remove-ext5">
-                            <div class="row">
-                                @foreach ($zdarzenia as $q)
-                                @php
-                                    $autor = DB::table('users')->select('id', 'imie', 'nazwisko')->where('id', $q->autor)->first();
-                                @endphp
-                                <div class="col-md-6 col-sm-6 col-lg-6">
-                                    <div class="blg-bx">
-                                        <div class="blg-thmb"><a href="/b/{{$q->url}}" title="" itemprop="url"><img src="{{\App\Support\Miniatura::url($q->zdjecie, 400)}}" alt="{{$q->tytul}} - OSP Świerzawa" itemprop="image" loading="lazy" decoding="async" width="250" height="180"></a></div>
-                                        <div class="blg-inf">
-                                            <h6 itemprop="headline"><a href="/b/{{$q->url}}" title="" itemprop="url">{{$q->tytul}}</a></h6>
-                                            <ul class="pst-mta">
-                                                <li><i class="fas fa-user"></i><a href="#" title="" itemprop="url">{{$autor->imie ?? ''}} {{$autor->nazwisko ?? ''}}</a></li>
-                                            </ul>
-                                            <a href="/b/{{$q->url}}" title="" itemprop="url">Czytaj</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                @endforeach
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-sm-12 col-lg-6">
-                        <div class="evnt-wrp">
-                            @foreach ($inne as $a)
-                            @php
-                                $autor = DB::table('users')->select('id', 'imie', 'nazwisko')->where('id', $a->autor)->first();
-                            @endphp
-                            <div class="evnt-bx">
-                                <div class="evnt-inf">
-                                    <h5 itemprop="headline">
-                                        <a href="/b/{{$a->url}}" title="{{$a->tytul}}" itemprop="url">{{$a->tytul}}</a>
-                                    </h5>
-                                    <ul class="pst-mta">
-                                        <li>
-                                            <i class="fas fa-user"></i>
-                                            <a href="#" title="" itemprop="url">{{$autor->imie ?? ''}} {{$autor->nazwisko ?? ''}}</a>
-                                        </li>
-                                    </ul>
-                                    <a class="event-btn" href="/b/{{$a->url}}" title="" itemprop="url">Czytaj</a>
-                                </div>
-                            </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-            </div>
+<section class="osp-sekcja">
+    <div class="container">
+        <div class="osp-sekcja-tl">
+            <span class="osp-etykieta">Aktualności</span>
+            <h2>Wydarzenia i działania</h2>
+            <p>Najnowsze informacje z życia jednostki i relacje z akcji ratowniczych.</p>
+        </div>
+        <div class="osp-siatka">
+            @foreach ($najnowsze as $wpis)
+                <div>@include('user.partials.kartaWpisu', ['wpis' => $wpis])</div>
+            @endforeach
+        </div>
+        <div class="osp-sekcja-stopka">
+            <a class="osp-btn osp-btn-red" href="/dzialania-ratownicze">Wszystkie działania ratownicze <i class="fas fa-arrow-right"></i></a>
         </div>
     </div>
 </section>
@@ -228,11 +204,11 @@
                     </div>
                     <div class="col-md-6 col-sm-12 col-lg-6">
                         <div class="fcts-wrp">
-                            <div class="sec-tl">
-                                <span>Bierzemy udział w wielu różnorodnych działaniach ratowniczo-gaśniczych i nie tylko.</span>
-                                <h2 itemprop="headline">Nasze statystyki</h2>
+                            <div class="osp-sekcja-tl osp-lewo" style="margin-bottom:18px">
+                                <span class="osp-etykieta">W liczbach</span>
+                                <h2 style="color:#fff">Nasze statystyki</h2>
                             </div>
-                            <p itemprop="description">Nasze działania to nie tylko pożary, ale także powodzie czy podtopienia. Zaliczają się do nich również wypadki, zabezpieczanie miejsc zdarzeń i wiele innych.</p>
+                            <p itemprop="description" style="color:rgba(255,255,255,.78)">Nasze działania to nie tylko pożary, ale także powodzie czy podtopienia. Zaliczają się do nich również wypadki, zabezpieczanie miejsc zdarzeń i wiele innych.</p>
                             @if (count($statystyki['lista']))
                             <ul class="stat-grid">
                                 @foreach ($statystyki['lista'] as $q)
@@ -253,33 +229,28 @@
     </div>
 </section>
 
-<section>
-    <div class="gap">
-        <div class="container">
-            <div class="sec-tl text-center">
-                <span>Nie wiesz, co robić? Dowiedz się, zanim będziesz musiał/a coś zrobić!</span>
-                <h2 itemprop="headline">Moduł <span class="theme-clr">nauki</span></h2>
-            </div>
-            <div class="tem-sec remove-ext5 text-center">
-                <div class="row justify-content-center">
-                    @foreach ($testy as $q)
-                    <div class="col-md-4 col-sm-6 col-lg-4">
-                        <div class="tm-bx">
-                            <div class="tm-thmb">
-                                <a href="/konkurs/{{$q->url}}" title="{{$q->tytul}}" itemprop="url"><img src="{{\App\Support\Miniatura::url($q->zdjecie, 700)}}" alt="{{$q->tytul}} - testy wiedzy z OSP Świerzawa" itemprop="image" loading="lazy" width="300" height="200"></a>
-                            </div>
-                            <div class="tm-inf nauka-inf">
-                                <h5 itemprop="headline"><a href="/konkurs/{{$q->url}}" title="" itemprop="url">{{$q->tytul}}</a></h5>
-                                <p>{{$q->opis}}</p>
-                                <a href="/konkurs/{{$q->url}}" class="theme-btn brd-rd5">Przejdź do modułu</a>
-                            </div>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-            </div>
+<section class="osp-sekcja osp-szara">
+    <div class="container">
+        <div class="osp-sekcja-tl">
+            <span class="osp-etykieta">Moduł nauki</span>
+            <h2>Sprawdź swoją wiedzę</h2>
+            <p>Krótkie testy z pierwszej pomocy i wiedzy pożarniczej – dowiedz się, zanim będziesz musiał(a) działać.</p>
         </div>
-        <a class="floter-911" href="#" title="" itemprop="url"><img src="/assets/images/911-icon.png" alt="911-icon.png" itemprop="image" loading="lazy" width="50" height="50"></a>
+        <div class="osp-siatka osp-siatka-testy">
+            @foreach ($testy as $q)
+            <article class="osp-karta">
+                <a href="/konkurs/{{$q->url}}" class="osp-karta-foto" aria-hidden="true" tabindex="-1">
+                    <img src="{{\App\Support\Miniatura::url($q->zdjecie, 700)}}" alt="" loading="lazy" decoding="async" width="700" height="438">
+                    <span class="osp-plakietka">Test wiedzy</span>
+                </a>
+                <div class="osp-karta-tresc">
+                    <h3><a href="/konkurs/{{$q->url}}">{{$q->tytul}}</a></h3>
+                    <p>{{$q->opis}}</p>
+                    <a href="/konkurs/{{$q->url}}" class="osp-wiecej">Rozpocznij test <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+            @endforeach
+        </div>
     </div>
 </section>
 

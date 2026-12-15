@@ -92,71 +92,25 @@ class Glowna extends Controller
         return $tab;
     }
     public function pobierzStarsze(){
-        if($_POST['klucz'] == 'fsa53rasfa'){
-            $url = $_POST['url'];
-            $pomin = $_POST['pomin'];
-            if($url == 'dzialania-ratownicze'){
-                $wszystkich = count(DB::table('aktualnosci')->where('kategoria', 'LIKE', 'Zdarzenia')->get());
-                $sql = DB::table('aktualnosci')->where('kategoria', 'LIKE', 'Zdarzenia')->orderByDesc('id')->limit(12)->offset($pomin)->get();
-                $return = '';
-                foreach($sql as $q){
-                    $autor = DB::table('users')->where('id', $q -> autor)->first();
-                    $autor = $autor -> imie.' '.$autor -> nazwisko;
-                    $tytul = $q -> tytul;
-                    $zdjecie = $q -> zdjecie;
-                    $url = $q -> url;
-                    $tresc = $q -> tresc;
-                    $wstep = Blog::tylkoWstep($tresc);
-                    if($return == ''){
-                        $return = '
-                        <div class="col-md-4 col-sm-6 col-lg-4 wpisBlog">
-                            <div class="blg-bx">
-                                <div class="blg-thmb" style="height: 250px; background:url('.$zdjecie.') no-repeat; background-size:cover;"></div>
-                                <div class="blg-inf">
-                                    <h6 itemprop="headline"><a href="/b/'.$url.'" title="'.$tytul.'" itemprop="url">'.$tytul.'</a></h6>
-                                    <ul class="pst-mta">
-                                        <li><i class="fas fa-user"></i><a href="/b/'.$tytul.'" title="" itemprop="url">'.$autor.'</a></li>
-                                    </ul>
-                                    <p itemprop="description">
-                                        '.$wstep.'
-                                    </p>
-                                    <a href="/b/'.$url.'" title="" itemprop="url">Przeczytaj</a>
-                                </div>
-                            </div>
-                        </div>
-                        ';
-                    }else{
-                        $return = $return.'
-                        <div class="col-md-4 col-sm-6 col-lg-4 wpisBlog">
-                            <div class="blg-bx">
-                                <div class="blg-thmb" style="height: 250px; background:url('.$zdjecie.') no-repeat; background-size:cover;"></div>
-                                <div class="blg-inf">
-                                    <h6 itemprop="headline"><a href="/b/'.$url.'" title="'.$tytul.'" itemprop="url">'.$tytul.'</a></h6>
-                                    <ul class="pst-mta">
-                                        <li><i class="fas fa-user"></i><a href="/b/'.$tytul.'" title="" itemprop="url">'.$autor.'</a></li>
-                                    </ul>
-                                    <p itemprop="description">
-                                        '.$wstep.'
-                                    </p>
-                                    <a href="/b/'.$url.'" title="" itemprop="url">Przeczytaj</a>
-                                </div>
-                            </div>
-                        </div>
-                        ';
-                    }                    
-                }
-                return [
-                    'wynik' => $return,
-                    'ileWszystkich' => $wszystkich
-                ];
-            }
-            return [
-                'status' => 'ok',
-                'nowe' => $sql
-            ];
-        }else{
+        if((request()->input('klucz')) !== 'fsa53rasfa'){
             return ['status' => 'Brak autoryzacji'];
         }
+        $kategorie = ['dzialania-ratownicze' => 'Zdarzenia', 'kampanie' => 'Kampanie', 'MDP' => 'MDP'];
+        $zapytanie = DB::table('aktualnosci');
+        $sciezka = (string) request()->input('url');
+        if(isset($kategorie[$sciezka])){
+            $zapytanie->where('kategoria', $kategorie[$sciezka]);
+        }
+        $wszystkich = (clone $zapytanie)->count();
+        $wpisy = $zapytanie->orderByDesc('id')->offset(max(0, (int) request()->input('pomin')))->limit(12)->get();
+        $html = '';
+        foreach($wpisy as $wpis){
+            $html .= '<div class="wpisBlog">'.view('user.partials.kartaWpisu', ['wpis' => $wpis])->render().'</div>';
+        }
+        return [
+            'wynik' => $html,
+            'ileWszystkich' => $wszystkich
+        ];
     }
     public function dokumenty(){
         return view('user.dokumenty', [
@@ -168,10 +122,10 @@ class Glowna extends Controller
     public function kontaktPOST(){
         $score = RecaptchaV3::verify(request()->get('g-recaptcha-response'), 'register');
         if($score > 0.7) {
-        $imie = $_POST['imie'];
-        $email = $_POST['email'];
-        $telefon = $_POST['telefon'];
-        $tresc = $_POST['tresc'];
+        $imie = (string) request()->input('imie', '');
+        $email = (string) request()->input('email', '');
+        $telefon = (string) request()->input('telefon', '');
+        $tresc = (string) request()->input('tresc', '');
         $html = '
             <html
                 <head>
@@ -182,10 +136,10 @@ class Glowna extends Controller
                         <img src="https://osp-swierzawa.pl/assets/images/logo.png alt="" style="margin:auto;"/>
                     </div>
                     <div style="width:50%; margin-left:25%; text-align:center;">
-                        <b>Imie:</b> '.$imie.'<br />
-                        <b>Adres e-mail:</b> '.$email.'<br />
-                        <b>Telefon:</b> '.$telefon.'<br />
-                        <b>Treść:</b><br /><br /> '.$tresc.'<br />
+                        <b>Imie:</b> '.e($imie).'<br />
+                        <b>Adres e-mail:</b> '.e($email).'<br />
+                        <b>Telefon:</b> '.e($telefon ?: '-').'<br />
+                        <b>Treść:</b><br /><br /> '.nl2br(e($tresc)).'<br />
                     </div>
                 </body>
             </html>
@@ -205,20 +159,16 @@ class Glowna extends Controller
             'ip' => request()->ip()
         ]);
         $komunikat = '
-            <div class="col-md-12 alert alert-success">
-                <h3 class="text-center">Dziękujemy za wiadomość.</h3>
-                <p class="text-center">
-                    Odpowiemy na wysłaną wiadomość, najszybciej jak będzie to tylko możliwe. W sprawach pilnych, zachęcamy do kontaktu telefonicznego.
-                </p>
+            <div class="osp-alert" role="status">
+                <h3>Dziękujemy za wiadomość!</h3>
+                <p>Odpowiemy najszybciej, jak to możliwe. W sytuacji zagrożenia dzwoń pod numer alarmowy 112.</p>
             </div>
         ';
     }else{
         $komunikat = '
-            <div class="col-md-12 alert alert-success">
-                <h3 class="text-center">Nie wysłaliśmy wiadomości.</h3>
-                <p class="text-center">
-                    W związku z brakiem autoryzacji, wiadomość została odrzucona.
-                </p>
+            <div class="osp-alert osp-alert-blad" role="alert">
+                <h3>Nie udało się wysłać wiadomości</h3>
+                <p>Zabezpieczenie antyspamowe odrzuciło formularz. Spróbuj ponownie albo napisz bezpośrednio na biuro@osp-swierzawa.pl.</p>
             </div>
         ';
     }
@@ -489,8 +439,7 @@ class Glowna extends Controller
             'kampanie' => DB::table('aktualnosci')->where('kategoria', 'Kampanie')->orderByDesc('id')->limit(12)->get(),
             'filmy' => DB::table('video')->inRandomOrder()->limit(10)->get(),
             'ostatnieWideo' => DB::table('video')->orderByDesc('id')->first(),
-            'zdarzenia' => DB::table('aktualnosci')->where('kategoria', 'LIKE', '%zdarzenia%')->orderByDesc('id')->limit(2)->get(),
-            'inne' => DB::table('aktualnosci')->where('kategoria', '!=', 'ZDARZENIA')->orderByDesc('id')->limit(3)->get(),
+            'najnowsze' => DB::table('aktualnosci')->orderByDesc('id')->limit(6)->get(),
             'statystyki' => Glowna::statystyki(),
             'testy' => DB::table('testy')->orderByDesc('id')->limit(3)->get(),
         ]);

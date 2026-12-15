@@ -8,6 +8,44 @@ use App\Http\Controllers\Api;
 
 class Blog extends Controller
 {
+    private const KATEGORIE = [
+        'zdarzenia' => 'Działania ratownicze',
+        'kampanie' => 'Kampanie',
+        'mdp' => 'MDP',
+    ];
+
+    /** Krótki, czysty tekst wpisu do kart (bez HTML, encji i shortcode'ów). */
+    public static function zajawka(?string $html, int $slow = 26): string
+    {
+        $tekst = preg_replace('/\[[^\]]+\]/', ' ', (string) $html);
+        $tekst = html_entity_decode(strip_tags(str_replace(['<br', '</p>', '</li>'], [' <br', ' </p>', ' </li>'], $tekst)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $tekst = trim(preg_replace('/\s+/u', ' ', str_replace("\u{00A0}", ' ', $tekst)));
+
+        return \Illuminate\Support\Str::words($tekst, $slow, '…');
+    }
+
+    public static function nazwaKategorii(?string $kategoria): string
+    {
+        return self::KATEGORIE[mb_strtolower(trim((string) $kategoria))] ?? 'Aktualności';
+    }
+
+    /** Imię i nazwisko autora (z pamięcią podręczną na czas żądania). */
+    public static function autor($id): string
+    {
+        static $autorzy = [];
+        if (!array_key_exists($id, $autorzy)) {
+            $u = DB::table('users')->select('imie', 'nazwisko')->where('id', $id)->first();
+            $autorzy[$id] = $u ? trim($u->imie.' '.$u->nazwisko) : '';
+        }
+
+        return $autorzy[$id];
+    }
+
+    public static function data($wpis): string
+    {
+        return empty($wpis->created_at) ? '' : \Carbon\Carbon::parse($wpis->created_at)->format('d.m.Y');
+    }
+
     public function blogWpisy(){
         $sql = DB::table('aktualnosci')->orderByDesc('id')->limit(20)->get();
         $ile = DB::table('aktualnosci')->get();
@@ -49,7 +87,7 @@ class Blog extends Controller
             'wpisy' => $sql,
             'tytul' => Api::tytulStrony(),
             'wszystkich' => count($ile),
-            'co' => 'Blog'
+            'co' => 'Kampanie społeczne'
         ]);
     }
     public function mdp(){

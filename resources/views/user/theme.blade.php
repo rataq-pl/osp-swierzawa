@@ -6,7 +6,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Oficjalna strona internetowa - OSP Swierzawa" />
+    <meta name="description" content="{{ $opisStrony ?? 'Ochotnicza Straż Pożarna w Świerzawie – aktualności z działań ratowniczych, informacje o jednostce, kampanie społeczne i kontakt.' }}" />
+    <meta name="theme-color" content="#15191d">
     <meta name="keywords" content="" />
     <title>{{$tytul}}</title>
     <meta property="og:title" content="{{$tytul}}" />
@@ -22,6 +23,7 @@
     <link rel="shortcut icon" type="image/png" href="/assets/images/favicon-64.png"/>
     <link rel="stylesheet" href="/assets/css/colors/color.css" title="color" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+    <link rel="stylesheet" href="/assets/css/osp-pro.css?v={{ filemtime(public_path('assets/css/osp-pro.css')) }}">
 
     <script src="/assets/js/jquery.min.js"></script>
 
@@ -350,15 +352,15 @@
         <header class="stick">
             <div class="tb-br">
                 <div class="container">
-                    <div class="scl1 col-6 float-left">
+                    <div class="scl1">
                         <a href="https://www.facebook.com/ospswierzawa" title="Facebook" itemprop="url" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
                         <a href="https://www.instagram.com/osp_swierzawa/" title="Instagram" itemprop="url" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
                         <a href="https://www.tiktok.com/@jagoda2883" title="TikTok" itemprop="url" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i></a>
                     </div>
-                    <ul class="tp-lst col-6 float-right">
-                        <li id="buttonNaviWspieraj" style="padding-left: 3%; padding-right: 3%;"><i class="fas fa-hand-holding-heart theme-clr"></i><a href="#" id="wsparcieOSP" class="wspierajModal" title="" itemprop="url">Wspieraj nas</a></li>
-                        <li><i class="fas fa-envelope theme-clr"></i><a href="mailto:biuro@osp-swierzawa.pl" title="" itemprop="url">biuro@osp-swierzawa.pl</a></li>
-                        <li><i class="flaticon-telephone theme-clr"></i>75 713 53 38</li>
+                    <ul class="tp-lst">
+                        <li class="osp-tb-alarm"><i class="fas fa-triangle-exclamation theme-clr"></i>Numer alarmowy: <b>112</b></li>
+                        <li><i class="fas fa-envelope theme-clr"></i><a href="mailto:biuro@osp-swierzawa.pl" itemprop="url">biuro@osp-swierzawa.pl</a></li>
+                        <li class="osp-tb-wspieraj"><a href="#" id="wsparcieOSP" class="wspierajModal" itemprop="url"><i class="fas fa-hand-holding-heart"></i>Wspieraj nas</a></li>
                     </ul>
                 </div>
             </div>
@@ -368,24 +370,25 @@
                     <nav>
                         <div>
                             <ul>
-                                <li class="menu-item-has-children"><a class="brd-rd3" href="#" title="" itemprop="url">Witaj <i class="fas fa-angle-down"></i></a>
+                                <li class="menu-item-has-children"><a class="brd-rd3" href="#" title="" itemprop="url">O nas <i class="fas fa-angle-down"></i></a>
                                     <ul>
-                                        <li><a href="/dzialania-ratownicze" title="" itemprop="url">Aktualnosci</a></li>
+                                        <li><a href="/dzialania-ratownicze" title="" itemprop="url">Aktualności</a></li>
                                         <li><a href="/kampanie" title="" itemprop="url">Kampanie</a></li>
                                         <li><a href="/historia" title="" itemprop="url">Historia</a></li>
-                                        <li><a href="/zarzad" title="" itemprop="url">Zarzad</a></li>
-                                        <li><a href="/wyposazenie" title="" itemprop="url">Wyposazenie</a></li>
+                                        <li><a href="/zarzad" title="" itemprop="url">Zarząd</a></li>
+                                        <li><a href="/wyposazenie" title="" itemprop="url">Wyposażenie</a></li>
                                         <li><a href="/statut" title="" itemprop="url">Statut</a></li>
                                     </ul>
                                 </li>
+                                <li><a href="/dzialania-ratownicze" title="" itemprop="url">Aktualności</a></li>
                                 <li><a href="/MDP" title="" itemprop="url">MDP</a></li>
                                 <li><a href="/dokumenty" title="" itemprop="url">Dokumenty</a></li>
                                 <li><a href="/kontakt" title="" itemprop="url">Kontakt</a></li>
                                 <li class="menu-item-has-children"><a href="#" title="" itemprop="url">Warte uwagi <i class="fas fa-angle-down"></i></a>
                                     <ul>
-                                        <li><a href="/jakosc-powietrza" title="" itemprop="url">Jakosc powietrza</a></li>
+                                        <li><a href="/jakosc-powietrza" title="" itemprop="url">Jakość powietrza</a></li>
                                         <li><a href="/konkurs" title="" itemprop="url">Sprawdziany wiedzy</a></li>
-                                        <li><a href="/pdf/harmonogram2023.pdf" target="_blank" rel="noopener" title="" itemprop="url">Harmonogram zebran 2023</a></li>
+                                        <li><a href="/pdf/harmonogram2023.pdf" target="_blank" rel="noopener" title="" itemprop="url">Harmonogram zebrań 2023</a></li>
                                     </ul>
                                 </li>
                                 <li><a href="/wsparcie" class="wsparcie bg-danger text-white" title="" itemprop="url">Wsparcie</a></li>
@@ -407,31 +410,31 @@
                 <div class="logo"><a href="/" title="Logo" itemprop="url"><img src="/assets/images/logo2.png" alt="OSP Swierzawa logo" itemprop="image"></a></div>
                 <div class="rspn-cnt">
                     <span><i class="fas fa-envelope theme-clr"></i><a href="mailto:biuro@osp-swierzawa.pl" title="" itemprop="url">biuro@osp-swierzawa.pl</a></span>
-                    <span><i class="flaticon-telephone theme-clr"></i>75 713 53 38</span>
+                    <span><i class="fas fa-triangle-exclamation theme-clr"></i>Alarm: <b>112</b></span>
                 </div>
                 <span class="rspn-mnu-btn brd-rd5"><i class="fa fa-list-ul"></i></span>
             </div>
             <div class="rsnp-mnu">
                 <span class="rspn-mnu-cls"><i class="fa fa-times"></i></span>
                 <ul style="height: 100% !important;">
-                    <li class="menu-item-has-children"><a class="brd-rd3" href="#" title="" itemprop="url">Witaj <i class="fas fa-angle-down"></i></a>
+                    <li class="menu-item-has-children"><a class="brd-rd3" href="#" title="" itemprop="url">O nas <i class="fas fa-angle-down"></i></a>
                         <ul>
                             <li><a href="/historia" title="" itemprop="url">Historia</a></li>
-                            <li><a href="/zarzad" title="" itemprop="url">Zarzad</a></li>
-                            <li><a href="/wyposazenie" title="" itemprop="url">Wyposazenie</a></li>
+                            <li><a href="/zarzad" title="" itemprop="url">Zarząd</a></li>
+                            <li><a href="/wyposazenie" title="" itemprop="url">Wyposażenie</a></li>
                             <li><a href="/statut" title="" itemprop="url">Statut</a></li>
                         </ul>
                     </li>
                     <li><a href="/kampanie" title="" itemprop="url">Kampanie</a></li>
                     <li><a href="/MDP" title="" itemprop="url">MDP</a></li>
-                    <li><a href="/dzialania-ratownicze" title="" itemprop="url">Dzialania</a></li>
+                    <li><a href="/dzialania-ratownicze" title="" itemprop="url">Aktualności</a></li>
                     <li><a href="/dokumenty" title="" itemprop="url">Dokumenty</a></li>
                     <li><a href="/kontakt" title="" itemprop="url">Kontakt</a></li>
                     <li class="menu-item-has-children"><a href="#" title="" itemprop="url">Warte uwagi <i class="fas fa-angle-down"></i></a>
                         <ul>
-                            <li><a href="/jakosc-powietrza" title="" itemprop="url">Jakosc powietrza</a></li>
-                            <li><a href="/sprawdzian" title="" itemprop="url">Sprawdziany wiedzy</a></li>
-                            <li><a href="/pdf/harmonogram2023.pdf" target="_blank" rel="noopener" title="" itemprop="url">Harmonogram zebran 2023</a></li>
+                            <li><a href="/jakosc-powietrza" title="" itemprop="url">Jakość powietrza</a></li>
+                            <li><a href="/konkurs" title="" itemprop="url">Sprawdziany wiedzy</a></li>
+                            <li><a href="/pdf/harmonogram2023.pdf" target="_blank" rel="noopener" title="" itemprop="url">Harmonogram zebrań 2023</a></li>
                         </ul>
                     </li>
                     <li><a href="/wsparcie" class="wsparcie bg-danger text-white" title="" itemprop="url">Wsparcie</a></li>
@@ -441,64 +444,61 @@
 
         @yield('tresci')
 
-        <footer>
-            <div class="gap drk-bg">
-                <div class="container">
-                    <div class="ftr-dta remove-ext5">
-                        <div class="row">
-                            <div class="col-md-12 col-sm-12 col-lg-12">
-                                <div class="row">
-                                    <div class="col-md-5 col-sm-5 col-lg-5">
-                                        <div class="wdgt-bx">
-                                            <h5 itemprop="headline">Na skroty</h5>
-                                            <ul>
-                                                <li><a href="/historia" title="" itemprop="url"><i class="fas fa-angle-double-right"></i>Historia</a></li>
-                                                <li><a href="/zarzad" title="" itemprop="url"><i class="fas fa-angle-double-right"></i>Zarzad</a></li>
-                                                <li><a href="/wyposazenie" title="" itemprop="url"><i class="fas fa-angle-double-right"></i>Nasze wyposazenie</a></li>
-                                                <li><a href="/statut" title="" itemprop="url"><i class="fas fa-angle-double-right"></i>Statut</a></li>
-                                                <li><a href="/dokumenty" title="" itemprop="url"><i class="fas fa-angle-double-right"></i>Dokumenty</a></li>
-                                                <li><a href="/polityka-prywatnosci" title="" itemprop="url"><i class="fas fa-angle-double-right"></i>Polityka prywatnosci</a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-7 col-sm-7 col-lg-7">
-                                        <div class="wdgt-bx">
-                                            <h5 itemprop="headline">Ostatnie testy</h5>
-                                            <div class="ltst-wrp">
-                                                @php
-                                                    $sql = DB::table('testy')->orderByDesc('id')->limit(2)->get();
-                                                @endphp
-                                                @foreach ($sql as $q)
-                                                <div class="ltst-nws-bx">
-                                                    <a href="/konkurs/{{$q->url}}" title="" itemprop="url"><img src="{{\App\Support\Miniatura::url($q->zdjecie, 400)}}" alt="{{$q->tytul}}" itemprop="image" loading="lazy" decoding="async"></a>
-                                                    <div class="ltst-nws-inf">
-                                                        <h6 itemprop="headline"><a href="/konkurs/{{$q->url}}" title="" itemprop="url">{{$q->tytul}}</a></h6>
-                                                        <span><a href="/konkurs/{{$q->url}}" title="" itemprop="url">{{$q->opis}}</a></span>
-                                                    </div>
-                                                </div>
-                                                @endforeach
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+        @php
+            $testyStopka = DB::table('testy')->select('tytul', 'url', 'zdjecie', 'opis')->orderByDesc('id')->limit(2)->get();
+        @endphp
+        <footer class="osp-stopka">
+            <div class="container">
+                <div class="osp-stopka-siatka">
+                    <div>
+                        <div class="osp-stopka-logo">
+                            <img src="/assets/images/logo.png" alt="" loading="lazy" width="58" height="58">
+                            <div><strong>OSP Świerzawa</strong><span>Ochotnicza Straż Pożarna</span></div>
+                        </div>
+                        <p>Jednostka w strukturach Krajowego Systemu Ratowniczo-Gaśniczego. Gasimy pożary, ratujemy na drogach i pomagamy mieszkańcom gminy Świerzawa.</p>
+                        <span class="osp-alarm-112"><i class="fas fa-triangle-exclamation"></i>W nagłym wypadku dzwoń <b>112</b></span>
+                    </div>
+                    <div>
+                        <h5>Na skróty</h5>
+                        <ul>
+                            <li><a href="/dzialania-ratownicze">Aktualności</a></li>
+                            <li><a href="/historia">Historia</a></li>
+                            <li><a href="/zarzad">Zarząd</a></li>
+                            <li><a href="/wyposazenie">Wyposażenie</a></li>
+                            <li><a href="/statut">Statut</a></li>
+                            <li><a href="/dokumenty">Dokumenty</a></li>
+                            <li><a href="/polityka-prywatnosci">Polityka prywatności</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5>Kontakt</h5>
+                        <ul class="osp-kontakt-lista">
+                            <li><i class="fas fa-location-dot"></i><span>ul. Złotoryjska 23A<br>59-540 Świerzawa</span></li>
+                            <li><i class="fas fa-envelope"></i><a href="mailto:biuro@osp-swierzawa.pl">biuro@osp-swierzawa.pl</a></li>
+                        </ul>
+                        <div class="osp-social" style="margin-top:18px">
+                            <a href="https://www.facebook.com/ospswierzawa" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/osp_swierzawa/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.tiktok.com/@jagoda2883" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
                         </div>
                     </div>
+                    <div>
+                        <h5>Sprawdź swoją wiedzę</h5>
+                        <ul class="osp-stopka-testy">
+                            @foreach ($testyStopka as $t)
+                                <li><a href="/konkurs/{{ $t->url }}"><img src="{{ \App\Support\Miniatura::url($t->zdjecie, 400) }}" alt="" loading="lazy" decoding="async"><span><strong>{{ $t->tytul }}</strong><small>{{ \Illuminate\Support\Str::limit($t->opis, 70) }}</small></span></a></li>
+                            @endforeach
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="osp-stopka-dol">
+                <div class="container">
+                    <span>&copy; {{ date('Y') }} Ochotnicza Straż Pożarna w Świerzawie</span>
+                    <a href="https://rataq.pl" target="_blank" rel="noopener">Realizacja: RATAQ.PL</a>
                 </div>
             </div>
         </footer>
-
-        <div class="btm-br drk-bg">
-            <div class="container">
-                <div class="cpyrgt float-left"><p itemprop="description"><a href="https://rataq.pl" title="" itemprop="url" target="_blank" rel="noopener">RATAQ.PL - Tworzenie i pozycjonowanie stron internetowych</a> &copy; 2021 - {{ date("Y") }} / OSP Swierzawa</p></div>
-                <div class="scl-sbcrb float-right">
-                    <div class="scl3">
-                        <a href="https://www.facebook.com/ospswierzawa" title="Facebook" itemprop="url" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/osp_swierzawa/" title="Instagram" itemprop="url" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
 
     </main>
 
@@ -571,22 +571,25 @@
     <script src="/assets/js/slick.min.js"></script>
     <script src="/assets/js/custom-scripts.js"></script>
     <script src="/js/rataqPLtesty.js"></script>
-    <script src="/js/wpisy.js"></script>
-    <script src="/js/rtqModal.js"></script>
+    <script src="/js/wpisy.js?v=2"></script>
+    <script src="/js/rtqModal.js?v=2"></script>
     <script src="/js/harnas.js"></script>
     <script src="/assets/js/featherlight.js"></script>
     <script src="/assets/js/featherlight.gallery.js"></script>
 
     <script>
-        $('#trescWpisu a').on('click', function(e) {
-            if ($(this).hasClass('justLink')) {
-                window.open($(this).attr('href'), '_blank');
-            } else if ($(e.target).is('img')) {
-                $(e.target).featherlight({
-                    targetAttr: 'src'
-                });
+        // Treść wpisów/podstron: zdjęcia otwierają się w podglądzie, linki zewnętrzne w nowej karcie
+        $('#trescWpisu a').each(function () {
+            if (this.hostname && this.hostname !== location.hostname) {
+                this.target = '_blank';
+                this.rel = 'noopener';
             }
-            e.preventDefault();
+        });
+        $('#trescWpisu').on('click', 'a', function (e) {
+            // zdjęcia mają data-featherlight="image" i same otwierają podgląd - link nie może przy tym przeładować strony
+            if ($(this).find('img[data-featherlight]').length && !$(this).hasClass('justLink')) {
+                e.preventDefault();
+            }
         });
 
         $('#close_popup').on('click', function() {

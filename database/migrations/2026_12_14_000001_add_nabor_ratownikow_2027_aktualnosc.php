@@ -44,7 +44,7 @@ return new class extends Migration
 
 <h3>Jak dołączyć?</h3>
 <p>Nie musisz mieć doświadczenia – wystarczą chęci, odpowiedzialność i gotowość do nauki. Jeśli nie jesteś jeszcze członkiem OSP Świerzawa, pomożemy Ci przejść przez formalności i przygotować się do kursu.</p>
-<p>Zadzwoń: <strong><a href="tel:757135338" class="justLink">75 713 53 38</a></strong>, napisz: <strong><a href="mailto:biuro@osp-swierzawa.pl" class="justLink">biuro@osp-swierzawa.pl</a></strong>, odezwij się na naszym <a href="https://www.facebook.com/ospswierzawa" class="justLink" target="_blank" rel="noopener">Facebooku</a> lub po prostu odwiedź remizę.</p>
+<p>Napisz na: <strong><a href="mailto:biuro@osp-swierzawa.pl" class="justLink">biuro@osp-swierzawa.pl</a></strong>, odezwij się na naszym <a href="https://www.facebook.com/ospswierzawa" class="justLink" target="_blank" rel="noopener">Facebooku</a> lub po prostu odwiedź remizę.</p>
 
 <p><strong>Dołącz do nas – razem jesteśmy tam, gdzie potrzebna jest pomoc!</strong></p>
 HTML;

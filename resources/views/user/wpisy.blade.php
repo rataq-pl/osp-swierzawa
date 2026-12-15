@@ -1,61 +1,54 @@
 @extends('user.theme')
 @section('tresci')
-        <section>
-            <div class="gap black-layer opc8 overlap144">
-                <div class="fixed-bg2" style="background-image: url(/miniatury/1920/upload/blog/cars-burning-scaled.jpg.webp); background-attachment:fixed;"></div>
-                <div class="container">
-                    <div class="pg-tp-wrp">
-                        <h1 itemprop="headline">{{$co}}</h1>
-                        <ol class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="/" title="" itemprop="url">Start</a></li>
-                            <li class="breadcrumb-item active">{{$co}}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section>
-            <div class="gap">
-                <div class="container">
-                    <div class="blg-sec remove-ext5">
-                        <div class="row">
-                            @foreach ($wpisy as $wpis)
-                                @php
-                                    $autor = DB::table('users')->where('id', $wpis -> autor)->first();
-                                    $wstep = App\Http\Controllers\Blog::tylkoWstep($wpis -> tresc);
-                                @endphp
-                            <div class="col-md-4 col-sm-6 col-lg-4 wpisBlog">
-                                <div class="blg-bx">
-                                    <div class="blg-thmb" style="height: 250px; background:url({{\App\Support\Miniatura::url($wpis->zdjecie, 700)}}) no-repeat; background-size:cover;" loading="lazy"></div>
-                                    <div class="blg-inf">
-                                        <h6 itemprop="headline"><a href="/b/{{$wpis -> url}}" title="{{$wpis -> tytul}}" itemprop="url">{{$wpis -> tytul}}</a></h6>
-                                        <ul class="pst-mta">
-                                            <li><i class="fas fa-user"></i><a href="#" title="" itemprop="url">{{$autor -> imie}} {{$autor -> nazwisko}}</a></li>
-                                        </ul>
-                                        <p itemprop="description">{{strip_tags($wstep)}}</p>
-                                        <a href="/b/{{$wpis -> url}}" title="" itemprop="url">Przeczytaj</a>
-                                    </div>
-                                </div>
-                            </div>
-                            @endforeach
-                            <div id="noweDodaj">
+    @php
+        $sciezka = request()->segment(1);
+        $filtry = [
+            ['Działania ratownicze', 'dzialania-ratownicze'],
+            ['Kampanie', 'kampanie'],
+            ['MDP', 'MDP'],
+        ];
+        $opisy = [
+            'dzialania-ratownicze' => 'Relacje z interwencji naszej jednostki – pożary, wypadki drogowe, zdarzenia pogodowe i inne działania ratownicze.',
+            'kampanie' => 'Kampanie społeczne i porady, dzięki którym łatwiej uniknąć zagrożeń.',
+            'MDP' => 'Z życia Młodzieżowej Drużyny Pożarniczej OSP Świerzawa.',
+        ];
+        $pierwszy = $wpisy->first();
+    @endphp
 
-                            </div>
-                        </div>
-                    </div><!-- Blog Sec -->
-                    @php
-                        if($wszystkich > 10){
-                            $stronnicowanie = '<li class="page-item"><a id="pokazWiecejWpisow" data-src="'.request()->segment(1).'" class="theme-btn brd-rd30" itemprop="url" style="color:#fff; cursor:pointer;">POKAŻ WIĘCEJ</a></li>';
-                        }else{
-                            $stronnicowanie = '';
-                        }
-                    @endphp
-                    <div class="pgn-wrp text-center">
-                        <ul class="pagination">
-                            {!!$stronnicowanie!!}
-                        </ul>
-                    </div><!-- Pagination Wrap -->
+    @include('user.partials.naglowekStrony', [
+        'naglowek' => $co,
+        'okruszki' => [['Aktualności', null]],
+        'opis' => $opisy[$sciezka] ?? null,
+    ])
+
+    <section class="osp-sekcja osp-szara">
+        <div class="container">
+            <nav class="osp-lista-filtry" aria-label="Kategorie wpisów">
+                @foreach ($filtry as $f)
+                    <a href="/{{ $f[1] }}" class="{{ $sciezka === $f[1] ? 'aktywny' : '' }}">{{ $f[0] }}</a>
+                @endforeach
+            </nav>
+
+            @if ($pierwszy)
+                <div class="wpisBlog" style="margin-bottom:28px">
+                    @include('user.partials.kartaWpisu', ['wpis' => $pierwszy, 'duza' => true])
                 </div>
+            @endif
+
+            <div class="osp-siatka" id="listaWpisow">
+                @foreach ($wpisy->slice(1) as $wpis)
+                    <div class="wpisBlog">@include('user.partials.kartaWpisu', ['wpis' => $wpis])</div>
+                @endforeach
+                <div id="noweDodaj"></div>
             </div>
-        </section>
+
+            @if ($wszystkich > count($wpisy))
+                <div class="osp-wiecej-wpisow">
+                    <button type="button" id="pokazWiecejWpisow" class="osp-btn osp-btn-red" data-src="{{ $sciezka }}" data-wszystkich="{{ $wszystkich }}">
+                        Pokaż starsze wpisy <i class="fas fa-arrow-down"></i>
+                    </button>
+                </div>
+            @endif
+        </div>
+    </section>
 @endsection

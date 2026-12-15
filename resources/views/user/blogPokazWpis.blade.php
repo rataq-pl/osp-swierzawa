@@ -84,6 +84,12 @@
                         </div>
                     @endif
 
+                    @if ($q->url !== 'wspieraj-osp-swierzawa-robiac-zakupy-online-program-fanimani-pl')
+                        <a href="/b/wspieraj-osp-swierzawa-robiac-zakupy-online-program-fanimani-pl" class="osp-baner-fanimani osp-baner-pod-trescia">
+                            <img src="/assets/images/osp.jpg" alt="Wspieraj OSP Świerzawa, robiąc zakupy online" loading="lazy">
+                        </a>
+                    @endif
+
                     <div class="osp-udostepnij">
                         Udostępnij:
                         <a href="https://www.facebook.com/sharer/sharer.php?u={{ $adres }}" target="_blank" rel="noopener" aria-label="Udostępnij na Facebooku"><i class="fab fa-facebook-f"></i></a>
@@ -95,9 +101,6 @@
 
                 <div class="osp-przyklejony">
                     @include('user.partials.panelBoczny', ['bezMenu' => true])
-                    <a href="/b/wspieraj-osp-swierzawa-robiac-zakupy-online-program-fanimani-pl" class="osp-baner-fanimani">
-                        <img src="/assets/images/osp.jpg" alt="Wspieraj OSP Świerzawa, robiąc zakupy online" loading="lazy">
-                    </a>
                     @include('user.partials.ospanelBaner')
                 </div>
             </div>

@@ -240,6 +240,8 @@ nav > div > ul ul{border-radius:0 0 10px 10px;overflow:hidden;box-shadow:0 18px 
 .osp-przyklejony .osp-panel{position:static;}
 .osp-baner-fanimani{display:block;border-radius:12px;overflow:hidden;box-shadow:var(--osp-shadow);}
 .osp-baner-fanimani img{display:block;width:100%;height:auto;}
+.osp-baner-pod-trescia{margin:40px 0 0;transition:transform .25s ease, box-shadow .25s ease;}
+.osp-baner-pod-trescia:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.18);}
 /* Baner OSPanel.pl - kolorystyka materiałów OSPanel */
 .osp-ospanel{position:relative;display:block;padding:24px;border-radius:var(--osp-radius);overflow:hidden;color:#fff;
     background:radial-gradient(circle at 0 0, #5a3323 0, rgba(90,51,35,0) 55%), linear-gradient(160deg, #241a22 0%, #0f1424 55%, #0b1733 100%);

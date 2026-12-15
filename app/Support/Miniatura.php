@@ -12,7 +12,8 @@ class Miniatura
 {
     public const SZEROKOSCI = [400, 700, 1200, 1920];
     public const KATALOG = 'miniatury';
-    private const ROZSZERZENIA = ['jpg', 'jpeg', 'png', 'webp'];
+    // '' - stare uploady bez rozszerzenia (często HEIC z iPhone'a)
+    private const ROZSZERZENIA = ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif', ''];
 
     public static function url(?string $zrodlo, int $szerokosc): string
     {
@@ -81,12 +82,14 @@ class Miniatura
         }
 
         @ini_set('memory_limit', '512M');
-        $obraz = match (strtolower(pathinfo($sciezka, PATHINFO_EXTENSION))) {
-            'jpg', 'jpeg' => @imagecreatefromjpeg($zrodlo),
-            'png' => @imagecreatefrompng($zrodlo),
-            'webp' => @imagecreatefromwebp($zrodlo),
-            default => false,
-        };
+        // Format po zawartości, nie po rozszerzeniu - iPhone zapisuje HEIC także jako ".jpg"
+        if (Heic::jestHeic($zrodlo)) {
+            $zrodlo = Heic::kopiaJpg($sciezka);
+            if ($zrodlo === null) {
+                return null; // przeglądarka odwiedzającego przekonwertuje plik (public/js/heic.js)
+            }
+        }
+        $obraz = @imagecreatefromstring((string) file_get_contents($zrodlo));
         if (!$obraz) {
             return null;
         }
@@ -127,6 +130,9 @@ class Miniatura
     private static function obrocWgExif($obraz, string $plik)
     {
         if (!function_exists('exif_read_data')) {
+            return $obraz;
+        }
+        if (@exif_imagetype($plik) !== IMAGETYPE_JPEG) {
             return $obraz;
         }
         $exif = @exif_read_data($plik);

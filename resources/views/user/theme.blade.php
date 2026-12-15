@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="/assets/css/osp-pro.css?v={{ filemtime(public_path('assets/css/osp-pro.css')) }}">
 
     <script src="/assets/js/jquery.min.js"></script>
+    <script src="/js/heic.js?v={{ filemtime(public_path('js/heic.js')) }}"></script>
 
     {{-- reCAPTCHA (~400 KB JS) tylko tam, gdzie jest formularz --}}
     @if (request()->is('kontakt'))
@@ -623,7 +624,7 @@
     <script>
         // Lightbox: featherlight rozpoznaje zdjęcia po rozszerzeniu - dopisujemy .webp (miniatury), inaczej pokazuje plik jako tekst
         if ($.featherlight) {
-            $.featherlight.contentFilters.image.regex = /\.(png|jpe?g|gif|tiff?|bmp|svg|webp)(\?\S*)?$/i;
+            $.featherlight.contentFilters.image.regex = /(^blob:|\.(png|jpe?g|gif|tiff?|bmp|svg|webp)(\?\S*)?$)/i; // blob: - zdjęcia HEIC przekonwertowane w przeglądarce (js/heic.js)
         }
         function duzaWersja(src) {
             return (src || '').replace('/miniatury/400/', '/miniatury/1920/').replace('/miniatury/700/', '/miniatury/1920/').replace('/miniatury/1200/', '/miniatury/1920/');
@@ -638,7 +639,7 @@
         $('#trescWpisu img').css('cursor', 'zoom-in').on('click', function (e) {
             var link = $(this).closest('a');
             // obrazek-link do innej strony (np. baner) zostawiamy jako zwykły link
-            if (link.length && !/\.(png|jpe?g|gif|webp)(\?\S*)?$/i.test(link.attr('href') || '')) return;
+            if (link.length && !/(^blob:|\.(png|jpe?g|gif|webp)(\?\S*)?$)/i.test(link.attr('href') || '')) return;
             e.preventDefault();
             $.featherlight(duzaWersja(this.currentSrc || this.src), {type: 'image'});
         });

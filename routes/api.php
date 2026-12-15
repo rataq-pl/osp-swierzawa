@@ -14,6 +14,9 @@ Route::post('oznaczGotowy', [Konkursy::class, 'oznaczGotowy']);
 Route::post('wyslijWyniki', [Konkursy::class, 'wyslijWyniki']);
 Route::post('pobierzStarsze', [Glowna::class, 'pobierzStarsze']);
 
+// Konwersja zdjęć HEIC z iPhone'a wykonana w przeglądarce (public/js/heic.js)
+Route::post('heic', [\App\Http\Controllers\Miniatury::class, 'heic'])->middleware('throttle:30,1');
+
 // Public endpoints
 Route::prefix('v1')->group(function () {
     Route::get('ping', [PingController::class, 'index']);

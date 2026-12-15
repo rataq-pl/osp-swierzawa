@@ -126,6 +126,7 @@
                 $('.edytor').summernote();
             });
         </script>
+        <script src="/js/heicUpload.js?v={{ filemtime(public_path('js/heicUpload.js')) }}"></script>
         @yield('skrypty')
 </body>
 </html>

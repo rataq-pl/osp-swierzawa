@@ -29,7 +29,7 @@
     <script src="/js/heic.js?v={{ filemtime(public_path('js/heic.js')) }}"></script>
 
     {{-- reCAPTCHA (~400 KB JS) tylko tam, gdzie jest formularz --}}
-    @if (request()->is('kontakt'))
+    @if (request()->is('kontakt') || request()->is('b/'.\App\Http\Controllers\Zgloszenia::WPIS))
     {!! Lunaweb\RecaptchaV3\Facades\RecaptchaV3::initJs() !!}
     @endif
 </head>

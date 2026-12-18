@@ -70,6 +70,7 @@ class Zgloszenia extends Controller
         if (!self::trybTestowy()) {
             $wynik = RecaptchaV3::verify($request->input('g-recaptcha-response'), 'zgloszenie');
             if ($wynik === false || $wynik < 0.5) {
+                Log::info('Zgłoszenie naboru odrzucone przez reCAPTCHA', ['wynik' => $wynik, 'ip' => $request->ip(), 'ua' => $request->userAgent()]);
                 return redirect($powrot)->withInput()->with('zgloszenieBlad',
                     'Zabezpieczenie antyspamowe odrzuciło formularz. Spróbuj ponownie albo napisz na biuro@osp-swierzawa.pl.');
             }

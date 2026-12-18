@@ -1,9 +1,5 @@
 @extends('admin.theme')
+@section('tytul', 'Usuwanie materiału wideo')
 @section('tresci')
-<div class="starter-template">
-    <form method="POST">
-        @csrf
-        <input type="submit" class="btn btn-danger" value="Potwierdź usunięcie"/>
-    </form>
-</div>
+@include('admin.partials.potwierdzUsuniecie', ['co' => 'ten materiał wideo'])
 @endsection

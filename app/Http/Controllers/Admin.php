@@ -429,7 +429,7 @@ class Admin extends Controller
         return redirect('/admin/blog')->with('komunikat', $komunikat);
     }
     public function blogDodaj(){
-        return view('user.blogDodaj', [
+        return view('admin.blogDodaj', [
             'komunikat' => session('komunikat')
             
         ]);
@@ -631,16 +631,7 @@ class Admin extends Controller
         ]);
     }
     public function komunikat($class, $tytul, $tresc){
-        return '
-            <div class="col-md-12 alert alert-'.$class.'">
-                <h3 class="text-center">
-                    '.$tytul.'
-                </h3>
-                <p class="text-center">
-                    '.$tresc.'
-                </p>
-            </div>
-        ';
+        return '<div class="alert alert-'.$class.'" role="alert"><h5>'.$tytul.'</h5>'.($tresc ? '<p>'.$tresc.'</p>' : '').'</div>';
     }
     public function jesli_w_tresci_jest_img_base64(&$tresc){
         $czy = strpos($tresc, 'src="data:image');

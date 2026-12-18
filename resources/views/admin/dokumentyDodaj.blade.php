@@ -1,17 +1,31 @@
 @extends('admin.theme')
+@section('tytul', 'Dodaj dokumenty')
 @section('tresci')
-    <div class="starter-template">
-        <div class="col-md-8 offset-2">
-            <form method="POST" enctype="multipart/form-data" autocomplete="off">
-                @csrf
-                <label>Nazwa</label>
-                <input type="text" name="nazwa" class="form-control" placeholder="Wprowadź nazwę dla dokumentów..."/><br /><br />
-                <label>Dokumenty</label><br />
-                <input type="file" name="dokumenty[]" multiple/><br /><br />
-                <label>Opis dokumentów:</label><br />
-                <textarea name="opis" class="form-control" placeholder="Wprowadź opis mówiący o udostępnianych dokumentach..."></textarea>
-                <input type="submit" class="btn btn-dark float-right" value="Dodaj" style="margin-top:5%;"/>
-            </form>
-        </div>
+<div class="a-naglowek">
+    <div>
+        <a href="/admin/dokumenty" class="a-wstecz"><i class="fa-solid fa-arrow-left"></i> Dokumenty</a>
+        <h1>Dodaj dokumenty</h1>
     </div>
+</div>
+<div class="card" style="max-width:720px;">
+    <form method="POST" enctype="multipart/form-data" autocomplete="off" class="card-body">
+        @csrf
+        <div class="form-group">
+            <label for="d-nazwa">Nazwa</label>
+            <input type="text" id="d-nazwa" name="nazwa" class="form-control" placeholder="np. Sprawozdanie finansowe 2026" required>
+        </div>
+        <div class="form-group">
+            <label>Pliki</label>
+            <label class="a-plik"><i class="fa-solid fa-file-arrow-up"></i> Wybierz pliki (można kilka naraz)<input type="file" name="dokumenty[]" multiple required></label>
+        </div>
+        <div class="form-group">
+            <label for="d-opis">Opis</label>
+            <textarea id="d-opis" name="opis" rows="4" class="form-control" placeholder="Krótko: czego dotyczą udostępniane dokumenty"></textarea>
+        </div>
+        <div class="a-stopka-formularza">
+            <a href="/admin/dokumenty" class="btn btn-light">Anuluj</a>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Dodaj</button>
+        </div>
+    </form>
+</div>
 @endsection

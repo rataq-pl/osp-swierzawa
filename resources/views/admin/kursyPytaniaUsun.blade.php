@@ -1,11 +1,5 @@
 @extends('admin.theme')
+@section('tytul', 'Usuwanie pytania')
 @section('tresci')
-    <div class="starter-template">
-        <div class="col-md-4 offset-4">
-            <form method="POST" enctype="multipart/form-data" autocomplete="off">
-                @csrf
-                <input type="submit" class="btn btn-danger" value="Potwierdź usunięcie"/>
-            </form>
-        </div>
-    </div>
+@include('admin.partials.potwierdzUsuniecie', ['co' => 'to pytanie'])
 @endsection

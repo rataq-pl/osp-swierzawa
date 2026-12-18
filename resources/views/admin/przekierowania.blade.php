@@ -1,13 +1,15 @@
 @extends('admin.theme')
+@section('tytul', 'Przekierowania e-mail')
 @section('tresci')
-<div class="starter-template" style="display: flex; flex-wrap: wrap; justify-content: center;">
-    <div class="col-12">
-        {!!$komunikat!!}
+<div class="a-naglowek">
+    <div>
+        <h1>Przekierowania e-mail</h1>
+        <p>Reguły przekierowań poczty ze skrzynki {{$skrzynka}}.</p>
     </div>
-    <div class="col-10">
-        <div class="col-12 d-flex pb-3" style="justify-content: space-between;">
-            <h3 class="title">Przekierowania poczty {{$skrzynka}}</h3>
-        </div>
+</div>
+{!!$komunikat!!}
+<div>
+    <div>
 
         <div class="d-flex mb-4" id="do-otwarcia" style="gap: 16px; flex-wrap: wrap; align-items: stretch;">
             <div class="card" style="flex: 1.2; min-width: 260px;">
@@ -45,14 +47,14 @@
                 </div>
             @endforeach
         </div>
-        <p class="text-muted">
+        <p class="text-muted small">
             Co minutę nowe wiadomości ze skrzynki {{$skrzynka}} są sprawdzane pod kątem aliasu, przez który trafiły
             (np. <code>dominika33@osp-swierzawa.pl</code>). Wzorzec <code>dominika*</code> lub sam początek <code>dominika</code>
             pasuje do wszystkich aliasów zaczynających się od „dominika”. Gdy pasuje kilka reguł, wygrywa dłuższy (bardziej szczegółowy) wzorzec.
             Wiadomości bez pasującej reguły zostają w skrzynce, oznaczone jako przeczytane.
         </p>
 
-        <form action="/admin/przekierowania" method="post" class="mb-4">
+        <form action="/admin/przekierowania" method="post" class="card mb-4 p-2">
             @csrf
             @if($edycja)
                 <input type="hidden" name="id" value="{{$edycja->id}}"/>
@@ -83,6 +85,7 @@
             @endif
         </form>
 
+        <div class="card a-karta-tabela mb-4"><div class="card-body"><div class="table-responsive">
         <table class="table table-striped table-sm">
             <thead>
                 <th>Alias</th>
@@ -112,6 +115,7 @@
                 @endforelse
             </tbody>
         </table>
+        </div></div></div>
 
         <h4 class="title mt-5" id="adresaci">Kto ile wiadomości otrzymał</h4>
         <p class="text-muted">
@@ -121,7 +125,7 @@
         @if($adresaci['adresaci']->isEmpty())
             <div class="alert alert-secondary">Brak przekierowanych wiadomości.</div>
         @else
-            <div class="table-responsive mb-4">
+            <div class="card a-karta-tabela mb-4"><div class="card-body table-responsive">
                 <table class="table table-striped table-sm" style="font-size: 0.9em; white-space: nowrap;">
                     <thead>
                         <th>Adresat</th>
@@ -158,7 +162,7 @@
                         </tr>
                     </tfoot>
                 </table>
-            </div>
+            </div></div>
         @endif
 
         <h4 class="title mt-5" id="konkurencja">Statystyka konkurencji</h4>
@@ -175,7 +179,7 @@
         @if(!$konkurencja['jednostki'])
             <div class="alert alert-secondary">Brak danych - pojawią się po pierwszym uruchomieniu <code>php artisan harnas:konkurencja</code>.</div>
         @else
-            <div class="table-responsive mb-4">
+            <div class="card a-karta-tabela mb-4"><div class="card-body table-responsive">
                 <table class="table table-striped table-sm" style="font-size: 0.9em; white-space: nowrap;">
                     <thead>
                         <th>#</th>
@@ -222,7 +226,7 @@
                         @endforeach
                     </tbody>
                 </table>
-            </div>
+            </div></div>
         @endif
 
         @if($konkurencja['wykres']['jednostki']->isNotEmpty())
@@ -261,6 +265,7 @@
             </div>
             <div class="col-3 px-1"><div class="alert alert-danger text-center mb-0"><h3 class="mb-0">{{$licznik['blad']}}</h3>błędów wysyłki</div></div>
         </div>
+        <div class="card a-karta-tabela mb-3"><div class="card-body"><div class="table-responsive">
         <table class="table table-striped table-sm" style="font-size: 0.9em;">
             <thead>
                 <th>Data</th>
@@ -295,6 +300,7 @@
                 @endforelse
             </tbody>
         </table>
+        </div></div></div>
         <div class="d-flex justify-content-between align-items-center">
             <small class="text-muted">Wpisy {{$log->firstItem() ?? 0}}–{{$log->lastItem() ?? 0}} z {{$log->total()}}</small>
             {{ $log->links('pagination::bootstrap-4') }}

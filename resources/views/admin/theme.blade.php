@@ -1,136 +1,120 @@
-
+@php
+    $uzytkownik = request()->user();
+    $superAdmin = $uzytkownik && $uzytkownik->role === 'super_admin';
+    $noweZgloszenia = \App\Http\Controllers\Zgloszenia::nowych();
+    $podstrony = [
+        'historia' => 'Historia',
+        'zarzad' => 'Zarząd',
+        'wyposazenie' => 'Wyposażenie',
+        'statut' => 'Statut',
+        'jakosc-powietrza' => 'Jakość powietrza',
+        'polityka-prywatnosci' => 'Polityka prywatności',
+        'zbiorka-elektro-smieci-osp-swierzawa' => 'Elektro-śmieci',
+        'wsparcie' => 'Wspieraj',
+    ];
+    $aktywny = fn (...$wzorce) => request()->is(...$wzorce) ? 'aktywny' : '';
+@endphp
 <!doctype html>
-<html lang="en">
-  <head>
+<html lang="pl">
+<head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="www.rataq.pl">
-    <title>Panel administracyjny</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>@hasSection('tytul')@yield('tytul') · @endif Panel OSP Świerzawa</title>
+    <link rel="icon" href="/assets/images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css" integrity="sha512-P5MgMn1jBN01asBgU0z60Qk4QxiXo86+wlFahKrsQf37c9cro517WzVSPPV1tDKzhku2iJ2FVgL67wG03SGnNA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.css">
+    <link rel="stylesheet" href="/assets/css/admin.css?v={{ filemtime(public_path('assets/css/admin.css')) }}">
+    @yield('style')
+</head>
+<body>
+<aside class="a-side" id="menu">
+    <a href="/admin" class="a-brand">
+        <img src="/assets/images/favicon.png" alt="">
+        <div><strong>OSP Świerzawa</strong><span>Panel administracyjny</span></div>
+    </a>
+    <nav class="a-nav">
+        <a href="/admin" class="{{ $aktywny('admin') }}"><i class="fa-solid fa-gauge"></i> Pulpit</a>
 
-    <!-- Bootstrap core CSS -->
-    
-    <style>
-        .bd-placeholder-img {
-            font-size: 1.125rem;
-            text-anchor: middle;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
+        <div class="a-nav-label">Treści</div>
+        <a href="/admin/blog" class="{{ $aktywny('admin/blog', 'admin/blog/edytuj/*', 'admin/blog/usun/*', 'admin/blog/video/*', 'admin/galeria/*') }}"><i class="fa-solid fa-newspaper"></i> Aktualności</a>
+        <a href="/admin/blog/dodaj" class="{{ $aktywny('admin/blog/dodaj') }}"><i class="fa-solid fa-pen-to-square"></i> Nowy wpis</a>
+        <details @if (request()->is('admin/podstrona/*')) open @endif>
+            <summary><i class="fa-solid fa-file-lines"></i> Podstrony <i class="fa-solid fa-chevron-right a-strzalka"></i></summary>
+            @foreach ($podstrony as $url => $nazwa)
+                <a href="/admin/podstrona/{{ $url }}" class="{{ $aktywny('admin/podstrona/'.$url) }}">{{ $nazwa }}</a>
+            @endforeach
+        </details>
+        <a href="/admin/dokumenty" class="{{ $aktywny('admin/dokumenty*') }}"><i class="fa-solid fa-folder-open"></i> Dokumenty</a>
+        <a href="/admin/sponsorzy" class="{{ $aktywny('admin/sponsorzy*') }}"><i class="fa-solid fa-handshake"></i> Sponsorzy</a>
+        <a href="/admin/kursy" class="{{ $aktywny('admin/kursy*') }}"><i class="fa-solid fa-clipboard-question"></i> Testy wiedzy</a>
 
-        @media (min-width: 768px) {
-            .bd-placeholder-img-lg {
-                font-size: 3.5rem;
-            }
-        }
-        body {
-            padding-top: 5rem;
-        }
-        .starter-template {
-            padding: 3rem 1.5rem;
-            text-align: center;
-        }
-        .mozliwaOdpVal {
-            padding: 2%;
-        }
-        .note-editable{
-            min-height:250px;
-        }
-    </style>
-    
-  </head>
-  <body>
-    <nav class="navbar navbar-expand-md navbar-dark bg-dark fixed-top">
-  <a class="navbar-brand" href="#">Navbar</a>
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
+        <div class="a-nav-label">Jednostka</div>
+        <a href="/admin/zgloszenia" class="{{ $aktywny('admin/zgloszenia*') }}"><i class="fa-solid fa-user-plus"></i> Zgłoszenia do OSP @if ($noweZgloszenia)<span class="a-licznik">{{ $noweZgloszenia }}</span>@endif</a>
+        <a href="/admin/przekierowania" class="{{ $aktywny('admin/przekierowania*') }}"><i class="fa-solid fa-envelope-open-text"></i> Przekierowania e-mail</a>
 
-  <div class="collapse navbar-collapse" id="navbarsExampleDefault">
-    <ul class="navbar-nav mr-auto">
-      <li class="nav-item active">
-        <a class="nav-link" href="/admin">Start <span class="sr-only">Główna</span></a>
-      </li>
-      <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Aktualności</a>
-        <div class="dropdown-menu" aria-labelledby="dropdown01">
-          <a class="dropdown-item" href="/admin/blog/dodaj">Dodaj wpis</a>
-          <a class="dropdown-item" href="/admin/blog">Wszystkie</a>
+        <div class="a-nav-label">Konto</div>
+        <a href="/admin/profile" class="{{ $aktywny('admin/profile') }}"><i class="fa-solid fa-key"></i> Profil i API</a>
+        @if ($superAdmin)
+            <a href="/admin/administratorzy" class="{{ $aktywny('admin/administratorzy*') }}"><i class="fa-solid fa-users-gear"></i> Administratorzy</a>
+        @endif
+    </nav>
+    <div class="a-side-stopka">
+        <a href="/" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> osp-swierzawa.pl</a>
+    </div>
+</aside>
+<div class="a-cien" onclick="document.body.classList.remove('menu-otwarte')"></div>
+
+<div class="a-main">
+    <header class="a-top">
+        <button type="button" class="a-hamburger" aria-label="Menu" onclick="document.body.classList.toggle('menu-otwarte')"><i class="fa-solid fa-bars"></i></button>
+        <div class="a-top-tytul">@yield('tytul', 'Panel administracyjny')</div>
+        <div class="a-top-akcje">
+            <a href="/" target="_blank" class="btn btn-light btn-sm d-none d-sm-inline-flex"><i class="fa-solid fa-globe"></i> Zobacz stronę</a>
+            @if ($uzytkownik)
+                <div class="dropdown">
+                    <button type="button" class="a-uzytkownik" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <span class="a-avatar">{{ mb_substr($uzytkownik->imie ?: $uzytkownik->name, 0, 1) }}</span>
+                        <span class="a-uzytkownik-nazwa">{{ trim(($uzytkownik->imie ?? '').' '.($uzytkownik->nazwisko ?? '')) ?: $uzytkownik->name }}</span>
+                        <i class="fa-solid fa-chevron-down" style="font-size:10px;color:var(--a-muted);"></i>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <a class="dropdown-item" href="/admin/profile"><i class="fa-solid fa-user"></i> Profil i tokeny API</a>
+                        <a class="dropdown-item" href="/admin/zmien-haslo"><i class="fa-solid fa-lock"></i> Zmień hasło</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-danger" href="/admin/wyloguj"><i class="fa-solid fa-right-from-bracket text-danger"></i> Wyloguj</a>
+                    </div>
+                </div>
+            @endif
         </div>
-      </li>
-      <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" href="#" id="podstrony" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Podstrony</a>
-        <div class="dropdown-menu" aria-labelledby="podstrony">
-          <a class="dropdown-item" href="/admin/podstrona/historia">Historia</a>
-          <a class="dropdown-item" href="/admin/podstrona/zarzad">Zarząd</a>
-          <a class="dropdown-item" href="/admin/podstrona/wyposazenie">Wyposażenie</a>
-          <a class="dropdown-item" href="/admin/podstrona/statut">Statut</a>
-          <a class="dropdown-item" href="/admin/podstrona/jakosc-powietrza">Jakość powietrza</a>
-          <a class="dropdown-item" href="/admin/podstrona/polityka-prywatnosci">Polityka prywatności</a>
-          <a class="dropdown-item" href="/admin/podstrona/zbiorka-elektro-smieci-osp-swierzawa">Elektro-śmieci</a>
-          <a class="dropdown-item" href="/admin/podstrona/wsparcie">Wspieraj</a>
-        </div>
-      </li>
-      <li class="nav-item dropdown">
-        <a class="nav-link" href="/admin/dokumenty">Dokumenty <span class="sr-only">Główna</span></a>
-      </li>
-      <li class="nav-item">
-        @php $noweZgloszenia = \App\Http\Controllers\Zgloszenia::nowych(); @endphp
-        <a class="nav-link" href="/admin/zgloszenia">Zgłoszenia @if ($noweZgloszenia)<span class="badge badge-danger">{{ $noweZgloszenia }}</span>@endif</a>
-      </li>
-      <li class="nav-item dropdown">
-        <a class="nav-link" href="/admin/sponsorzy">Sponsorzy</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="/admin/przekierowania">Przekierowania e-mail</a>
-      </li>
-      <li class="nav-item dropdown">
-        <a class="nav-link" href="/admin/dokumenty">Lista mailingowa <span class="sr-only">Główna</span></a>
-      </li>
-      <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Pytania</a>
-        <div class="dropdown-menu" aria-labelledby="dropdown02">
-          <a class="dropdown-item" href="/admin/kursy">Kursy</a>
-          <a class="dropdown-item" href="/admin/kursy/wyniki">Wyniki</a>
-        </div>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="/admin/wspierajacy"> <span class="sr-only">Wspierający</span></a>
-      </li>
-      @if(request()->user() && request()->user()->role === 'super_admin')
-      <li class="nav-item">
-        <a class="nav-link" href="/admin/administratorzy">Administratorzy</a>
-      </li>
-      @endif
-    </ul>
-    <form class="form-inline my-2 my-lg-0">
-      <a href="/admin/profile" class="btn btn-info my-2 my-sm-0 mr-2">Profil / API</a>
-      <a href="/admin/zmien-haslo" class="btn btn-danger my-2 my-sm-0 mr-2">Zmień hasło</a>
-      <a href="/admin/wyloguj" class="btn btn-secondary my-2 my-sm-0">Wyloguj</a>
-    </form>
-  </div>
-</nav>
+    </header>
 
-<main role="main" class="container">
+    <main class="a-tresc">
+        @yield('tresci')
+    </main>
+</div>
 
-  @yield('tresci')
-
-</main><!-- /.container -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-      <script>window.jQuery || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"><\/script>')</script>
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.bundle.min.js" integrity="sha512-wV7Yj1alIZDqZFCUQJy85VN+qvEIly93fIQAN7iqDFCPEucLCeNFz4r35FCo9s6WrpdDQPi80xbljXB8Bjtvcg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-      <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js"></script>
-        <script>
-            $(document).ready(function() {
-                $('.edytor').summernote();
-            });
-        </script>
-        <script src="/js/heicUpload.js?v={{ filemtime(public_path('js/heicUpload.js')) }}"></script>
-        @yield('skrypty')
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.bundle.min.js" integrity="sha512-wV7Yj1alIZDqZFCUQJy85VN+qvEIly93fIQAN7iqDFCPEucLCeNFz4r35FCo9s6WrpdDQPi80xbljXB8Bjtvcg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/lang/summernote-pl-PL.min.js"></script>
+<script>
+    $(function () {
+        $('.edytor').summernote({lang: 'pl-PL', height: 380});
+        // pole pliku: pokaż nazwy wybranych plików
+        $(document).on('change', '.a-plik input[type=file]', function () {
+            var nazwy = Array.prototype.map.call(this.files, function (f) { return f.name; });
+            var etykieta = $(this).closest('.a-plik').find('.a-plik-nazwa');
+            if (!etykieta.length) etykieta = $('<span class="a-plik-nazwa"></span>').appendTo($(this).closest('.a-plik'));
+            etykieta.text(nazwy.length > 3 ? nazwy.length + ' plików wybranych' : nazwy.join(', '));
+        });
+    });
+</script>
+<script src="/js/heicUpload.js?v={{ filemtime(public_path('js/heicUpload.js')) }}"></script>
+@yield('skrypty')
 </body>
 </html>

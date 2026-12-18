@@ -1,262 +1,96 @@
 @extends('admin.theme')
+@section('tytul', 'Pulpit')
 @section('tresci')
-<div class="container-fluid">
-    <div class="d-flex align-items-center justify-content-between mb-4">
-        <h3 class="mb-0">Dashboard</h3>
-        <span class="text-muted">Witaj, {{ request()->user()->name }}!</span>
+@php
+    $uzytkownik = request()->user();
+    $superAdmin = $uzytkownik && $uzytkownik->role === 'super_admin';
+    $noweZgloszenia = \App\Http\Controllers\Zgloszenia::nowych();
+    $godzina = (int) now('Europe/Warsaw')->format('G');
+    $powitanie = $godzina < 5 || $godzina >= 18 ? 'Dobry wieczór' : 'Dzień dobry';
+    $kafelki = [
+        ['/admin/blog', 'fa-newspaper', 'a-ton-red', $artykuly, 'Wpisy w aktualnościach'],
+        ['/admin/zgloszenia?status=nowe', 'fa-user-plus', 'a-ton-amber', $noweZgloszenia, 'Nowe zgłoszenia do OSP'],
+        ['/admin/dokumenty', 'fa-folder-open', 'a-ton-green', $dokumenty, 'Zestawy dokumentów'],
+        ['/admin/sponsorzy', 'fa-handshake', 'a-ton-blue', $sponsorzy, 'Sponsorzy'],
+        [null, 'fa-images', 'a-ton-slate', $zdjecia, 'Zdjęcia w galeriach'],
+        [null, 'fa-video', 'a-ton-violet', $video, 'Materiały wideo'],
+        ['/admin/kursy', 'fa-clipboard-question', 'a-ton-slate', $testy, 'Testy wiedzy'],
+        [$superAdmin ? '/admin/administratorzy' : null, 'fa-users-gear', 'a-ton-slate', $uzytkownicy, 'Administratorzy'],
+    ];
+@endphp
+
+<div class="a-naglowek">
+    <div>
+        <h1>{{ $powitanie }}, {{ $uzytkownik->imie ?: $uzytkownik->name }}!</h1>
+        <p>Co dziś zmieniamy na stronie OSP Świerzawa?</p>
     </div>
-
-    <!-- Statystyki glowne -->
-    <div class="row">
-        <!-- Artykuly -->
-        <div class="col-xl-3 col-md-6 mb-4">
-            <a href="/admin/blog" class="text-decoration-none">
-                <div class="card border-left-primary shadow h-100">
-                    <div class="card-body">
-                        <div class="d-flex align-items-center">
-                            <div class="mr-3">
-                                <div class="icon-circle bg-primary">
-                                    <i class="fa fa-newspaper text-white"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="text-xs text-uppercase text-muted mb-1">Artykuly</div>
-                                <div class="h4 mb-0 font-weight-bold text-dark">{{ $artykuly }}</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-footer bg-transparent">
-                        <span class="small text-primary">Zobacz wszystkie &rarr;</span>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <!-- Dokumenty -->
-        <div class="col-xl-3 col-md-6 mb-4">
-            <a href="/admin/dokumenty" class="text-decoration-none">
-                <div class="card border-left-success shadow h-100">
-                    <div class="card-body">
-                        <div class="d-flex align-items-center">
-                            <div class="mr-3">
-                                <div class="icon-circle bg-success">
-                                    <i class="fa fa-file-alt text-white"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="text-xs text-uppercase text-muted mb-1">Dokumenty</div>
-                                <div class="h4 mb-0 font-weight-bold text-dark">{{ $dokumenty }}</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-footer bg-transparent">
-                        <span class="small text-success">Zobacz wszystkie &rarr;</span>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <!-- Sponsorzy -->
-        <div class="col-xl-3 col-md-6 mb-4">
-            <a href="/admin/sponsorzy" class="text-decoration-none">
-                <div class="card border-left-warning shadow h-100">
-                    <div class="card-body">
-                        <div class="d-flex align-items-center">
-                            <div class="mr-3">
-                                <div class="icon-circle bg-warning">
-                                    <i class="fa fa-handshake text-white"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="text-xs text-uppercase text-muted mb-1">Sponsorzy</div>
-                                <div class="h4 mb-0 font-weight-bold text-dark">{{ $sponsorzy }}</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-footer bg-transparent">
-                        <span class="small text-warning">Zobacz wszystkie &rarr;</span>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <!-- Testy -->
-        <div class="col-xl-3 col-md-6 mb-4">
-            <a href="/admin/kursy" class="text-decoration-none">
-                <div class="card border-left-secondary shadow h-100">
-                    <div class="card-body">
-                        <div class="d-flex align-items-center">
-                            <div class="mr-3">
-                                <div class="icon-circle bg-secondary">
-                                    <i class="fa fa-clipboard-list text-white"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="text-xs text-uppercase text-muted mb-1">Testy / Konkursy</div>
-                                <div class="h4 mb-0 font-weight-bold text-dark">{{ $testy }}</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-footer bg-transparent">
-                        <span class="small text-secondary">Zobacz wszystkie &rarr;</span>
-                    </div>
-                </div>
-            </a>
-        </div>
+    <div class="a-akcje">
+        <a href="/admin/blog/dodaj" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Nowy wpis</a>
     </div>
+</div>
 
-    <!-- Druga linia -->
-    <div class="row">
-        <!-- Administratorzy -->
-        <div class="col-xl-3 col-md-6 mb-4">
-            @if(request()->user() && request()->user()->role === 'super_admin')
-            <a href="/admin/administratorzy" class="text-decoration-none">
-            @endif
-                <div class="card border-left-info shadow h-100">
-                    <div class="card-body">
-                        <div class="d-flex align-items-center">
-                            <div class="mr-3">
-                                <div class="icon-circle bg-info">
-                                    <i class="fa fa-users text-white"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="text-xs text-uppercase text-muted mb-1">Administratorzy</div>
-                                <div class="h4 mb-0 font-weight-bold text-dark">{{ $uzytkownicy }}</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-footer bg-transparent">
-                        @if(request()->user() && request()->user()->role === 'super_admin')
-                        <span class="small text-info">Zarzadzaj &rarr;</span>
-                        @else
-                        <span class="small text-muted">Tylko super admin</span>
-                        @endif
-                    </div>
-                </div>
-            @if(request()->user() && request()->user()->role === 'super_admin')
-            </a>
-            @endif
-        </div>
+@if ($noweZgloszenia)
+    <div class="alert alert-warning d-flex align-items-center justify-content-between flex-wrap" style="gap:12px;">
+        <div><h5>Masz {{ $noweZgloszenia }} {{ $noweZgloszenia === 1 ? 'nowe zgłoszenie' : ($noweZgloszenia < 5 ? 'nowe zgłoszenia' : 'nowych zgłoszeń') }} do OSP</h5><p>Ktoś czeka na telefon – oddzwoń i zmień status zgłoszenia.</p></div>
+        <a href="/admin/zgloszenia?status=nowe" class="btn btn-dark btn-sm">Przejdź do zgłoszeń</a>
+    </div>
+@endif
 
-        <!-- Video -->
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-danger shadow h-100">
-                <div class="card-body">
-                    <div class="d-flex align-items-center">
-                        <div class="mr-3">
-                            <div class="icon-circle bg-danger">
-                                <i class="fa fa-video text-white"></i>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="text-xs text-uppercase text-muted mb-1">Materialy video</div>
-                            <div class="h4 mb-0 font-weight-bold text-dark">{{ $video }}</div>
-                        </div>
+<div class="row">
+    @foreach ($kafelki as [$link, $ikona, $ton, $wartosc, $etykieta])
+        <div class="col-xl-3 col-sm-6 mb-4">
+            <div class="card h-100">
+                @if ($link)<a href="{{ $link }}" class="a-stat">@else<div class="a-stat">@endif
+                    <div class="a-stat-ikona {{ $ton }}"><i class="fa-solid {{ $ikona }}"></i></div>
+                    <div>
+                        <div class="a-stat-wartosc">{{ $wartosc }}</div>
+                        <div class="a-stat-etykieta">{{ $etykieta }}</div>
                     </div>
-                </div>
+                @if ($link)</a>@else</div>@endif
             </div>
         </div>
+    @endforeach
+</div>
 
-        <!-- Zdjecia -->
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-dark shadow h-100">
-                <div class="card-body">
-                    <div class="d-flex align-items-center">
-                        <div class="mr-3">
-                            <div class="icon-circle bg-dark">
-                                <i class="fa fa-images text-white"></i>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="text-xs text-uppercase text-muted mb-1">Zdjecia w galeriach</div>
-                            <div class="h4 mb-0 font-weight-bold text-dark">{{ $zdjecia }}</div>
-                        </div>
-                    </div>
-                </div>
+<div class="row">
+    <div class="col-lg-7 mb-4">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h2>Ostatnie wpisy</h2>
+                <a href="/admin/blog" class="small font-weight-bold">Wszystkie →</a>
             </div>
-        </div>
-
-        <!-- Tokeny API -->
-        <div class="col-xl-3 col-md-6 mb-4">
-            <a href="/admin/profile" class="text-decoration-none">
-                <div class="card border-left-primary shadow h-100">
-                    <div class="card-body">
-                        <div class="d-flex align-items-center">
-                            <div class="mr-3">
-                                <div class="icon-circle bg-primary">
-                                    <i class="fa fa-key text-white"></i>
-                                </div>
+            @if ($artykulyOstatnie->isEmpty())
+                <div class="a-pusto"><i class="fa-regular fa-newspaper"></i>Brak wpisów.</div>
+            @else
+                <ul class="a-lista-wpisow">
+                    @foreach ($artykulyOstatnie as $wpis)
+                        <li>
+                            @if ($wpis->zdjecie)<img src="{{ $wpis->zdjecie }}" alt="" class="a-miniatura" loading="lazy">@else<span class="a-miniatura"></span>@endif
+                            <div class="flex-grow-1" style="min-width:0;">
+                                <a href="/admin/blog/edytuj/{{ $wpis->id }}" class="a-tytul-wiersza d-block text-truncate">{{ $wpis->tytul }}</a>
+                                <span class="small text-muted">{{ $wpis->kategoria && $wpis->kategoria !== '#' ? $wpis->kategoria : 'Bez kategorii' }}</span>
                             </div>
-                            <div>
-                                <div class="text-xs text-uppercase text-muted mb-1">Tokeny API</div>
-                                <div class="h5 mb-0 font-weight-bold text-dark">Profil</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-footer bg-transparent">
-                        <span class="small text-primary">Zarzadzaj &rarr;</span>
-                    </div>
-                </div>
-            </a>
+                            <a href="/b/{{ $wpis->url }}" target="_blank" class="btn btn-light btn-sm btn-ikona" title="Zobacz na stronie"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
         </div>
     </div>
-
-    <!-- Szybkie akcje -->
-    <div class="row">
-        <div class="col-lg-12 mb-4">
-            <div class="card shadow mb-4">
-                <div class="card-header py-3">
-                    <h6 class="m-0 font-weight-bold"><i class="fa fa-bolt mr-2"></i>Szybkie akcje</h6>
-                </div>
-                <div class="card-body">
-                    <a href="/admin/blog/dodaj" class="btn btn-primary mr-2 mb-2"><i class="fa fa-plus mr-1"></i> Nowy artykul</a>
-                    <a href="/admin/dokumenty/dodaj" class="btn btn-success mr-2 mb-2"><i class="fa fa-plus mr-1"></i> Nowy dokument</a>
-                    <a href="/admin/sponsorzy/dodaj" class="btn btn-warning mr-2 mb-2"><i class="fa fa-plus mr-1"></i> Nowy sponsor</a>
-                    <a href="/admin/kursy/dodaj" class="btn btn-secondary mr-2 mb-2"><i class="fa fa-plus mr-1"></i> Nowy test</a>
-                    <a href="/admin/profile" class="btn btn-info mr-2 mb-2"><i class="fa fa-key mr-1"></i> Tokeny API</a>
-                    @if(request()->user() && request()->user()->role === 'super_admin')
-                    <a href="/admin/administratorzy" class="btn btn-dark mr-2 mb-2"><i class="fa fa-users-cog mr-1"></i> Administratorzy</a>
-                    @endif
+    <div class="col-lg-5 mb-4">
+        <div class="card h-100">
+            <div class="card-header"><h2>Szybkie akcje</h2></div>
+            <div class="card-body">
+                <div class="a-szybkie">
+                    <a href="/admin/blog/dodaj"><i class="fa-solid fa-pen-to-square a-ton-red"></i> Nowy wpis</a>
+                    <a href="/admin/dokumenty/dodaj"><i class="fa-solid fa-file-arrow-up a-ton-green"></i> Dodaj dokumenty</a>
+                    <a href="/admin/sponsorzy/dodaj"><i class="fa-solid fa-handshake a-ton-blue"></i> Dodaj sponsora</a>
+                    <a href="/admin/kursy/dodaj"><i class="fa-solid fa-clipboard-question a-ton-slate"></i> Nowy test</a>
+                    <a href="/admin/zgloszenia"><i class="fa-solid fa-user-plus a-ton-amber"></i> Zgłoszenia</a>
+                    <a href="/admin/profile"><i class="fa-solid fa-key a-ton-violet"></i> Tokeny API</a>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-<style>
-    .border-left-primary { border-left: 4px solid #007bff !important; }
-    .border-left-success { border-left: 4px solid #28a745 !important; }
-    .border-left-warning { border-left: 4px solid #ffc107 !important; }
-    .border-left-info { border-left: 4px solid #17a2b8 !important; }
-    .border-left-secondary { border-left: 4px solid #6c757d !important; }
-    .border-left-danger { border-left: 4px solid #dc3545 !important; }
-    .border-left-dark { border-left: 4px solid #343a40 !important; }
-    .text-xs { font-size: .75rem; }
-    .icon-circle {
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .icon-circle i {
-        font-size: 1.25rem;
-    }
-    .card {
-        border: none;
-        border-radius: 0.35rem;
-        transition: transform 0.15s ease-in-out;
-    }
-    a .card:hover {
-        transform: translateY(-3px);
-    }
-    .card-footer {
-        border-top: 1px solid #e3e6f0;
-    }
-    .text-decoration-none:hover {
-        text-decoration: none !important;
-    }
-</style>
 @endsection

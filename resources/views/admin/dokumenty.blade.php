@@ -1,50 +1,57 @@
 @extends('admin.theme')
+@section('tytul', 'Dokumenty')
 @section('tresci')
-<div class="starter-template">
-    {!!$komunikat!!}
-<div class="table-responsive">    
-    <table class="table table-striped table-sm">
-        <a href="/admin/dokumenty/dodaj" class="btn btn-dark float-right">DODAJ</a>
-        <h3>Wszystkie dokumenty</h3>
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Nazwa</th>
-          <th>Opis</th>
-          <th style="width:30%;">Pliki</th>
-          <th>Zarządzaj</th>
-        </tr>
-      </thead>
-      <tbody>
-        @foreach ($dokumenty as $q)
-            @php
-                $dokumenty2 = $q -> dokumenty;
-                $dokumenty2 = explode(',', $dokumenty2);
-            @endphp
-            <tr>
-                <td>{{$q -> id}}</td>
-                <td>{{$q -> nazwa}}</td>
-                <td>{{$q -> opis}}</td>
-                <td style="width:30%;">
-                    @foreach ($dokumenty2 as $w)
-                        @php
-                            //var_dump($ikony);
-                            $rozszerzenie = explode('.', $w);
-                            $rozszerzenie = $rozszerzenie[1];
-                            
-                                $ikona = '<a href="'.$w.'" target="_blank"><img src="/assets/icons/'.$ikony[$rozszerzenie].'" style="max-width:50px;"/></a>';
-                            
-                        @endphp
-                        {!!$ikona!!}
-                    @endforeach
-                </td>
-                <td>
-                    <a href="/admin/dokumenty/usun/{{$q -> id}}" class="btn btn-danger">USUŃ</a>
-                </td>
-            </tr>
-        @endforeach
-      </tbody>
-    </table>
-  </div>
+<div class="a-naglowek">
+    <div>
+        <h1>Dokumenty</h1>
+        <p>Pliki do pobrania udostępniane na stronie.</p>
+    </div>
+    <div class="a-akcje">
+        <a href="/admin/dokumenty/dodaj" class="btn btn-primary"><i class="fa-solid fa-file-arrow-up"></i> Dodaj dokumenty</a>
+    </div>
+</div>
+
+{!! $komunikat !!}
+
+<div class="card a-karta-tabela">
+    <div class="card-body">
+        @if (count($dokumenty) === 0)
+            <div class="a-pusto"><i class="fa-regular fa-folder-open"></i>Nie dodano jeszcze żadnych dokumentów.</div>
+        @else
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr><th>Nazwa</th><th>Pliki</th><th class="text-right">Zarządzaj</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($dokumenty as $q)
+                            <tr>
+                                <td style="min-width:240px;">
+                                    <div class="a-tytul-wiersza">{{ $q->nazwa }}</div>
+                                    @if ($q->opis)<div class="small text-muted">{{ \Illuminate\Support\Str::limit($q->opis, 140) }}</div>@endif
+                                </td>
+                                <td>
+                                    <div class="a-pliki">
+                                        @foreach (array_filter(explode(',', $q->dokumenty)) as $plik)
+                                            @php $rozszerzenie = strtolower(pathinfo($plik, PATHINFO_EXTENSION)); @endphp
+                                            <a href="{{ $plik }}" target="_blank" title="{{ basename($plik) }}">
+                                                @if (isset($ikony[$rozszerzenie]))<img src="/assets/icons/{{ $ikony[$rozszerzenie] }}" alt="">@else<i class="fa-regular fa-file"></i>@endif
+                                                {{ strtoupper($rozszerzenie) ?: 'plik' }}
+                                            </a>
+                                        @endforeach
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="a-akcje-wiersza">
+                                        <a href="/admin/dokumenty/usun/{{ $q->id }}" class="btn btn-outline-danger btn-sm"><i class="fa-solid fa-trash"></i> Usuń</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
+    </div>
 </div>
 @endsection

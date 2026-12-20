@@ -35,6 +35,7 @@
                     <div id="trescWpisu" class="osp-tresc">
                         {!! $tresc !!}
                     </div>
+                    @include('user.partials.autorStrony', ['aktualizacja' => $q->updated_at ?? null])
                 </article>
                 @include('user.partials.panelBoczny')
             </div>

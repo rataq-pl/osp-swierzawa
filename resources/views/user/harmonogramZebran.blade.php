@@ -60,10 +60,12 @@
                         <p>Zebrania podsumowują okres sprawozdawczy <strong>od 1 stycznia do 31 grudnia 2026 r.</strong> Z ramienia Zarządu Oddziału Miejsko-Gminnego ZOSP RP w Świerzawie zebrania obsługują: <strong>{{ $prowadzacy }}</strong>. Pytania? <a href="/kontakt">Napisz do nas</a>.</p>
                     </div>
 
-                    <a href="{{ $skan }}" class="osp-zeb-skan" target="_blank" rel="noopener">
+                    <a href="{{ $skan }}" class="osp-zeb-skan" data-featherlight="image">
                         <img src="{{ $skan }}" alt="Skan harmonogramu walnych zebrań sprawozdawczych OSP za 2026 r." loading="lazy" width="1800" height="1355">
-                        <span><i class="fas fa-magnifying-glass-plus"></i>Zobacz oryginalny dokument (ZMG OSP RP w Świerzawie, 08.12.2026)</span>
+                        <span><i class="fas fa-magnifying-glass-plus"></i>Powiększ oryginalny dokument (ZMG OSP RP w Świerzawie, 08.12.2026)</span>
                     </a>
+
+                    @include('user.partials.autorStrony')
                 </div>
                 @include('user.partials.panelBoczny')
             </div>

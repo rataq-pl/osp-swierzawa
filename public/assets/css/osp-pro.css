@@ -687,3 +687,23 @@ fieldset.osp-pole legend{margin:0 0 7px;font-family:montserrat, sans-serif;font-
     .osp-zeb-status{grid-column:2;justify-self:start;}
     .osp-zeb-najblizsze{padding:22px 20px;}
 }
+
+/* ---------- Box autora pod treścią ---------- */
+.osp-autor{display:flex;gap:22px;align-items:flex-start;margin-top:40px;padding:26px 28px;background:#fff;border:1px solid var(--osp-line);border-left:4px solid var(--osp-red);border-radius:var(--osp-radius);box-shadow:var(--osp-shadow);}
+.osp-autor-foto{flex:0 0 88px;}
+.osp-autor-foto img{display:block;width:88px;height:88px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #fff, 0 0 0 5px var(--osp-line);}
+.osp-autor-tresc{min-width:0;}
+.osp-autor-etykieta{display:block;margin-bottom:2px;font-family:montserrat, sans-serif;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--osp-red);}
+.osp-autor h3{margin:0 0 4px;font-size:20px;font-weight:700;line-height:1.3;}
+.osp-autor p{margin:0;font-size:15px;line-height:1.65;}
+.osp-autor .osp-autor-rola{margin-bottom:10px;font-size:14px;font-weight:600;color:var(--osp-muted);}
+.osp-autor p a{color:var(--osp-red);font-weight:600;text-decoration:underline;}
+.osp-autor-data{display:inline-block;margin-top:10px;font-size:13px;color:var(--osp-muted);}
+.osp-autor-data i{margin-right:6px;}
+@media (max-width: 640px){
+    .osp-autor{flex-direction:column;gap:14px;padding:22px 20px;}
+    .osp-autor-foto,.osp-autor-foto img{width:72px;height:72px;flex-basis:72px;}
+}
+.osp-autor-waski{max-width:860px;margin:0 auto 50px;}
+.osp-autor-waski .osp-autor{margin-top:0;}
+.osp-zeb-skan{cursor:zoom-in;}

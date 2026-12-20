@@ -82,6 +82,7 @@
                         <i class="fas fa-circle-info"></i>
                         <p><strong>Pliki PDF</strong> wydrukujesz bez zmian, a <strong>pliki Word (DOC)</strong> możesz wypełnić na komputerze. Nie możesz otworzyć dokumentu albo szukasz innego druku? <a href="/kontakt">Napisz do nas</a>.</p>
                     </div>
+                    @include('user.partials.autorStrony', ['aktualizacja' => $dokumenty->max('created_at')])
                 </div>
                 @include('user.partials.panelBoczny')
             </div>

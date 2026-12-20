@@ -141,6 +141,9 @@
     {{-- Zachęta do uzupełniania historii --}}
     <section class="osp-sekcja osp-szara">
         <div class="container">
+            <div class="osp-autor-waski">
+                @include('user.partials.autorStrony', ['aktualizacja' => $q->updated_at ?? null])
+            </div>
             <div class="osp-hist-cta">
                 <div>
                     <span class="osp-etykieta">Pomóż nam</span>

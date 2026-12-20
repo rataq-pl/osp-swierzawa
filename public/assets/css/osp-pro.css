@@ -775,3 +775,48 @@ fieldset.osp-pole legend{margin:0 0 7px;font-family:montserrat, sans-serif;font-
 .osp-autor-waski{max-width:860px;margin:0 auto 50px;}
 .osp-autor-waski .osp-autor{margin-top:0;}
 .osp-zeb-skan{cursor:zoom-in;}
+
+/* ---------- Informacja o cookies ---------- */
+.osp-cookies{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .3s ease;}
+.osp-cookies-tlo{position:absolute;inset:0;background:rgba(15,18,21,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+html:has(.osp-cookies-tlo){overflow:hidden;}
+.osp-cookies-okno{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:520px;padding:34px 32px 28px;text-align:center;background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);}
+.osp-cookies-ikona{display:flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;font-size:28px;color:var(--osp-red);background:color-mix(in srgb, var(--osp-red) 10%, #fff);}
+.osp-cookies-tresc h2{margin:0 0 8px;font-size:22px;font-weight:700;line-height:1.3;}
+.osp-cookies-tresc p{margin:0;font-size:15px;line-height:1.65;}
+.osp-cookies-tresc a,.osp-cookies-link{color:var(--osp-red);font-weight:600;text-decoration:underline;}
+.osp-cookies-przyciski{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;}
+.osp-cookies-przyciski .osp-btn{width:100%;max-width:280px;}
+.osp-cookies-link{font-size:14px;}
+.osp-cookies-znika{opacity:0;pointer-events:none;}
+/* na polityce prywatności: pasek na dole, bez rozmycia */
+.osp-cookies-pasek{inset:auto 0 0 0;padding:16px;pointer-events:none;}
+.osp-cookies-pasek .osp-cookies-okno{flex-direction:row;max-width:1100px;padding:18px 22px;text-align:left;pointer-events:auto;box-shadow:0 -6px 40px rgba(0,0,0,.25);}
+.osp-cookies-pasek .osp-cookies-ikona{flex:0 0 48px;width:48px;height:48px;font-size:22px;}
+.osp-cookies-pasek .osp-cookies-tresc{flex:1;min-width:0;}
+.osp-cookies-pasek .osp-cookies-tresc h2{font-size:17px;margin-bottom:4px;}
+.osp-cookies-pasek .osp-cookies-tresc p{font-size:14px;}
+.osp-cookies-pasek .osp-cookies-przyciski{width:auto;}
+.osp-cookies-pasek .osp-cookies-przyciski .osp-btn{width:auto;}
+@media (max-width: 640px){
+    .osp-cookies-okno{padding:26px 20px 22px;}
+    .osp-cookies-pasek{padding:10px;}
+    .osp-cookies-pasek .osp-cookies-okno{flex-direction:column;align-items:stretch;}
+    .osp-cookies-pasek .osp-cookies-ikona{display:none;}
+    .osp-cookies-pasek .osp-cookies-przyciski .osp-btn{width:100%;max-width:none;}
+}
+@media (prefers-reduced-motion: reduce){.osp-cookies{transition:none;}}
+.osp-polityka-cookies{padding:0 1% 8%;font-size:16px;line-height:1.7;scroll-margin-top:100px;}
+.osp-polityka-cookies h3{margin:0 0 14px;font-size:26px;font-weight:700;}
+.osp-polityka-cookies p{margin:0 0 16px;}
+.osp-polityka-cookies a{color:var(--osp-red);text-decoration:underline;}
+.osp-polityka-cookies table{width:100%;margin:6px 0 20px;border-collapse:collapse;font-size:15px;}
+.osp-polityka-cookies th,.osp-polityka-cookies td{padding:10px 12px;border:1px solid var(--osp-line);text-align:left;vertical-align:top;}
+.osp-polityka-cookies th{background:var(--osp-bg);font-weight:700;color:var(--osp-ink);}
+.osp-polityka-cookies code{font-size:13px;color:var(--osp-ink);background:var(--osp-bg);padding:2px 6px;border-radius:4px;}
+@media (max-width: 640px){
+    .osp-polityka-cookies table,.osp-polityka-cookies tbody,.osp-polityka-cookies tr,.osp-polityka-cookies td{display:block;}
+    .osp-polityka-cookies thead{display:none;}
+    .osp-polityka-cookies tr{margin-bottom:12px;border:1px solid var(--osp-line);border-radius:8px;}
+    .osp-polityka-cookies td{border:0;padding:6px 12px;}
+}

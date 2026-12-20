@@ -336,6 +336,7 @@
     }
 </style>
 <body itemscope>
+    @include('user.partials.cookies')
 
     <div class="preloader" style="z-index:99999;">
         <div class="loader-inner ball-scale-multiple">
@@ -552,13 +553,17 @@
                 if (zamkniety && Date.now() - parseInt(zamkniety, 10) < 24 * 60 * 60 * 1000) return;
             } catch (e) {}
             function zamknij(){
+                if (!modal.classList.contains('otwarty')) return;
                 modal.classList.remove('otwarty');
                 try { localStorage.setItem(KLUCZ, String(Date.now())); } catch (e) {}
             }
             modal.querySelector('.nabor-zamknij').addEventListener('click', zamknij);
             modal.addEventListener('click', function(e){ if (e.target === modal) zamknij(); });
             document.addEventListener('keydown', function(e){ if (e.key === 'Escape') zamknij(); });
-            setTimeout(function(){ modal.classList.add('otwarty'); }, 1500);
+            function pokaz(){ setTimeout(function(){ modal.classList.add('otwarty'); }, 1500); }
+            // najpierw informacja o cookies (partials/cookies), nabór dopiero po jej akceptacji
+            if (document.getElementById('ospCookies')) document.addEventListener('osp:cookies-zaakceptowane', pokaz, {once: true});
+            else pokaz();
         })();
     </script>
     @endif

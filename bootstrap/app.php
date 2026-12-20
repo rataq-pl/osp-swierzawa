@@ -22,6 +22,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'ability' => CheckForAnyAbility::class,
         ]);
         $middleware->redirectGuestsTo('/');
+        // zgoda na cookies ustawiana w przeglądarce (partials/cookies) - zwykła wartość, bez szyfrowania
+        $middleware->encryptCookies(except: ['osp_cookies']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

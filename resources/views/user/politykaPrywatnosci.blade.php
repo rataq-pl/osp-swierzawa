@@ -43,6 +43,20 @@
                             <div id="trescWpisu" class="blog-detail-desc" style="font-size: 16pt; padding: 10% 1%;" data-featherlight-gallery data-featherlight-filter="a">
                                 {!!$q -> tresc!!}
                             </div>
+                            <div id="cookies" class="osp-polityka-cookies">
+                                <h3>Pliki cookies</h3>
+                                <p>Pliki cookies (ciasteczka) to małe pliki tekstowe zapisywane w przeglądarce. Serwis osp-swierzawa.pl używa wyłącznie ciasteczek niezbędnych do działania strony – nie stosujemy narzędzi analitycznych, reklamowych ani śledzących.</p>
+                                <table>
+                                    <thead><tr><th>Nazwa</th><th>Do czego służy</th><th>Ważność</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>osp-swierzawa-session</code></td><td>Sesja – utrzymuje stan strony między kolejnymi odsłonami.</td><td>2 godziny</td></tr>
+                                        <tr><td><code>XSRF-TOKEN</code></td><td>Zabezpieczenie formularzy przed podszywaniem się pod użytkownika (CSRF).</td><td>2 godziny</td></tr>
+                                        <tr><td><code>osp_cookies</code></td><td>Zapamiętuje, że zapoznałeś(-aś) się z informacją o cookies.</td><td>1 rok</td></tr>
+                                        <tr><td>Google reCAPTCHA</td><td>Ochrona formularza kontaktowego i formularza naboru przed spamem. Usługę dostarcza Google Ireland Ltd.; ciasteczka Google pojawiają się tylko na stronach z tymi formularzami.</td><td>wg zasad Google</td></tr>
+                                    </tbody>
+                                </table>
+                                <p>Ustawienia cookies zmienisz w swojej przeglądarce – możesz je usunąć lub zablokować. Zablokowanie niezbędnych ciasteczek może uniemożliwić wysłanie formularzy. Więcej o tym, jak Google przetwarza dane: <a href="https://policies.google.com/privacy?hl=pl" target="_blank" rel="noopener">polityka prywatności Google</a>.</p>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -42,6 +42,7 @@ Route::get('zbiorka-elektro-smieci-osp-swierzawa', [Glowna::class, 'podstrony'])
 Route::get('kampanie', [Blog::class, 'kampanie']);
 Route::get('MDP', [Blog::class, 'mdp']);
 Route::get('dzialania-ratownicze', [Blog::class, 'dzialaniaRatownicze']);
+Route::get('harmonogram-zebran-2026', [Glowna::class, 'harmonogramZebran2026']);
 Route::get('jakosc-powietrza', [Glowna::class, 'jakoscPowietrza']);
 Route::get('kontakt', [Glowna::class, 'kontakt']);
 Route::post('kontakt', [Glowna::class, 'kontaktPOST']);

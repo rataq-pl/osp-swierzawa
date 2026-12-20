@@ -192,6 +192,38 @@ class Glowna extends Controller
             'opisStrony' => 'Jak wesprzeć OSP Świerzawa: 1,5% podatku w PIT (KRS 0000116212, cel szczegółowy: OSP Świerzawa 59-540), darowizna przelewem lub zakupy z FaniMani.pl.',
         ]);
     }
+    public function harmonogramZebran2026(){
+        // Harmonogram walnych zebrań sprawozdawczych za 2026 r. (ZMG OSP RP w Świerzawie, pismo z 08.12.2026)
+        $zebrania = [
+            ['Stara Kraśnica', '2027-01-09 19:00', 'Sala WDK'],
+            ['Świerzawa', '2027-01-30 17:00', 'Remiza OSP'],
+            ['Rzeszówek', '2027-01-30 19:00', 'Sala WDK'],
+            ['Podgórki', '2027-02-06 17:00', 'Remiza OSP'],
+            ['Lubiechowa', '2027-02-06 19:00', 'Sala WDK'],
+            ['Dobków', '2027-02-13 17:00', 'Remiza OSP'],
+            ['Sokołowiec', '2027-02-20 17:00', 'Remiza OSP'],
+            ['Rząśnik', '2027-02-20 19:00', 'Sala WDK'],
+        ];
+        $strefa = 'Europe/Warsaw';
+        $teraz = \Carbon\Carbon::now($strefa);
+        $lista = [];
+        $nastepneOznaczone = false;
+        foreach ($zebrania as [$jednostka, $termin, $miejsce]) {
+            $data = \Carbon\Carbon::parse($termin, $strefa)->locale('pl');
+            // zebranie uznajemy za zakończone 3 godziny po rozpoczęciu
+            $odbyte = $teraz->greaterThan($data->copy()->addHours(3));
+            $najblizsze = !$odbyte && !$nastepneOznaczone;
+            $nastepneOznaczone = $nastepneOznaczone || $najblizsze;
+            $lista[] = compact('jednostka', 'data', 'miejsce', 'odbyte', 'najblizsze');
+        }
+        return view('user.harmonogramZebran', [
+            'tytul' => 'Harmonogram walnych zebrań OSP 2026 – gmina Świerzawa',
+            'opisStrony' => 'Terminy i miejsca walnych zebrań sprawozdawczych za 2026 r. w jednostkach OSP z terenu Miasta i Gminy Świerzawa (styczeń–luty 2027).',
+            'zebrania' => $lista,
+            'prowadzacy' => 'Waldemar Kwieciński / Sławomir Gołuch',
+            'skan' => '/pdf/harmonogram-zebran-2026.jpg',
+        ]);
+    }
     public function podstrony(){
         $url = request()->segment(1);
         $q = DB::table('podstrony')->where('url', $url)->first();
@@ -485,6 +517,10 @@ class Glowna extends Controller
                 ->setLastModificationDate(now())
                 ->setChangeFrequency(Url::CHANGE_FREQUENCY_DAILY)
                 ->setPriority(0.8));
+        $sitemap->add(Url::create('/harmonogram-zebran-2026')
+                ->setLastModificationDate(now())
+                ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
+                ->setPriority(0.6));
         foreach(\DB::table('aktualnosci')->orderByDesc('id')->get() as $news){
             $sitemap->add(Url::create('/b/'.$news->url)
                     ->setLastModificationDate(now())

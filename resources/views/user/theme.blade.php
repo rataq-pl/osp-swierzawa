@@ -389,7 +389,7 @@
                                     <ul>
                                         <li><a href="/jakosc-powietrza" title="" itemprop="url">Jakość powietrza</a></li>
                                         <li><a href="/konkurs" title="" itemprop="url">Sprawdziany wiedzy</a></li>
-                                        <li><a href="/pdf/harmonogram2023.pdf" target="_blank" rel="noopener" title="" itemprop="url">Harmonogram zebrań 2023</a></li>
+                                        <li><a href="/harmonogram-zebran-2026" title="" itemprop="url">Harmonogram zebrań 2026</a></li>
                                     </ul>
                                 </li>
                                 <li><a href="/wsparcie" class="wsparcie bg-danger text-white" title="" itemprop="url">Wsparcie</a></li>
@@ -435,7 +435,7 @@
                         <ul>
                             <li><a href="/jakosc-powietrza" title="" itemprop="url">Jakość powietrza</a></li>
                             <li><a href="/konkurs" title="" itemprop="url">Sprawdziany wiedzy</a></li>
-                            <li><a href="/pdf/harmonogram2023.pdf" target="_blank" rel="noopener" title="" itemprop="url">Harmonogram zebrań 2023</a></li>
+                            <li><a href="/harmonogram-zebran-2026" title="" itemprop="url">Harmonogram zebrań 2026</a></li>
                         </ul>
                     </li>
                     <li><a href="/wsparcie" class="wsparcie bg-danger text-white" title="" itemprop="url">Wsparcie</a></li>

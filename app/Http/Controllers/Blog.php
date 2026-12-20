@@ -59,6 +59,7 @@ class Blog extends Controller
 
     public function blogWpisPokaz($url){
         $q = DB::table('aktualnosci')->where('url', $url)->first();
+        abort_if(!$q, 404);
         return view('user.blogPokazWpis', [
             'q' => $q,
             'tytul' => $q -> tytul.' - OSP Świerzawa',

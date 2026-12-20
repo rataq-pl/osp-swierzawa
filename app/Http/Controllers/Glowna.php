@@ -18,30 +18,27 @@ class Glowna extends Controller
             'password' => $hasloNowe
         ]);
     }
-    public static function pokazZdjecieOG(){
-        $u1 = request()->segment(1);
-        $u2 = request()->segment(2);
-        $u3 = request()->segment(3);
-        $u4 = request()->segment(4);
-        if($u1 == 'konkurs' && $u2 != ''){
-            $sql = DB::table('testy')->where('url', $u2)->first();
-            echo 'https://osp-swierzawa.pl'.$sql -> zdjecie;
-        }elseif($u1 == 'b' && $u2 != ''){
-            $sql = DB::table('aktualnosci')->where('url', $u2)->first();
-            echo 'https://osp-swierzawa.pl'.$sql -> zdjecie;
-            
-        }elseif($u1 == 'historia'){
-            $sql = DB::table('podstrony')->where('url', 'historia')->first();
-            echo 'https://osp-swierzawa.pl'.$sql -> zdjecie;
-        }elseif($u1 == 'statut'){
-            $sql = DB::table('podstrony')->where('url', 'statut')->first();
-            echo 'https://osp-swierzawa.pl'.$sql -> zdjecie;
-        }elseif($u1 == 'zbiorka-elektro-smieci-osp-swierzawa'){
-            $sql = DB::table('podstrony')->where('url', 'zbiorka-elektro-smieci-osp-swierzawa')->first();
-            echo 'https://osp-swierzawa.pl'.$sql -> zdjecie;
-        }else{
-            echo 'https://osp-swierzawa.pl/upload/osp.jpg';
+    /**
+     * Pełny adres obrazka og:image dla bieżącej strony. Widok może podać własny przez $ogObraz
+     * (np. wygenerowaną grafikę) - wtedy ta funkcja nie jest wołana.
+     */
+    public static function ogObraz(): string
+    {
+        $u1 = (string) request()->segment(1);
+        $u2 = (string) request()->segment(2);
+        $zdjecie = null;
+        if ($u1 === 'konkurs' && $u2 !== '') {
+            $zdjecie = DB::table('testy')->where('url', $u2)->value('zdjecie');
+        } elseif ($u1 === 'b' && $u2 !== '') {
+            $zdjecie = DB::table('aktualnosci')->where('url', $u2)->value('zdjecie');
+        } elseif ($u1 !== '') {
+            // podstrony z bazy (historia, statut, wsparcie, ...) - zdjęcie ustawione w panelu
+            $zdjecie = DB::table('podstrony')->where('url', $u1)->value('zdjecie');
         }
+        if (empty($zdjecie)) {
+            $zdjecie = '/upload/osp.jpg';
+        }
+        return str_starts_with($zdjecie, 'http') ? $zdjecie : url($zdjecie);
     }
     public function politykaPrywatnosci(){
         return view('user.politykaPrywatnosci', [
@@ -222,6 +219,9 @@ class Glowna extends Controller
             'zebrania' => $lista,
             'prowadzacy' => 'Waldemar Kwieciński / Sławomir Gołuch',
             'skan' => '/pdf/harmonogram-zebran-2026.jpg',
+            'ogObraz' => url('/assets/images/og/harmonogram-zebran-2026.jpg'),
+            'ogObrazAlt' => 'Harmonogram walnych zebrań sprawozdawczych OSP za 2026 r. – terminy w 8 jednostkach gminy Świerzawa',
+            'ogObrazWymiary' => [1200, 630],
         ]);
     }
     public function podstrony(){

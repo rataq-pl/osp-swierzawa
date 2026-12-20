@@ -155,6 +155,7 @@ class Konkursy extends Controller
     }
     public function konkursyPokaz(){
         $q = DB::table('testy')->where('url', request()->segment(2))->first();
+        abort_if(!$q, 404);
         return view('user.konkursyPokaz', [
             'konkurs' => $q,
             'tytul' => $q -> tytul,

@@ -6,12 +6,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="{{ $opisStrony ?? 'Ochotnicza Straż Pożarna w Świerzawie – aktualności z działań ratowniczych, informacje o jednostce, kampanie społeczne i kontakt.' }}" />
+    @php
+        $opisStrony = $opisStrony ?? 'Ochotnicza Straż Pożarna w Świerzawie – aktualności z działań ratowniczych, informacje o jednostce, kampanie społeczne i kontakt.';
+        $ogObraz = $ogObraz ?? \App\Http\Controllers\Glowna::ogObraz();
+    @endphp
+    <meta name="description" content="{{ $opisStrony }}" />
     <meta name="theme-color" content="#15191d">
     <meta name="keywords" content="" />
     <title>{{$tytul}}</title>
+    <meta property="og:type" content="{{ request()->is('b/*') ? 'article' : 'website' }}" />
+    <meta property="og:site_name" content="OSP Świerzawa" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:url" content="{{ url()->current() }}" />
     <meta property="og:title" content="{{$tytul}}" />
-    <meta property="og:image" content="{{App\Http\Controllers\Glowna::pokazZdjecieOG()}}" />
+    <meta property="og:description" content="{{ $opisStrony }}" />
+    <meta property="og:image" content="{{ $ogObraz }}" />
+    @if (!empty($ogObrazWymiary))
+    <meta property="og:image:width" content="{{ $ogObrazWymiary[0] }}" />
+    <meta property="og:image:height" content="{{ $ogObrazWymiary[1] }}" />
+    @endif
+    @if (!empty($ogObrazAlt))
+    <meta property="og:image:alt" content="{{ $ogObrazAlt }}" />
+    @endif
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="stylesheet" href="/assets/css/icons.min.css">
     <link rel="stylesheet" href="/assets/css/bootstrap.min.css">

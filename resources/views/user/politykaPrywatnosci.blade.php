@@ -49,7 +49,7 @@
                                 <table>
                                     <thead><tr><th>Nazwa</th><th>Do czego służy</th><th>Ważność</th></tr></thead>
                                     <tbody>
-                                        <tr><td><code>osp-swierzawa-session</code></td><td>Sesja – utrzymuje stan strony między kolejnymi odsłonami.</td><td>2 godziny</td></tr>
+                                        <tr><td><code>{{ config('session.cookie') }}</code></td><td>Sesja – utrzymuje stan strony między kolejnymi odsłonami.</td><td>2 godziny</td></tr>
                                         <tr><td><code>XSRF-TOKEN</code></td><td>Zabezpieczenie formularzy przed podszywaniem się pod użytkownika (CSRF).</td><td>2 godziny</td></tr>
                                         <tr><td><code>osp_cookies</code></td><td>Zapamiętuje, że zapoznałeś(-aś) się z informacją o cookies.</td><td>1 rok</td></tr>
                                         <tr><td>Google reCAPTCHA</td><td>Ochrona formularza kontaktowego i formularza naboru przed spamem. Usługę dostarcza Google Ireland Ltd.; ciasteczka Google pojawiają się tylko na stronach z tymi formularzami.</td><td>wg zasad Google</td></tr>

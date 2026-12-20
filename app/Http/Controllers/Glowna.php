@@ -253,7 +253,7 @@ class Glowna extends Controller
         // żeby niedziałający OSPanel (timeout 2x5 s) nie spowalniał każdego wejścia na stronę główną
         $kluczBledu = 'statystyki-ospanel-blad-'.$rok;
         if (\Cache::has($kluczBledu)) {
-            return ['lista' => [], 'podpis' => ''];
+            return ['lista' => [], 'podpis' => '', 'lacznie' => 0, 'rok' => $rok];
         }
         $wynik = \Cache::remember('statystyki-ospanel-rok-'.$rok.'-'.md5($token.$id), 3600, function () use ($rok, $url, $token, $id, $klucz) {
             $proby = [];
@@ -295,6 +295,7 @@ class Glowna extends Controller
         }
         $lista = [];
         $podpis = '';
+        $lacznie = 0;
         if($wynik){
             // gospodarcze_platne to podzbiór gospodarcze - nie sumujemy
             $kategorie = [
@@ -310,9 +311,10 @@ class Glowna extends Controller
                     $lista[] = ['kategoria' => $nazwa, 'iloscDzialan' => (int) $wynik[$klucz]];
                 }
             }
-            $podpis = 'Działania w '.$rok.' r. – łącznie '.(int) ($wynik['total'] ?? array_sum(array_column($lista, 'iloscDzialan')));
+            $lacznie = (int) ($wynik['total'] ?? array_sum(array_column($lista, 'iloscDzialan')));
+            $podpis = 'Działania w '.$rok.' r. – łącznie '.$lacznie;
         }
-        return ['lista' => $lista, 'podpis' => $podpis];
+        return ['lista' => $lista, 'podpis' => $podpis, 'lacznie' => $lacznie, 'rok' => $rok];
     }
     public function import(){
         $plik = file_get_contents('OSP-wpisy.xml');

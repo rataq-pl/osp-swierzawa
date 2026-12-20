@@ -166,77 +166,76 @@
             </div>
             @endforeach
         </div>
-        <div class="osp-sekcja-stopka">
-            <a class="osp-btn osp-btn-outline" href="/kampanie">Zobacz kampanie społeczne <i class="fas fa-arrow-right"></i></a>
-        </div>
     </div>
 </section>
 
-<section>
-    <div class="gap">
-        <div class="container">
-            <div class="osp-sekcja-tl">
+<section class="osp-sekcja">
+    <div class="container">
+        <div class="osp-naglowek-rzad">
+            <div class="osp-sekcja-tl osp-lewo">
                 <span class="osp-etykieta">Kampanie społeczne</span>
                 <h2>Włącz myślenie</h2>
                 <p>Porady i akcje, dzięki którym łatwiej uniknąć zagrożeń w domu i na drodze.</p>
             </div>
-            <div class="camp-wrp">
-                <div class="camp-car owl-carousel">
-                    @foreach ($kampanie as $q)
-                    <div class="camp-bx">
-                        <div class="camp-thmb">
-                            <a href="/b/{{$q->url}}" title="{{$q->tytul}}" itemprop="url"><img src="{{\App\Support\Miniatura::url($q->zdjecie, 700)}}" alt="{{$q->tytul}} - OSP Świerzawa" itemprop="image" loading="lazy" decoding="async" width="350" height="250"></a>
-                            <div class="camp-inf">
-                                <h5 itemprop="headline"><a href="/b/{{$q->url}}" title="{{$q->tytul}}" itemprop="url">{{$q->tytul}}</a></h5>
-                            </div>
-                        </div>
-                        <div class="camp-btn">
-                            <a class="theme-btn brd-rd5" href="/b/{{$q->url}}" title="{{$q->tytul}}" itemprop="url">Czytaj więcej</a>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
+            <div class="osp-strzalki" data-karuzela="kampanie">
+                <button type="button" data-kierunek="-1" aria-label="Poprzednie kampanie"><i class="fas fa-arrow-left"></i></button>
+                <button type="button" data-kierunek="1" aria-label="Następne kampanie"><i class="fas fa-arrow-right"></i></button>
             </div>
+        </div>
+        <div class="osp-karuzela" id="kampanie" tabindex="0" aria-label="Kampanie społeczne">
+            @foreach ($kampanie as $q)
+            <article class="osp-karta">
+                <a href="/b/{{ $q->url }}" class="osp-karta-foto" aria-hidden="true" tabindex="-1">
+                    <img src="{{ \App\Support\Miniatura::url($q->zdjecie, 700) }}" alt="" loading="lazy" decoding="async" width="700" height="438">
+                    <span class="osp-plakietka">Kampania</span>
+                </a>
+                <div class="osp-karta-tresc">
+                    <h3><a href="/b/{{ $q->url }}">{{ $q->tytul }}</a></h3>
+                    <a href="/b/{{ $q->url }}" class="osp-wiecej" aria-label="Czytaj: {{ $q->tytul }}">Czytaj <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+            @endforeach
+        </div>
+        <div class="osp-sekcja-stopka">
+            <a class="osp-btn osp-btn-outline" href="/kampanie">Wszystkie kampanie społeczne <i class="fas fa-arrow-right"></i></a>
         </div>
     </div>
 </section>
 
-<section>
-    <div class="gap theme-bg-layer opc9 hlf-parallax osp-wideo">
-        @if (!empty($ostatnieWideo->miniatura))
-            <div class="fixed-bg" style="background-image: url({{\App\Support\Miniatura::url($ostatnieWideo->miniatura, 1200)}});"></div>
-        @elseif ($ostatnieWideo && ($plakat = \App\Support\Miniatura::plakatWideo($ostatnieWideo->url_video)))
-            <div class="fixed-bg" style="background-image: url({{$plakat}});"></div>
-        @elseif ($ostatnieWideo)
-            <div class="fixed-bg vdo-sec-bg">
-                <video src="{{$ostatnieWideo->url_video}}#t=1" preload="none" muted playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+@if (count($filmy))
+<section class="osp-sekcja osp-ciemna">
+    <div class="container">
+        <div class="osp-naglowek-rzad">
+            <div class="osp-sekcja-tl osp-lewo">
+                <span class="osp-etykieta">Nagrania od mieszkańców i nie tylko</span>
+                <h2>Wideo, które od Was otrzymujemy</h2>
+                <p>Masz nagranie z akcji lub ćwiczeń? Wyślij je na <a href="mailto:biuro@osp-swierzawa.pl">biuro@osp-swierzawa.pl</a>.</p>
             </div>
-        @endif
-        <div class="sec-tl text-center">
-            <span>Nagrania od mieszkańców i nie tylko</span>
-            <h2 itemprop="headline">Wideo, które od Was otrzymujemy</h2>
+            <div class="osp-strzalki" data-karuzela="filmy">
+                <button type="button" data-kierunek="-1" aria-label="Poprzednie nagrania"><i class="fas fa-arrow-left"></i></button>
+                <button type="button" data-kierunek="1" aria-label="Następne nagrania"><i class="fas fa-arrow-right"></i></button>
+            </div>
         </div>
-        <div class="vdo-sec-wrp">
-            <div class="vdo-car owl-carousel">
-                @foreach ($filmy as $film)
-                <div class="vdo-bx">
-                    <div class="vdo-thmb">
-                        @if (!empty($film->miniatura))
-                            <img src="{{\App\Support\Miniatura::url($film->miniatura, 400)}}" alt="{{$film->tytul}}" itemprop="image" loading="lazy" decoding="async" width="300" height="200">
-                        @elseif ($plakat = \App\Support\Miniatura::plakatWideo($film->url_video))
-                            <img src="{{$plakat}}" alt="{{$film->tytul}}" itemprop="image" loading="lazy" decoding="async" width="300" height="200">
-                        @else
-                            <video src="{{$film->url_video}}#t=1" preload="none" muted playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
-                        @endif
-                    </div>
-                    <a href="{{$film->url_video}}" data-fancybox="gallery" title="{{$film->tytul}}" itemprop="url"><i class="flaticon-play-button"></i></a>
-                    <h3>{{$film->tytul}}</h3>
-                </div>
-                @endforeach
-            </div>
+        <div class="osp-karuzela osp-karuzela-wideo" id="filmy" tabindex="0" aria-label="Nagrania wideo">
+            @foreach ($filmy as $film)
+            <a class="osp-film" href="{{ $film->url_video }}" data-fancybox="wideo" data-caption="{{ $film->tytul }}">
+                <span class="osp-film-kadr">
+                    @if (!empty($film->miniatura))
+                        <img src="{{ \App\Support\Miniatura::url($film->miniatura, 700) }}" alt="" loading="lazy" decoding="async" width="640" height="360">
+                    @elseif ($plakat = \App\Support\Miniatura::plakatWideo($film->url_video))
+                        <img src="{{ $plakat }}" alt="" loading="lazy" decoding="async" width="640" height="360">
+                    @else
+                        <video src="{{ $film->url_video }}#t=1" preload="metadata" muted playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+                    @endif
+                    <span class="osp-film-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                </span>
+                <span class="osp-film-tytul">{{ $film->tytul }}</span>
+            </a>
+            @endforeach
         </div>
     </div>
 </section>
+@endif
 
 <section class="osp-sekcja">
     <div class="container">
@@ -256,41 +255,32 @@
     </div>
 </section>
 
-<section>
-    <div class="gap black-layer opc8">
-        <div class="fixed-bg" style="background-image: url(/assets/images/para-new.png);"></div>
-        <div class="container">
-            <div class="shrt-fcts-wrp">
-                <div class="row">
-                    <div class="col-md-5 col-sm-12 col-lg-5">
-                        <img class="facts-mockup animated bounce" src="/assets/images/fact-mockup.png" alt="mockup-image" loading="lazy" width="400" height="350">
-                    </div>
-                    <div class="col-md-6 col-sm-12 col-lg-6">
-                        <div class="fcts-wrp">
-                            <div class="osp-sekcja-tl osp-lewo" style="margin-bottom:18px">
-                                <span class="osp-etykieta">W liczbach</span>
-                                <h2 style="color:#fff">Nasze statystyki</h2>
-                            </div>
-                            <p itemprop="description" style="color:rgba(255,255,255,.78)">Nasze działania to nie tylko pożary, ale także powodzie czy podtopienia. Zaliczają się do nich również wypadki, zabezpieczanie miejsc zdarzeń i wiele innych.</p>
-                            @if (count($statystyki['lista']))
-                            <ul class="stat-grid">
-                                @foreach ($statystyki['lista'] as $q)
-                                <li class="stat-bx">
-                                    <span class="counter">{{$q['iloscDzialan']}}</span>
-                                    <h6 itemprop="headline">{{$q['kategoria']}}</h6>
-                                </li>
-                                @endforeach
-                            </ul>
-                            <p class="stat-zrodlo">{{ $statystyki['podpis'] }}</p>
-                            @endif
-                        </div>
-                    </div>
-                    <div class="col-md-1 col-sm-12 col-lg-1"></div>
-                </div>
-            </div>
+@if (count($statystyki['lista']))
+@php $lacznie = $statystyki['lacznie'] ?? collect($statystyki['lista'])->sum('iloscDzialan'); @endphp
+<section class="osp-sekcja osp-statystyki">
+    <div class="osp-statystyki-tlo" aria-hidden="true"><img src="/assets/images/mainAll.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="container">
+        <div class="osp-sekcja-tl">
+            <span class="osp-etykieta">W liczbach</span>
+            <h2>Nasze statystyki</h2>
+            <p>Nie tylko pożary – także wypadki, podtopienia, zabezpieczanie miejsc zdarzeń i wiele innych.</p>
         </div>
+        <ul class="osp-liczby" style="--kolumny: {{ count($statystyki['lista']) + 1 }}">
+            <li class="osp-liczba osp-liczba-suma">
+                <strong data-licznik="{{ $lacznie }}">{{ $lacznie }}</strong>
+                <span>Wszystkie działania w {{ $statystyki['rok'] ?? date('Y') }} r.</span>
+            </li>
+            @foreach ($statystyki['lista'] as $q)
+            <li class="osp-liczba">
+                <strong data-licznik="{{ (int) $q['iloscDzialan'] }}">{{ $q['iloscDzialan'] }}</strong>
+                <span>{{ $q['kategoria'] }}</span>
+            </li>
+            @endforeach
+        </ul>
+        <p class="osp-liczby-zrodlo">Dane z systemu OSPanel, aktualizowane co godzinę.</p>
     </div>
 </section>
+@endif
 
 <section class="osp-sekcja osp-szara">
     <div class="container">
@@ -317,74 +307,51 @@
     </div>
 </section>
 
-<style>
-    /* Włącz myślenie - slider */
-    .camp-car .owl-stage{display:flex;}
-    .camp-car .owl-item{display:flex;}
-    .camp-car .camp-bx{display:flex;flex-direction:column;float:none;}
-    .camp-car .camp-thmb{float:none;aspect-ratio:7/5;}
-    .camp-car .camp-thmb > a,
-    .camp-car .camp-thmb img{display:block;width:100%;height:100%;object-fit:cover;}
-    .camp-car .camp-inf h5{line-height:1.35;}
-    .camp-car .camp-inf h5 a{color:#fff;}
-    .camp-btn{margin-top:18px;text-align:center;}
-    .camp-btn .theme-btn{padding:10px 30px;}
-    .camp-car .owl-dots{text-align:center;margin-top:25px;}
-    .camp-car .owl-dot{display:inline-block;}
-    .camp-car .owl-dot span{display:block;width:12px;height:12px;margin:0 5px;border-radius:50%;background:#ccc;transition:all .2s;}
-    .camp-car .owl-dot.active span{background:#f01313;width:28px;border-radius:6px;}
-
-    /* Wideo - miniatury z filmu */
-    .vdo-sec-bg{overflow:hidden;background:#111;}
-    .vdo-sec-bg video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;}
-    .vdo-thmb{position:relative;aspect-ratio:16/10;background:#111;overflow:hidden;}
-    .vdo-thmb img,
-    .vdo-thmb video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;}
-    .vdo-bx > a{z-index:2;}
-    .vdo-bx:before{z-index:1;opacity:.35;}
-    .vdo-bx > h3{position:absolute;left:0;right:0;bottom:0;z-index:2;margin:0;padding:12px 15px;font-size:16px;color:#fff;background:linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,0));}
-
-    /* Nasze statystyki */
-    .stat-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:15px;padding:0;margin:30px 0 0;list-style:none;}
-    .stat-zrodlo{margin:15px 0 0;font-size:13px;color:rgba(255,255,255,.7);}
-    .stat-bx{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px 10px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.06);}
-    .stat-bx .counter{font-family:montserrat;font-weight:700;font-size:44px;line-height:1;color:#fff;position:relative;padding-bottom:12px;}
-    .stat-bx .counter:after{content:"";position:absolute;left:50%;bottom:0;width:25px;height:3px;margin-left:-12.5px;background:#f01313;}
-    .stat-bx h6{margin:14px 0 0;font-size:14px;font-weight:700;line-height:1.3;color:#fff;}
-    @media (max-width: 575px){
-        .stat-grid{grid-template-columns:1fr 1fr;}
-    }
-
-    /* Moduł nauki */
-    .tem-sec .row > [class*="col-"]{display:flex;}
-    .tem-sec .tm-bx{display:flex;flex-direction:column;float:none;}
-    .tem-sec .tm-thmb{float:none;aspect-ratio:3/2;}
-    .tem-sec .tm-thmb > a,
-    .tem-sec .tm-thmb img{display:block;width:100%;height:100%;object-fit:cover;}
-    .nauka-inf{display:flex;flex-direction:column;align-items:center;flex:1;margin-left:auto;margin-right:auto;padding-top:20px;}
-    .nauka-inf h5{margin-bottom:10px;}
-    .nauka-inf p{margin-bottom:20px;}
-    .nauka-inf .theme-btn{margin-top:auto;}
-</style>
 <script>
-    $(function () {
-        if (!$.fn.owlCarousel) return;
-        $('.camp-car').owlCarousel({
-            loop: $('.camp-car .camp-bx').length > 3,
-            margin: 30,
-            nav: false,
-            dots: true,
-            autoplay: true,
-            autoplayTimeout: 5000,
-            autoplayHoverPause: true,
-            smartSpeed: 700,
-            responsive: {
-                0: {items: 1},
-                576: {items: 2},
-                992: {items: 3}
-            }
+    // karuzele (kampanie, wideo): przewijanie natywne + strzałki co jedną kartę
+    document.querySelectorAll('.osp-strzalki').forEach(function (strzalki) {
+        var tor = document.getElementById(strzalki.dataset.karuzela);
+        if (!tor) return;
+        var przyciski = strzalki.querySelectorAll('button');
+        function stan() {
+            var max = tor.scrollWidth - tor.clientWidth - 2;
+            przyciski[0].disabled = tor.scrollLeft <= 2;
+            przyciski[1].disabled = tor.scrollLeft >= max;
+            strzalki.hidden = max <= 0;
+        }
+        przyciski.forEach(function (b) {
+            b.addEventListener('click', function () {
+                var karta = tor.firstElementChild;
+                var krok = karta ? karta.getBoundingClientRect().width + parseFloat(getComputedStyle(tor).columnGap || 0) : tor.clientWidth;
+                tor.scrollBy({left: krok * Number(b.dataset.kierunek), behavior: 'smooth'});
+            });
         });
+        tor.addEventListener('scroll', stan, {passive: true});
+        window.addEventListener('resize', stan);
+        stan();
     });
+
+    // statystyki: liczenie od zera, gdy sekcja pojawi się na ekranie
+    (function () {
+        var liczby = document.querySelectorAll('[data-licznik]');
+        if (!liczby.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var obserwator = new IntersectionObserver(function (wpisy) {
+            wpisy.forEach(function (w) {
+                if (!w.isIntersecting) return;
+                obserwator.unobserve(w.target);
+                var el = w.target, cel = Number(el.dataset.licznik), t0 = null;
+                function klatka(t) {
+                    if (!t0) t0 = t;
+                    var p = Math.min((t - t0) / 1400, 1);
+                    el.textContent = Math.round(cel * (1 - Math.pow(1 - p, 3)));
+                    if (p < 1) requestAnimationFrame(klatka);
+                }
+                el.textContent = '0';
+                requestAnimationFrame(klatka);
+            });
+        }, {threshold: .4});
+        liczby.forEach(function (el) { obserwator.observe(el); });
+    })();
 </script>
 
 {{-- Widget "Nasze OSP używa OSPanel.pl" - wyłączony na czas głosowania osp-harnas.pl

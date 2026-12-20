@@ -654,6 +654,74 @@ fieldset.osp-pole legend{margin:0 0 7px;font-family:montserrat, sans-serif;font-
     .osp-dok-plik{flex:1 1 140px;}
 }
 
+/* ---------- Strona główna: kampanie, wideo, statystyki ---------- */
+.osp-naglowek-rzad{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px;}
+.osp-naglowek-rzad .osp-sekcja-tl{margin-bottom:0;}
+.osp-strzalki{display:flex;gap:10px;flex-shrink:0;}
+.osp-strzalki[hidden]{display:none;}
+.osp-strzalki button{width:48px;height:48px;border-radius:50%;border:1px solid var(--osp-line);background:#fff;color:var(--osp-ink);font-size:15px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s, border-color .2s, color .2s, opacity .2s;}
+.osp-strzalki button:hover:not(:disabled){background:var(--osp-red);border-color:var(--osp-red);color:#fff;}
+.osp-strzalki button:disabled{opacity:.35;cursor:default;}
+.osp-strzalki button:focus-visible{outline:3px solid rgba(211,20,27,.35);outline-offset:2px;}
+
+.osp-karuzela{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * 28px) / 3);column-gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px 4px 22px;margin:-6px -4px -22px;}
+.osp-karuzela::-webkit-scrollbar{display:none;}
+.osp-karuzela > *{scroll-snap-align:start;min-width:0;}
+.osp-karuzela:focus-visible{outline:3px solid rgba(211,20,27,.3);outline-offset:4px;border-radius:var(--osp-radius);}
+.osp-karuzela .osp-karta h3{font-size:18px;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.osp-karuzela .osp-karta:hover{transform:none;}
+
+.osp-sekcja.osp-ciemna{background:var(--osp-dark);overflow:hidden;}
+.osp-sekcja.osp-ciemna:before{content:"";position:absolute;width:720px;height:720px;right:-260px;top:-320px;border-radius:50%;background:radial-gradient(circle, rgba(211,20,27,.22), rgba(211,20,27,0) 70%);pointer-events:none;}
+.osp-ciemna .container{position:relative;}
+.osp-ciemna .osp-sekcja-tl h2{color:#fff;}
+.osp-ciemna .osp-sekcja-tl p{color:rgba(255,255,255,.68);}
+.osp-ciemna .osp-sekcja-tl p a{color:#fff;text-decoration:underline;text-underline-offset:3px;}
+.osp-ciemna .osp-strzalki button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff;}
+.osp-karuzela-wideo{grid-auto-columns:calc((100% - 3 * 24px) / 4);column-gap:24px;}
+.osp-film{display:block;color:#fff !important;text-decoration:none !important;}
+.osp-film-kadr{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--osp-radius);overflow:hidden;background:#0b0d10;box-shadow:0 10px 30px rgba(0,0,0,.35);}
+.osp-film-kadr img,.osp-film-kadr video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .5s ease, opacity .3s;}
+.osp-film-kadr:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.55));}
+.osp-film-play{position:absolute;left:50%;top:50%;z-index:1;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--osp-red);display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:3px;box-shadow:0 0 0 8px rgba(211,20,27,.25);transition:transform .25s ease, box-shadow .25s ease;}
+.osp-film:hover .osp-film-kadr img,.osp-film:hover .osp-film-kadr video{transform:scale(1.05);}
+.osp-film:hover .osp-film-play{transform:scale(1.08);box-shadow:0 0 0 12px rgba(211,20,27,.25);}
+.osp-film:focus-visible{outline:3px solid rgba(255,255,255,.5);outline-offset:4px;border-radius:var(--osp-radius);}
+.osp-film-tytul{display:block;margin-top:14px;font-family:montserrat, sans-serif;font-size:15.5px;font-weight:600;line-height:1.35;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.osp-statystyki{background:var(--osp-dark);overflow:hidden;}
+.osp-statystyki-tlo{position:absolute;inset:0;}
+.osp-statystyki-tlo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35);}
+.osp-statystyki-tlo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(15,18,21,.9), rgba(15,18,21,.82) 50%, rgba(15,18,21,.94));}
+.osp-statystyki .container{position:relative;}
+.osp-statystyki .osp-sekcja-tl h2{color:#fff;}
+.osp-statystyki .osp-sekcja-tl p{color:rgba(255,255,255,.72);}
+.osp-liczby{display:grid;grid-template-columns:repeat(var(--kolumny, 4), minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none;}
+.osp-liczba{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px 14px;text-align:center;border-radius:var(--osp-radius);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(4px);}
+.osp-liczba strong{font-family:montserrat, sans-serif;font-size:clamp(36px, 3.6vw, 48px);font-weight:700;line-height:1;color:#fff;font-variant-numeric:tabular-nums;}
+.osp-liczba span{font-size:14.5px;font-weight:600;line-height:1.35;color:rgba(255,255,255,.8);}
+.osp-liczba-suma{background:var(--osp-red);border-color:var(--osp-red);box-shadow:0 14px 36px rgba(211,20,27,.35);}
+.osp-liczba-suma span{color:rgba(255,255,255,.92);}
+.osp-liczby-zrodlo{margin:22px 0 0;text-align:center;font-size:13.5px;color:rgba(255,255,255,.55);}
+
+@media (max-width: 991px){
+    .osp-karuzela{grid-auto-columns:calc((100% - 22px) / 2);column-gap:22px;}
+    .osp-karuzela-wideo{grid-auto-columns:calc((100% - 2 * 20px) / 2.4);column-gap:20px;}
+    .osp-liczby{grid-template-columns:repeat(3, minmax(0,1fr));}
+}
+@media (max-width: 640px){
+    .osp-naglowek-rzad{display:block;margin-bottom:28px;}
+    .osp-naglowek-rzad .osp-strzalki{display:none;}
+    .osp-karuzela{grid-auto-columns:84%;column-gap:16px;}
+    .osp-karuzela-wideo{grid-auto-columns:78%;}
+    .osp-liczby{grid-template-columns:repeat(2, minmax(0,1fr));gap:12px;}
+    .osp-liczba{padding:22px 10px;}
+    .osp-liczba-suma{grid-column:1 / -1;}
+}
+@media (prefers-reduced-motion: reduce){
+    .osp-karuzela{scroll-behavior:auto;}
+}
+
 /* ---------- Harmonogram zebrań ---------- */
 .osp-zeb-najblizsze{margin-bottom:22px;padding:28px 30px;border-radius:var(--osp-radius);background:var(--osp-dark);box-shadow:var(--osp-shadow);}
 .osp-zeb-najblizsze .osp-etykieta{margin-bottom:8px;}

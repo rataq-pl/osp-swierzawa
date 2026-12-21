@@ -227,11 +227,21 @@ class Glowna extends Controller
     public function podstrony(){
         $url = request()->segment(1);
         $q = DB::table('podstrony')->where('url', $url)->first();
-        // historia ma własny układ (oś czasu protokołów); gdyby treść nie dała się rozpoznać - zwykła podstrona
+        // historia to wirtualne muzeum (skany protokołów z resources/muzeum); z treści podstrony w panelu bierzemy poczet prezesów
         if ($url === 'historia' && $q) {
-            $historia = \App\Support\Historia::parsuj((string) $q->tresc);
-            if ($historia['protokoly']) {
-                return view('user.historia', ['q' => $q, 'tytul' => $q->tytul, 'historia' => $historia]);
+            $eksponaty = \App\Support\Muzeum::eksponaty();
+            if ($eksponaty) {
+                return view('user.historia', [
+                    'q' => $q,
+                    'tytul' => 'Wirtualne muzeum – historia OSP Świerzawa od 1945 roku',
+                    'opisStrony' => 'Skany i transkrypcje oryginalnych protokołów Ochotniczej Straży Pożarnej w Świerzawie (dawniej Szunów) od zebrania założycielskiego 22 listopada 1945 roku.',
+                    'ogObraz' => url('/assets/images/og/muzeum-historia.jpg'),
+                    'ogObrazAlt' => 'Fragment pierwszego protokołu OSP w Szunowie z 22 listopada 1945 r. – Wirtualne muzeum OSP Świerzawa',
+                    'ogObrazWymiary' => [1200, 630],
+                    'eksponaty' => $eksponaty,
+                    'lata' => \App\Support\Muzeum::lata($eksponaty),
+                    'prezesi' => \App\Support\Historia::prezesi((string) $q->tresc),
+                ]);
             }
         }
         return view('user.podstrona', [

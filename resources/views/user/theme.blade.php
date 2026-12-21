@@ -41,6 +41,7 @@
     <link rel="stylesheet" href="/assets/css/colors/color.css" title="color" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
     <link rel="stylesheet" href="/assets/css/osp-pro.css?v={{ filemtime(public_path('assets/css/osp-pro.css')) }}">
+    @stack('style')
 
     <script src="/assets/js/jquery.min.js"></script>
     <script src="/js/heic.js?v={{ filemtime(public_path('js/heic.js')) }}"></script>
@@ -683,5 +684,6 @@
         });
     </script>
 
+    @stack('skrypty')
 </body>
 </html>

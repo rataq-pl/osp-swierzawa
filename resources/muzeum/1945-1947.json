@@ -1,0 +1,333 @@
+{
+    "id": "1945-1947",
+    "tytul": "Księga protokołów 1945–1947",
+    "opis": "Pierwsza księga protokołów OSP w Szunowie (Świerzawie): od zebrania założycielskiego 22 listopada 1945 do lipca 1947. Księga jest skanowana dalej.",
+    "strony": [
+        {
+            "nr": 1,
+            "plik": "/muzeum/1945-1947/strona-01.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-01.webp"
+        },
+        {
+            "nr": 2,
+            "plik": "/muzeum/1945-1947/strona-02.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-02.webp"
+        },
+        {
+            "nr": 3,
+            "plik": "/muzeum/1945-1947/strona-03.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-03.webp"
+        },
+        {
+            "nr": 4,
+            "plik": "/muzeum/1945-1947/strona-04.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-04.webp"
+        },
+        {
+            "nr": 5,
+            "plik": "/muzeum/1945-1947/strona-05.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-05.webp"
+        },
+        {
+            "nr": 6,
+            "plik": "/muzeum/1945-1947/strona-06.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-06.webp"
+        },
+        {
+            "nr": 7,
+            "plik": "/muzeum/1945-1947/strona-07.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-07.webp"
+        },
+        {
+            "nr": 8,
+            "plik": "/muzeum/1945-1947/strona-08.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-08.webp"
+        },
+        {
+            "nr": 9,
+            "plik": "/muzeum/1945-1947/strona-09.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-09.webp"
+        },
+        {
+            "nr": 10,
+            "plik": "/muzeum/1945-1947/strona-10.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-10.webp"
+        },
+        {
+            "nr": 11,
+            "plik": "/muzeum/1945-1947/strona-11.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-11.webp"
+        },
+        {
+            "nr": 12,
+            "plik": "/muzeum/1945-1947/strona-12.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-12.webp"
+        },
+        {
+            "nr": 13,
+            "plik": "/muzeum/1945-1947/strona-13.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-13.webp"
+        },
+        {
+            "nr": 14,
+            "plik": "/muzeum/1945-1947/strona-14.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-14.webp"
+        },
+        {
+            "nr": 15,
+            "plik": "/muzeum/1945-1947/strona-15.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-15.webp"
+        },
+        {
+            "nr": 16,
+            "plik": "/muzeum/1945-1947/strona-16.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-16.webp"
+        },
+        {
+            "nr": 17,
+            "plik": "/muzeum/1945-1947/strona-17.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-17.webp"
+        },
+        {
+            "nr": 18,
+            "plik": "/muzeum/1945-1947/strona-18.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-18.webp"
+        },
+        {
+            "nr": 19,
+            "plik": "/muzeum/1945-1947/strona-19.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-19.webp"
+        },
+        {
+            "nr": 20,
+            "plik": "/muzeum/1945-1947/strona-20.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-20.webp"
+        },
+        {
+            "nr": 21,
+            "plik": "/muzeum/1945-1947/strona-21.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-21.webp"
+        },
+        {
+            "nr": 22,
+            "plik": "/muzeum/1945-1947/strona-22.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-22.webp"
+        },
+        {
+            "nr": 23,
+            "plik": "/muzeum/1945-1947/strona-23.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-23.webp"
+        },
+        {
+            "nr": 24,
+            "plik": "/muzeum/1945-1947/strona-24.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-24.webp"
+        },
+        {
+            "nr": 25,
+            "plik": "/muzeum/1945-1947/strona-25.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-25.webp"
+        },
+        {
+            "nr": 26,
+            "plik": "/muzeum/1945-1947/strona-26.webp",
+            "miniatura": "/muzeum/1945-1947/miniatury/strona-26.webp"
+        }
+    ],
+    "protokoly": [
+        {
+            "nr": 1,
+            "data": "1945-11-22",
+            "tytul": "Zebranie założycielskie",
+            "miejsce": "Świetlica stołówki miejskiej",
+            "opis": "Mieszkańcy Szunowa spotykają się, żeby powołać Ochotniczą Straż Pożarną. Przyjeżdża komendant powiatowy Kot ze Złotoryi. Wybrano pierwszy zarząd: prezes Nowacki, naczelnik Józef Nawrot, sekretarz Czesław Polański.",
+            "ciekawostka": "Przyszło tak mało osób, że zebranie trzeba było powtórzyć już następnego dnia.",
+            "strony": [
+                1
+            ],
+            "tekst": "{{strona:1}}\n\nProtokół 1.\n\nZebrania Organizacyjnego Ochotniczej Straży Pożarnej w Szunowie.\n\nDnia 22.XI.1945 r. w Świetlicy Stołówki Miejskiej odbyło się zebranie Obywatelskie celem utworzenia Ochotniczej Straży Pożarnej.\n\nNa zebranie to przybył Obyw. Kot Komendant Powiatowej Straży Pożarnej oraz zastępca Komendanta Obyw. Kurkiewicz [?] z Złotoryi. Komendant Powiatowy Obyw. Kot w kilku słowach zobrazował cel założenia Ochotniczej Straży Pożarnej w Szunowie.\n\nPorządek obrad był następujący:\n1. Przemówienie Obyw. Burmistrza Nowackiego, który oddał głos Obyw. Kot. Komendantowi Powiatowej Straży Pożarnej.\n2. Referat Komendanta Powiatowego Obyw. Kota.\n3. Wybór Zarządu.\n4. Wolne głosy i wnioski.\n5. Zakończenie.\n\nZarząd został wybrany w następującym składzie:\n1. Prezes Obyw. Nowacki.\n2. Naczelnik [?] \" Nowrot [?] Józef.\n3. Sekretarz \" Polański Czesław.\n\nZe względu na małą ilość przybyłych Obywateli zwołano ponownie zebranie w dniu 23.XI.1945 r.\n\n> Sekretarz: Polański Czesław\n> Prezes: Nowacki"
+        },
+        {
+            "nr": 2,
+            "data": "1945-11-23",
+            "tytul": "Pierwszy prezes i 21 ochotników",
+            "miejsce": "Świetlica stołówki miejskiej",
+            "opis": "Nowacki, burmistrz miasta, rezygnuje z funkcji prezesa. Jednogłośnie wybrano Bolesława Moskwę, skarbnikiem został Marian Okoń. Do straży zapisało się 21 członków czynnych.",
+            "ciekawostka": "Nowacki był prezesem jeden dzień – najkrócej w historii jednostki.",
+            "strony": [
+                2
+            ],
+            "tekst": "{{strona:2}}\n\nProtokół 2.\n\nZebrania Organizacyjnego Ochotniczej Straży Pożarnej w Szunowie.\n\nW dniu 23.XI.1945 w Świetlicy Stołówki Miejskiej w Szunowie odbyło się ponowne zebranie Obyw. Miasta Szunowa celem utworzenia Ochotniczej Straży Pożarnej.\n\nPorządek obrad był następujący:\n1. Zagajenie przez prezesa Obyw. Nowackiego.\n2. Ponowny wybór prezesa i skarbnika.\n3. Wybór członków czynnych w Ochotniczej Straży Pożarnej.\n4. Wolne głosy i wnioski.\n5. Zakończenie.\n\nW dniu 22. wybrano Obyw. Nowackiego jako prezesa, w dniu 23.XI.45 r. Obyw. Nowacki zdaje swoją kandydaturę, na miejsce to obrano jednogłośnie prezesem Obyw. Moskwa Bolesław, który kandydaturę przyjął. Na stanowisko skarbnika obrano Obyw. Okoń Marian.\n\nWybrano również 21 członków czynnych i postanowiono zwołać zebranie w dniu 26.XI.1945 r. o godz. 19⁰⁰.\n\nNa tym zebranie zostało zakończone.\n\n> Sekretarz: Polański Czesław\n> Prezes: B. Moskwa"
+        },
+        {
+            "nr": 3,
+            "data": "1945-11-27",
+            "tytul": "Pierwsza sekcja",
+            "miejsce": "Świetlica stołówki miejskiej",
+            "obecni": 22,
+            "opis": "Spośród 22 obecnych wybrano pierwszą sekcję – dziesięciu ochotników, od których zaczęła się służba straży w Szunowie. Prezes Moskwa zachęcał ich „do wytężenia swych sił”.",
+            "ciekawostka": "W protokole zachowała się imienna lista wszystkich dziesięciu pierwszych strażaków.",
+            "strony": [
+                3
+            ],
+            "tekst": "{{strona:3}}\n\nProtokół Nr. 3.\n\nZebrania Organizacyjnego Ochotniczej Straży Pożarnej w Szunowie!\n\nW dniu 27.XI.1945 r. w Świetlicy Stołówki Miejskiej odbyło się o godz. 19⁰⁰ zebranie Obywateli Miasta celem wybrania ochotników do Straży Pożarnej. Zebrało się obyw. 22, z pośród których wybrano jedną sekcję w sile 10 obywateli.\n\nPrzebieg zebrania był następujący:\n1. Odczytanie protokołu z ostatniego zebrania.\n2. Przemówienie prezesa obyw. Moskwa Bol.\n3. Wybór członków czynnych (ochotników).\n4. Wolne głosy i wnioski.\n5. Zakończenie!\n\nLista ochotniczej Straży Pożarnej przedstawia się następująco:\n1. Izdebski [?] Jan.\n2. Januszko Henryk.\n3. Januszko Kazimierz.\n4. Zieliński Marian.\n5. Stelmaszyk Henryk.\n6. Pietrzak Jan.\n7. Tkacz Jan.\n8. Zbyszewski [?] Stefan.\n9. Pątek [?] Edward.\n10. Grzelka Mieczysław.\n\nW krótkich słowach przemówił jeszcze raz do wybranych Obywateli prezes obyw. Moskwa, zachęcając do wytężenia swych sił i podniesienia nowo założonej Ochotniczej Straży Pożarnej Miasta Szunów.\n\n> Prezes: B. Moskwa\n> Sekretarz: Polański"
+        },
+        {
+            "nr": 4,
+            "data": "1946-02-13",
+            "tytul": "Zabawa, składki i nowi strażacy",
+            "miejsce": "Restauracja „Pionier”",
+            "obecni": 18,
+            "opis": "Skarbnikiem zostaje Jan Pietrzak, do sekcji przyjęto Teofila Torkę i Bronisława Mirka. Zabawa taneczna dała 1647 zł zysku, a burmistrz Włodzimierz Rytel dołożył 500 zł. Uchwalono składkę: co najmniej 20 zł miesięcznie od członków wspierających.",
+            "ciekawostka": "Strażacy z I sekcji zażądali, żeby komendant urządzał ćwiczenia – „ewentualnie o zmianę Komendanta”.",
+            "strony": [
+                4,
+                5
+            ],
+            "tekst": "{{strona:4}}\n\nProtokół Nr. 4.\n\nZebrania Ochotniczej Straży Pożarnej m. Szunowa.\n\nW dniu 13.II.1946 r. odbyło się zebranie Ochotniczej Straży Pożarnej m. Szunowa w Restauracji „Pionier”. Zebrało się około 18 obywateli.\n\nPrzebieg zebrania był następujący:\n1. Zagajenie przez prezesa Moskwa Bolesława.\n2. Odczytanie protokołu z ostatniego zebrania.\n3. Wybór skarbnika.\n4. Uzupełnienie sekcji.\n5. Sprawozdanie z zabawy.\n6. Wolne głosy i wnioski. (uchwalono dobrowolne się opodatkowanie się członków i członków wspierających)\n7. Zakończenie.\n\nW dniu 13.II.46 r. na miejsce Obywatela Okoń Mariana byłego skarbnika wybrano jednogłośnie Obywatela Pietrzak Jan na stanowisko skarbnika, który zgodził się na przyjęcie danego stanowiska.\n\nRównocześnie w dniu tym na miejsce byłych strażaków obyw. Tkacz Jan i Pietrzak Jan, przyjęto nowych członków i to:\n1. Na miejsce obyw. Tkacz Jan, który opuścił teren naszego miasta, wszedł Obyw. Torka [?] Teofil.\n2. Na miejsce obyw. Pietrzak Jan, który przeszedł do Zarządu i przyjął funkcję skarbnika, wszedł obyw. Mirek Bronisław.\n\nOchotnicza Straż Pożarna m. Szunowa urządziła zabawę taneczną, której obrót był:\nobrót — 13.207 zł\nrozchód — 11.560 zł\nczysty zysk — 1.647 zł\n\n{{strona:5}}\n\nObyw. Rytel Włodzimierz obecny Burmistrz m. Szunowa, będąc obecnym na zabawie, w dniu tym przeznaczył kwotę 500 zł słownie pięćset zł. na Ochotniczą Straż Pożarną m. Szunowa.\n\nStan kasy obecnie wynosi 1647 zł + 500 zł = 2147 zł\n\nKwotę tę przekazano nowo wybranemu Skarbnikowi Obyw. Pietrzak Jan.\n\nW wolnych głosach członkowie I. sekcji domagali się, aby Komendant urządzał ćwiczenia, ewentualnie o zmianę Komendanta.\n\nRównież w wolnych głosach uchwalono dobrowolne opodatkowanie się członków oraz Obyw. wspierających — których składka miesięczna najniższa ma wynosić 20 zł. dla obyw. wspierających, a dla członków czynnych dobrowolne datki.\n\nNa tym zostało zebranie zakończone.\n\nSzunów, dnia 14.II.1946 roku.\n\n> Prezes: B. Moskwa\n> Sekretarz: Polański"
+        },
+        {
+            "nr": 5,
+            "data": "1946-03-28",
+            "tytul": "Ćwiczenia w każdy piątek",
+            "miejsce": "Restauracja „Pionier”",
+            "obecni": 10,
+            "opis": "Ćwiczenia ze sprzętem mają się odbywać raz w tygodniu, w piątek o 18.00. Komendant Józef Nawrot chciał zrezygnować, ale członkowie jednogłośnie poprosili, żeby został.",
+            "ciekawostka": "Prezes Moskwa apelował, by „wytężyć swoje siły wobec tak pięknego i trudnego zadania”, jakie ma każdy, kto chce być „prawdziwym Strażakiem”.",
+            "strony": [
+                6,
+                7
+            ],
+            "tekst": "{{strona:6}}\n\nProtokół Nr. 5.\n\nZebrania Ochotniczej Straży Pożarnej m. Szunowa.\n\nW dniu 28.3.46 odbyło się zebranie Ochotniczej Straży Pożarnej m. Szunowa w Restauracji „Pionier”. Zebrało się około 10 Obywateli.\n\nPrzebieg zebrania był następujący:\n1. Zagajenie.\n2. Omawiano sprawę ćwiczeń.\n3. Sprawa Komendanta.\n4. Wolne głosy i wnioski.\n5. Zakończenie.\n\nZagajenie. W kilku słowach przemówił do zebranych Obywateli Obyw. Moskwa Bol., który jako prezes zaapelował do zebranych Obyw., aby starali się wytężyć swoje siły wobec tak pięknego i trudnego zadania, jakie ciąży na każdym poszczególnym Obyw., który chce być prawdziwym Strażakiem.\n\nSprawa ćwiczeń. Również została poruszona sprawa ćwiczeń, które muszą być koniecznie wznowione, aby zapoznać Obywateli ze sprzętem strażackim. Jednogłośnie zapadła uchwała, że: raz w tygodniu odbywają się ćwiczenia i to w piątek każdego tygodnia o godz. 18⁰⁰.\n\nSprawa Komendanta.\nRównież obyw. Nawrot Józef obecny Komendant, będąc obecnym na zebraniu, chciał zdać swoją dotychczasową funkcję jako tutejszy komendant. Lecz po dłuższej dyskusji i wypowiedzeniu się członków, którzy jednogłośnie wypowiedzieli się za tym, aby dotychczasowy Komendant pozostał dalej Komendantem, (Nawrot Józef) przystał na to, że funkcję Komendanta będzie piastował dalej.\n\n{{strona:7}}\n\nW wolnych głosach członkowie przyrzekli, aby urządzić te ćwiczenia.\n\nNa tym zebranie zostało zakończone.\n\nSzunów, dnia 29.3.1946 r.\n\n> Prezes: B. Moskwa\n> Sekretarz: Polański Cz."
+        },
+        {
+            "nr": 6,
+            "data": "1946-08-23",
+            "tytul": "Zebranie nadzwyczajne w ratuszu",
+            "miejsce": "Sala posiedzeń w ratuszu",
+            "obecni": 24,
+            "opis": "Obradom przewodniczy burmistrz. Wybrano komisję rewizyjną, uzupełniono drugą sekcję, a komendantem został Ignacy Rydzyński. Magistrat ma przekazać listę mężczyzn do 55 lat, którzy raz w miesiącu będą ćwiczyć. Burmistrz ostrzega: bez zaangażowania mieszkańców powstanie straż przymusowa.",
+            "ciekawostka": "W kasie straży było „aż 19 zł”. Do pożaru jeździło się końmi miejskimi, a gdy ich zabrakło – końmi burmistrza.",
+            "strony": [
+                8,
+                9,
+                10,
+                11
+            ],
+            "tekst": "{{strona:8}}\n\nProtokół Nr. 6.\n\nZebrania Nadzwyczajnego Ochotniczej Straży Pożarnej m. Szunów.\n\nW dniu 23 sierpnia o godz. 19⁰⁰ zostało zwołane Nadzwyczajne zebranie Ochotniczej Straży Pożarnej, które odbyło się w Ratuszu w sali posiedzeń. Zebrało się 24 Obywateli.\n\nPrzebieg zebrania był następujący:\n1. Zagajenie i odczytanie protokołu z ostatniego zebrania.\n2. Reorganizacja Straży.\na) sprawa ćwiczeń.\nb) \" koni do pożaru.\nc) uzupełnienie członków, względnie zaprowadzenie przymusowej straży.\n3. Wolne głosy i wnioski.\n4. Zakończenie.\n\nZagajenie: w kilku słowach przemówił do zebranych Obywateli prezes Moskwa Bolesław, który określił cel dzisiejszego zebrania, powitał gości i poprosił Obyw. Burmistrza Rytel Włodzimierza na przewodniczącego zebrania oraz jako ławników [?] zostali wybrani:\n1. Rydzyński Ignacy.\n2. Okoń Marian.\n3. Gutowski Józef.\n\n{{strona:9}}\n\nPrzewodniczący zebrania Obyw. Burmistrz Rytel Włodzimierz w kilku słowach przemówił do zgromadzonych Obyw., jakie ważne zadanie ma straż pożarna i jak mało ją doceniamy.\n\nW trakcie zebrania Przewodniczący zebrania zapytał się o stan gotówki, jakim dysponuje nasza Straż i okazało się, że posiadamy aż 19 zł.\n\nWybrano Komisję Rewizyjną, w skład której weszli następujący Obyw.:\n1. Rydzyński Ignacy.\n2. Skarzyński [?] Witold.\n3. Kowalski Eugeniusz.\n4. Hyndle [?]\n5. Do sprawdzenia sprzętu technicznego wybrano Obyw. Szmagalski Tadeusz.\nDzień zebrania się Komisji nie został ustalony.\n\na) [?] Sprawa ćwiczeń: Uzupełniono drugą sekcję, w skład której weszli następujący Obyw.:\n1. Szmagalski Wacław.\n2. Chwilanowski [?] Leon.\n3. Sosna Józef.\n4. Stachowiak Jan.\n5. Krysiak [?] Henryk.\n6. Hyndle [?] Tadeusz.\n7. Sitecki [?] Stefan.\n8. Włodarski Antoni.\n9. Ogonowski.\n10. Mizieliński [?] Stef.\n\nRównież Obyw. Stelmaszyk opuścił teren naszego m. z powodu pójścia do wojska, odbyć swą służbę wojskową.\n\n{{strona:10}}\n\nWybrano również instruktora wychowawczego /wyszkoleniowego/ Obyw. Fidelski[?] Jan, który kandydaturę przyjął i postanowił sekcję wyszkolić ile tylko będzie mógł z siebie wydać wiadomości. Dzień i termin ćwiczeń zostanie wyznaczony przez Instruktora Wyszkoleniowego.\n\nPrzewodniczący Zebrania Obyw. Burmistrz Rytel Włodzimierz w kilku słowach zaapelował jeszcze raz do zebranych Obyw. aby się nie zaniedbywać i starać się obowiązki wobec Straży wypełniać sumiennie, gdyż w przeciwnym razie będzie musiała być zaborczona[?] Straż Przymusowa.\n\nKonie do pożaru. Uchwalono również, że w razie wybuchu pożaru do dyspozycji Straży są konie miejskie, a w razie by tych nie było, to są drugie konie Obyw. Burmistrza, które może Straż Pożarna wziąć jako siłę pociągową w razie wypadku pożaru.\n\nWolne głosy i wnioski.\n\nW wolnych głosach zabrał głos Obyw. Gutowski[?], który zaapelował aby Straży tutejszej dopomóc finansowo, ponieważ kasa straży jest w krytycznym położeniu.\n\nRównież zabrał głos Obyw. Rydzyński Ignacy, który powiedział, że każdy obywatel naszego miasta powinien być członkiem honorowym Straży i odpowiednio się opodatkować.\n\nPrzewodniczący Zebrania Obyw. Burmistrz Rytel Włodzimierz zaproponował urządzić od czasu do czasu zabawę, która również jako taki dochód powiększy stan naszej kasy, napewno się poprawi. Również Obyw. Burmistrz zaznaczył, że Zarząd Miejski dopomoże ile będzie mógł finansowo Straży, tak aby nasza Straż stanęła na wyższym poziomie.\n\n{{strona:11}}\n\nRównież uchwalono aby Zarząd Straży Pożarnej wyciągnął listę z Magistratu /mężczyzn/ do lat 55, który raz w miesiącu będą odbywać ćwiczenia wyszkoleniowe.\n\nKomendantem Straży [skreślone: Obyw.] został obrany Obyw. Rydzyński Ignacy, który od razu zgodę na powierzenie[?] obywateli[?]. O dniu i godz. ćwiczeń zostaną Obyw. specjalnie powiadomieni.\n\nUchwalono również aby Zebranie Straży odbywało się raz w miesiącu.\n\nNa tym zebranie zostało zakończone.\n\nSzunów, 23. sierpnia 1946 roku\n\n> Prezes: [podpis ołówkiem – Moskwa]\n> Sekretarz: Polański"
+        },
+        {
+            "nr": 7,
+            "data": "1946-09-03",
+            "tytul": "Pierwsze walne zgromadzenie",
+            "obecni": 29,
+            "opis": "Na 64 zaproszonych przyszło 29 osób. Zarząd zdaje sprawozdanie: skompletowano sprzęt, w Szunowie odbył się pierwszy powiatowy kurs komendantów, straż gasiła trzy pożary. Komendant powiatowy Kot ostro krytykuje brak postępów, ale 16 głosami zarząd zostaje. Wiceprezesem zostaje Witold Skarzyński.",
+            "ciekawostka": "Miasto dało straży 35 tysięcy złotych – „inaczej nie mogłaby istnieć Straż Pożarna”, jak powiedział burmistrz. Straże w Starym Szunowie i Rzeszówku zostały w tym czasie zlikwidowane.",
+            "strony": [
+                12,
+                13,
+                14
+            ],
+            "tekst": "{{strona:12}}\n\nProtokół Nr 7\n\nZebrania – Walnego Zgromadzenia Ochotniczej Straży Pożarnej w Szunowie odbytego w dniu 3. września 1946 r. w obecności ob. Burmistrza Rytla Włodzimierza i Komendanta Powiatowej Ochotniczej Straży Pożarnej Kota, z następującym porządkiem dziennym:\n\n1. Zagajenie.\n2. Wybór przewodniczącego zebrania.\n3. Odczytanie Statutu Straży Pożarnej.\n4. Sprawozdanie Zarządu.\n5. Sprawozdanie Komisji Rewizyjnej.\n6. Wolne głosy i wnioski.\n7. Tydzień Strażacki.\n\nW zebraniu wzięło udział 29 osób z zaproszonych 64-ch.\n\nP. 1. Zebranie zagaił prezes O.S.P. ob. Moskwa. W przemówieniu swym zaznaczył, że zebranie zwołane zostało w celu wysłuchania sprawozdania z dotychczasowej działalności Zarządu O.S.P. w Szunowie oraz powzięcia odpowiednich uchwał.\n\n„ 2. Na przewodniczącego zebrania wybrano ob. Burmistrza Rytla. Do Prezydium zostali zaproszeni ob. ob.:\nKomendant Pow. O.S.P.\nSkarzyński Witold\ninż. Sztyber Władysław\nKowalski Eugeniusz\nSzmagalski Kazimierz\nProtokolant Henryk Hyndle.\n\n„ 3. Ob. Kowalski Eugeniusz odczytał Statut Ochotniczych Straży P.\n\n{{strona:13}}\n\nPunkt 4. Z kolei przystąpiono do Sprawozdania Zarządu. Pierwszy zabrał głos prezes O.S.P. w Szunowie ob. Moskwa Bolesław. W przemówieniu swym zaznaczył, że zadanie Zarządu nie było łatwe. Największą trudnością było zdobycie sprzętu strażackiego, który jednak w krótkim czasie został skompletowany. W dniu 14.IV. do 12.V[?].46 r. zorganizowano pierwszy powiatowy kurs komendantów Ochotniczych Straży Pożarnych w Szunowie. W kursie tym wzięło udział 18 osób. Następnie sekretarz ob. Polański Czesław odczytał protokół z odbytego ostatniego zebrania. Skarbnik ob. Pietrzak Jan przedstawił sprawozdanie rachunkowe. Komendant O.S.P. Ob. Nawrot Józef w sprawozdaniu swym zaznaczył, że tutejsza Straż Pożarna wzięła udział w trzech pożarach, a mianowicie: w Starym Szunowie, Wojciechowie i Szunowie. Wszystkie te pożary zlikwidowano.\n\nPunkt 5. Ob. Kowalski Eug. odczytał sprawozdanie Komisji Rewizyjnej.\n\nPunkt 6. W wolnych głosach poruszono szereg spraw związanych z gospodarką Straży i stroną finansową. W dyskusji, jaka się wywiązała, zabrali głos następujący ob. ob.: Burmistrz, Komendant Pow. O.S.P. Kot, Biliś[?], Herbst[?] Antoni, Jaworkiewicz[?] Kazim., którzy w przemówieniach swych ustosunkowali się krytycznie do obecnego Zarządu. Ob. Burmistrz Rytel wyjaśnił, że miasto subsydiowało Straż Pożarną sumą 35 tysięcy, inaczej nie mogłaby istnieć Straż Pożarna. Na zakończenie zabrał głos Komendant Pow. O.S.P. Kot, który zaznaczył, że taki stan rzeczy trwać nie może, gdyż od roku nie nie posunięto się naprzód. Następnie wyjaśnił, że zlikwidowano Straż Pożarną w Rzeszówku[?] i Starym Szunowie.\n\n{{strona:14}}\n\n[nieczytelne] na konieczność odbywania ćwiczeń i dopilnowania, aby wszyscy strażacy przychodzili na te ćwiczenia. W przeciwnym razie Ochotnicza Straż Pożarna zostanie zawieszona i utworzona Straż Przymusowa. Również mówił, że trzeba powiększyć skład strażaków i zarządu oraz wypowiadając jeszcze raz błędy popełnione przez Zarząd, zwrócił się do zebranych, czy się zgadzają pozostawić obecny Zarząd dalej czy też nie.\n\nOb. Sambor[?]ski proponuje pozostawić ten sam Zarząd, aby korzystając z udzielonych mu uwag mógł swoją działalność poprawić. Ob. Sztyber i Ob. Biliś[?] popierają wniosek.\n\nOb. Burmistrz Rytel poddaje wniosek pod głosowanie: wypowiedziało się 16 osób za pozostawieniem dawniejszego Zarządu.\n\nPrzystąpiono do zwiększenia Zarządu, w skład którego weszli następujący ob. ob.:\nSkarzyński Witold – jako wiceprezes,\nKowalski Eugeniusz i\nHyndle Henryk – jako członkowie.\n\nDo Komisji rewizyjnej weszli ob. ob.:\ninż. Sztyber – jako przewodniczący,\nOkoń[?] Marian i\nSkwierzyński[?] Leonard – jako członkowie.\n\nNa miejsce ob. Zielińskiego M. wybrano gospodarzem ob. Mirka Bronisława.\n\nPunkt 7. Ostatnim punktem zebrania był „Tydzień Strażacki”. Postanowiono w dniu 8.IX. r.b. urządzić zabawę strażacką i kwestę uliczną.\n\nNa tym protokół zakończono.\n\nSzunów, dnia 10.IX.1946 r.\n\n> Prezes: [podpis – Moskwa]\n> Protokolant: Hyndle\n> Sekretarz: Polański"
+        },
+        {
+            "id": "tydzien-strazacki-1946",
+            "etykieta": "Sprawozdanie",
+            "data": "1946-09-09",
+            "tytul": "Tydzień Strażacki 1946 – rozliczenie",
+            "opis": "Rachunek z Tygodnia Strażackiego (31 sierpnia – 9 września 1946): sprzedaż nalepek, kwesta uliczna i zabawa taneczna przyniosły 13 342 zł. Ponad 4 tysiące trafiły do Powiatowej Komendy w Złotoryi.",
+            "ciekawostka": "Zabawa taneczna dała trzy razy więcej niż kwesta na ulicach miasta.",
+            "strony": [
+                15
+            ],
+            "tekst": "{{strona:15}}\n\nSprawozdanie z Tygodnia Strażackiego w Szunowie od dnia 31.8.1946 r. do 9.9.46 r. Miejskiej Ochotniczej Straży Pożarnej\n\nW Tygodniu Strażackim na terenie miasta Szunowa przeprowadzono następującą imprezę w dniu 8.IX.46 r.:\n1. sprzedaż nalepek.\n2. zbiórka uliczna.\n3. zabawa taneczna.\n\nOtrzymano nalepek 200 sztuk à 20 zł – 4.000 zł\n„ „ 75 „ à 50 „ – 3.750 „\nOtrzymano nalepek w zł – 7.750 zł\n\nZwrot nalepek 45 szt. à 20 zł – 900 zł\n„ „ 13 „ à 50 „ – 650 „\nZwrot ogólny w zł – 1.550 zł\n\nZebrano z nalepek – 6.200 zł\nZ sumy 6.200 zł przekazano 60% – 3.720 „\nWpłynęło z kwesty ulicznej – 3.323 zł\nCzysty zysk z zabawy – 10.019 „\nSuma ogólna – 13.342 zł\n\nZ sumy 13.342 zł przekazano 5% na Powiatową Straż Pożarną w Złotoryi – 667,10 zł\nZa sprzedaż nalepek 60% przekazano – 3.720 „\nSuma ogólna – 4.387,10 zł\n\nSumę 4.387,10 zł, słownie: cztery tysiące trzysta osiemdziesiąt siedem złotych i dziesięć gr., przekazano Powiatowej Kom. Straży Poż. w Złotoryi.\n\n> Prezes: [podpis – Moskwa]\n> Za Zarząd\n> Sekretarz: Polański"
+        },
+        {
+            "nr": 8,
+            "data": "1946-10-15",
+            "tytul": "Czego brakuje straży",
+            "opis": "Zarząd spisuje braki w sprzęcie: remont motopompy, około 400 metrów węża, bosaki, topory, piły, trąbki sygnałowe, latarnie, apteczka, maski gazowe i nosze. Postanowiono prosić Zarząd Miejski o pieniądze na zakupy.",
+            "ciekawostka": "Na liście potrzeb są dwie trąbki sygnałowe – tak wtedy zwoływano strażaków.",
+            "strony": [
+                16,
+                17
+            ],
+            "tekst": "{{strona:16}}\n\nProtokół Nr 8[?]\n\nZebrania Zarządu Ochotniczej Straży Pożarnej w Szunowie.\n\nW dniu 15.X.46 r. odbyło się posiedzenie Zarządu O.S.P. w Szunowie.\n\nPorządek obrad był następujący:\n1. Zagajenie.\n2. Braki w sprzęcie.\n3. Wolne głosy i wnioski.\n4. Zakończenie.\n\nPunkt 1. Zebranie zagaił prezes O.S.P. ob. Moskwa Bolesław, który w krótkich słowach przemówił do obecnych Ob., aby wspomnieli[?] znaczenie[?], cel i ważność Straży.\n\nPunkt 2. Z kolei przystąpiono do omówienia braków w sprzęcie. Zapoznano się z obecnym stanem sprzętu i jakie najważniejsze braki jeszcze są:\n1. Remont motopompy.\n2. Brak około 400 metrów węża.\n3. Komplet narzędzi do motopompy i pompy ręcznej.\n4. Spinacze do węża.\n5. 2 sztuki długie piły.\n6. 3 bosaki.\n7. 5 „ toporów.\n8. 2 „ trąbki sygnałowe.\n9. 2 „ latarnie naftowe.\n10. 2 „ lampki elektryczne.\n11. Brak apteczki.\n12. 2 „ maski gazowe.\n13. 1 „ nosze.\n\n{{strona:17}}\n\nPunkt 3. W wolnych głosach zabrał głos ob. Kowalski Eugeniusz, aby wystosować pismo do Zarządu Miejskiego w Szunowie z prośbą o wyasygnowanie pewnej kwoty na zakup wymienionych przedmiotów.\n\nWniosek ob. Kowalskiego został przyjęty przez Zarząd.\n\nNa tym zebranie zostało zakończone.\n\nSzunów, dnia 15.X.46 r.\n\n> Prezes: [podpis – Moskwa]\n> Za Zarząd\n> Sekretarz: Polański Cz."
+        },
+        {
+            "nr": 9,
+            "data": "1947-01-10",
+            "tytul": "Amerykańskie mundury",
+            "opis": "Powiatowa komenda przydzieliła straży mundury: 15 bluz, 4 pary spodni, 12 płaszczy i 15 par butów – wystarczyło na umundurowanie pierwszej drużyny. W magazynie 30 litrów benzyny, nafty brak. Ćwiczenia się nie odbywały, bo przychodziło za mało osób.",
+            "ciekawostka": "Mundury były amerykańskie – to czasy powojennej pomocy z zagranicy.",
+            "strony": [
+                17,
+                18
+            ],
+            "tekst": "{{strona:17}}\n\nProtokół 9. Zebrania Zarządu O.S.P. w Szunowie w dniu 10.I.47 r.\n\nPorządek obrad był następujący:\n1. Sprawa umundurowania.\n2. „ gospodarza.\n3. Ubezpieczenie Straży.\n4. Stan paliwa.\n5. Zabezpieczenie sprzętu.\n6. Sprawa ćwiczeń.\n7. Wolne głosy i wnioski.\n\nPunkt 1. Zebranie zagaił Ob. prezes Moskwa Bol., który zdał sprawozdanie z przydziału od Powiatowej Kom. S.P. w Złotoryi:\nw dniu 5.10.46 zostało O.S.P. w Szunowie przydzielone 15 amerykańskich krótkich bluz, 4 pary spodni, 12 płaszczy i 15 par wiązanych butów. Zarząd postanowił umundurować 1. drużynę.\n\nPunkt 2. Sprawa gospodarza.\n\n{{strona:18}}\n\nPonieważ obecny gospodarz O.S.P. w Szunowie Ob. Mirek Bronisław nie koniecznie[?] wypełniał swoje zadania jako gospodarz, postanowiono Ob. Mirka pozostawić na stanowisku gospodarza do Walnego Zebrania. W krótkich słowach zachęcił Ob. Mirka Ob. Kowalski Eugeniusz do dalszej pracy i prosił, aby dopilnował swego stanowiska, gdyż funkcja gospodarza jest bardzo odpowiedzialna.\n\nPunkt 3. Ubezpieczenie Straży. Co do ubezpieczenia uchwalono Straż O.S.P. w Szunowie ubezpieczyć w porozumieniu z Zarządem Miejskim.\n\nPunkt 4. Stan paliwa. Gospodarz O.S.P. Ob. Mirek zdał sprawozdanie z paliwa. W posiadaniu Straży jest obecnie 30 ltr. benzyny, 1 ltr. oliwy i brak nafty.\n\n„ 5. Zabezpieczenie sprzętu. Ob. Mirek Bron. oświadcza, że sprzęt jest konserwowany i gotowy do akcji.\n\n„ 6. Sprawa ćwiczeń. Obyw. Włodarski Antoni oświadcza, że ćwiczenia się nie odbywały z powodu niestawienia się ilości członków potrzebnej przy szkoleniu.\n\n„ 7. Wolne głosy i wnioski.\n\nW wolnych głosach Ob. Kowalski Eug. prosił Zarząd O.S.P., aby wziął się naprawdę do pracy, a zwłaszcza Komendant O.S.P. Włodarski Antoni, bo inaczej nasza Straż będzie pod wielką krytyką, a Straż jest instytucją wielkiej użyteczności. Na tym Zebranie zakończono.\n\nSzunów, 10.1.47 r. Za Zarząd\n\n> [podpisy ucięte dolną krawędzią skanu]"
+        },
+        {
+            "nr": 10,
+            "data": "1947-02-01",
+            "tytul": "Zabawa karnawałowa",
+            "obecni": 24,
+            "opis": "Zebranie plenarne wybiera komitet zabawy z Eugeniuszem Kowalskim na czele. Zabawa 9 lutego 1947 dała 9226 zł czystego dochodu, najwięcej z bufetu.",
+            "ciekawostka": "Ostatni protokół, w którego nagłówku miasto nazywa się jeszcze Szunów.",
+            "strony": [
+                19
+            ],
+            "tekst": "{{strona:19}}\n\nProtokół Nr. 10. Zebrania plenarnego O.S.P. w Szunowie w dniu 1.II.47 r.\n\nPorządek obrad był następujący:\n\n1. Zagajenie.\n2. Wybór komitetu zabawy i ustalenie terminu.\n3. Wolne głosy i wnioski.\n\nPunkt 1.\n\nZebranie zagaił Ob. Moskwa Bolesław, prezes O.S.P. w Szunowie, który w kilku słowach zaapelował do zebranych ob., przedstawiając bolączki O.S.P. w Szunowie, zachęcił ob., aby zrozumieli cel dzisiejszego zebrania i nie uchylali się od pracy dla dobra wspólnego.\n\nZ kolei wybrano przewodniczącego zebrania komitetu organizacyjnego: Obywatela Kowalski[?] Eugeniusz.\n\nGospodarzem zabawy był Ob. Staszyński[?].\n\nZabawę naznaczono na dzień 9/II.47 r.\n\nNa tym zebranie zakończono, członków było obecnych 24.\n\nZ odbytej zabawy protokół przedstawia się następująco:\n\nz biletów zebrano – 3750 zł\nOb. Kowalski ofiarował – 450 zł\nobrót z bufetu – 35.659 zł\nobrót ogólny – 39.859 zł\nrozchód – 30.633 zł\nczysty dochód – 9.226 zł\n\n> Prezes: [podpis nieczytelny]\n> Sekretarz: Polański Cz."
+        },
+        {
+            "nr": 11,
+            "data": "1947-05-02",
+            "tytul": "Już w Świerzawie",
+            "opis": "Ćwiczenia co niedzielę rano, prowadzi je komendant Antoni Włodarski. Konie do wyjazdu do pożaru mają być gotowe w każdej chwili. Zarząd postanawia ściągnąć zaległe składki od początku roku.",
+            "ciekawostka": "W nagłówku pierwszy raz pojawia się nazwa „Świerzawa”, ale pod protokołem sekretarz z przyzwyczajenia napisał jeszcze „Szunów”.",
+            "strony": [
+                20
+            ],
+            "tekst": "{{strona:20}}\n\nProtokół Nr. 11.\n\nZebrania Zarządu O.S.P. w Świerzawie w dniu 2.5.1947 r.\n\nPorządek obrad następujący:\n\n1. Ćwiczenia.\n2. Sprawa koni.\n3. Sprawa składki.\n4. Wolne głosy i wnioski.\n5. Zakończenie.\n\nPunkt 1. Ćwiczenia. Prezes Ob. Moskwa Bol. w krótkich słowach zachęcił Ob. Kom. do prowadzenia ćwiczeń, które się mają odbywać raz w tygodniu, i to każdą niedzielę o godz. 8-ej[?] rano. Obyw. Włodarski postanowił i przyrzekł ćwiczenia przeprowadzać.\n\nPunkt 2. Sprawa koni. Co do koni dał Obyw. Kom. Włodarski Antoni wyjaśnienie, że konie do pożaru są każdej chwili gotowe.\n\nPunkt 3. Sprawa składek. Uchwalono zebrać składki zaległe od dnia 1 stycznia 1947 r.\n\nPunkt 4. Wolne głosy i wnioski. W wolnych głosach omawiano braki umundurowania.\n\nPunkt 5. Na tym zebranie zakończono.\n\nSzunów, dnia 2.5.1947 r.\n\n> Za Zarząd:\n> Prezes: [podpis nieczytelny]\n> Sekretarz: Polański Cz."
+        },
+        {
+            "nr": 12,
+            "data": "1947-06-23",
+            "tytul": "Tydzień Strażacki 1947",
+            "miejsce": "Stadion Miejski",
+            "opis": "Komitet Tygodnia Strażackiego organizuje zabawę na stadionie miejskim (w razie deszczu w teatrze). Strzelanie z wiatrówki, loteria fantowa, „wędka szczęścia”, licytacja amerykańska – obrót przekroczył 100 tysięcy złotych, czysty dochód 47 670 zł.",
+            "ciekawostka": "Wśród nierozlosowanych fantów były małe króliki i dwie gąski – sprzedano je za 400 zł. Pierwszy raz w protokołach pojawiają się kobiety w komitecie.",
+            "strony": [
+                21,
+                22
+            ],
+            "tekst": "{{strona:21}}\n\nProtokół Nr. 12.\n\nZebrania organizacyjnego Komitetu Tygodnia Strażackiego O.S.P. w Świerzawie od dnia 15–22.6.47 roku.\n\nZebranie zagaił Ob. Prezes Moskwa Bolesław, przemawiając w kilku słowach do zebranych Ob. i Ob., jaki cel ma dzisiejsze zebranie i w jakim krytycznym położeniu jest O.S.P. w Świerzawie.\n\nOb. Moskwa zaproponował na przewodniczącego zebrania Ob. Polańskiego Stanisława[?]. Zebrani Ob. zgodzili się na wniosek Ob. Moskwy. Ob. Polański przyjął przewodnictwo.\n\nPrzewodniczący zaproponował wybór Komitetu, w skład którego weszli Ob. i Ob.:\n\n1. Ob. Bóni[?] Teresa\n2. Ob. Romanowska Klara\n3. Ob. Przybyłkowa[?] Leonarda\n4. Ob. Wojciechowski Władysław\n5. Ob. Cyziński[?] Stanisław\n6. Ob. Skwirzyński Leonard\n\nTermin zabawy ustalono na dzień 15.6.1947 roku. Zabawa odbędzie się na Stadionie Miejskim, a w razie niepogody w sali Teatru Miejskiego.\n\nProtokół z przebiegu zabawy:\n\nz wstępu zebrano – 22.730 zł\nStrzelanie z wiatrówki – 900 zł\nLoteria fantowa – 9880 zł\nWędka szczęścia – 1330 zł\nLicytacja amerykańska – 550 zł\nObrót z bufetu – 56.926 zł\ndobrowolne datki – 1300 zł\nsprzedane pocztówki[?] – 970 zł\ndo przeniesienia – 94.586 zł\nz przeniesienia – 94.586 zł\nzbiórka uliczna – 6044 zł\nogólny obrót = 100.630 zł\nwydatki – 52.960 zł\nczysty dochód – 47.670 zł\n\n{{strona:22}}\n\nŚwierzawa, dnia 23.6.47 r.\n\n> Prezes: [podpis nieczytelny]\n> Sekretarz: Polański Cz.\n\nZarząd postanowił rozsprzedać 7[?] sztuk małych królików i dwie gąski za sumę 400 zł.\n\nPozostałe fanty zostaną przechowane do czasu urządzenia następującej zabawy.\n\nFanty, które zostaną przechowane:\n\n- 1 szt. – Zegar szafkowy.\n- 1 szt. – Lampka chińska Nr. 59.\n- 1 szt. – Karafka zwykła.\n- 1 szt. – Podstawka na owoce Nr. 65.34.\n- 1 szt. – Dzbanek fajansowy Nr. A.324.\n- 1 szt. – Kompotierka szklana.\n- 1 szt. – Kufel szklany do piwa.\n- 1 szt. – Wazonik szklany.\n- 1 szt. – Cukiernica rubin czerwony.\n- 1 szt. – Czajnik[?] fajansowy.\n- 1 szt. – Dzbanek fajansowy.\n- 1 szt. – Salaterka firmy Schuman[?].\n- 5 szt. – Talerzyki fajansowe.\n\nŚwierzawa, 23.6.47 r.\n\n> Prezes: [podpis nieczytelny]\n> Sekretarz: Polański"
+        },
+        {
+            "nr": 13,
+            "data": "1947-07-04",
+            "tytul": "Lustracja i rejestracja jednostki",
+            "miejsce": "Świetlica OSP",
+            "opis": "Komendant powiatowy ze Złotoryi sprawdza sprzęt i nakazuje formalną rejestrację straży: 15 podpisów członków założycieli, 4 egzemplarze statutu i 150 zł opłaty. Nowym gospodarzem ma zostać Roman Nowaczyk. Zwołano walne zebranie na 14 lipca.",
+            "ciekawostka": "Na walnym głos mieli mieć tylko członkowie, którzy opłacili składki.",
+            "strony": [
+                23,
+                24
+            ],
+            "tekst": "{{strona:23}}\n\nProtokół Nr. 13.\n\nZebrania Zarządu O.S.P. w Świerzawie w dniu 4.7.1947 r., odbytego w świetlicy O.S.P. o godz. 19.00, na którym był obecny Ob. Kot[?] – Powiatowy Komendant w Złotoryi, który przeprowadził lustrację sprzętu.\n\nOb. Komendant zarządził zebrania 15 podpisów członków założycieli O.S.P. w Świerzawie oraz wypełnienia 4 statutów wraz z formularzem, przesłać do Powiatowej Komendy w Złotoryi, oraz załączyć 150 zł na koszta rejestracyjne; termin jest natychmiastowy.\n\nRównież uzgodniono zwołanie Walnego Zebrania na dzień 14.7.47 r. Prawo zabrania głosu mają Ob., którzy są członkami czynnymi lub wspierającymi, którzy uregulowali składki miesięczne.\n\nZarządzono wyciągnąć listę ob. miasta Świerzawy i ściągnąć wszystkie składki miesięczne.\n\nRównież z kolei omawiano przeprowadzić zmianę gospodarza na miejsce obecnego; proponowano Ob. Nowaczyka Romana, który kandydaturę przyjmuje.\n\nZarządzono również wysłać w najbliższych dniach protokół z przebiegu Tygodnia Strażackiego do Powiatowej Komendy Straży Pożarnej w Złotoryi oraz wysłać zawiadomienie o zwołaniu Walnego Zebrania na dzień 14.7.1947 r.\n\nPrzebieg zebrania Walnego ma się odbyć w następującym porządku:\n\n1. Zagajenie.\n2. Sprawdzenie listy obecności.\n3. Wybór przewodniczącego i powołanie członków do Prezydium Walnego Zebrania.\n4. Sprawozdanie Zarządu.\n5. Sprawozdanie Komisji Rewizyjnej.\n\n{{strona:24}}\n\n6. Wotum zaufania Zarządu.\n7. Uchwalenie składek członkowskich.\n8. Uchwalenie budżetu.\n9. Wolne głosy i wnioski.\n10. Zakończenie.\n\nRównież postanowiono zawiadomić członków Komisji Rewizyjnej o Walnym Zebraniu.\n\nNa tym zebranie zakończono.\n\nŚwierzawa, dnia 4.7.1947 r.\n\n> Prezes: [brak podpisu]\n> Sekretarz: Polański"
+        },
+        {
+            "nr": 14,
+            "data": "1947-07-25",
+            "tytul": "Prezes wyjechał bez słowa",
+            "obecni": 5,
+            "opis": "Rezygnują wiceprezes Witold Skorzyński i skarbnik Jan Pietrzak. Prezes Bolesław Moskwa wyjechał, nie zawiadamiając zarządu, i raczej nie wróci. Zarząd zwołuje walne zgromadzenie na 31 lipca 1947, żeby wybrać nowe władze.",
+            "ciekawostka": "O walnym zgromadzeniu trzeba było zawiadomić nie tylko członków i komendę powiatową, ale też Urząd Bezpieczeństwa.",
+            "strony": [
+                24,
+                25,
+                26
+            ],
+            "tekst": "{{strona:24}}\n\nProtokół Nr. 14.\n\nZebrania Zarządu O.S.P. w Świerzawie w dniu 25.7.47 r., odbytego przy udziale następujących Ob.:\n\n1. Skorzyński Witold.\n2. Pałczyk[?] Stanisław.\n3. Skwirzyński Leonard.\n4. Pietrzak Jan.\n5. Polański Czesław.\n\nPorządek zebrania:\n\n1. Przyjęcie rezygnacji Ob. Skorzyńskiego Wit. ze stanowiska wiceprezesa.\n2. Rezygnacja Ob. Pietrzaka ze stanowiska skarbnika.\n3. Sprawa nieobecności Ob. Moskwy Bol.\n4. Wyznaczenie terminu zwołania Walnego Zgromadzenia.\n5. Zapoznanie się z protokołem Komisji Rewizyjnej.\n6. Ustalenie porządku dziennego na Walne Zgromadzenie.\n\n{{strona:25}}\n\n7. Wolne wnioski.\n8. Delegowanie członków Zarządu do Komendy Pow. Straży Pożarnej do Złotoryi.\n\nPunkt 1. Przyjęcie rezygnacji drugiego wiceprezesa Ob. Skorzyńskiego. Ob. Skorzyński tłumaczy swoją rezygnację nawałem pracy zawodowej oraz pracą w kilku organizacjach. Zarząd przyjmuje do wiadomości.\n\nPunkt 2. Przyjęcie rezygnacji Ob. Pietrzaka. Sprawę Ob. Pietrzaka Zarząd odkłada do decyzji Walnego Zgromadzenia.\n\nPunkt 3. Wobec wyjazdu Ob. Moskwy bez powiadomienia Zarządu O.S.P. i prawdopodobnego niepowrócenia Zarząd uchwalił postawić wniosek na Walnym Zebraniu o wybór nowego Prezesa.\n\nPunkt 4. Termin zwołania Walnego Zgromadzenia uchwalono na dzień 31.7.47 r., godz. 19.00, w sali posiedzeń Zarządu Miejskiego. Powiadomić o terminie wszystkich członków O.S.P. oraz Komendę Powiatową O.S.P. w Złotoryi, Urząd Bezpieczeństwa i Zarząd Miejski. Sporządzić listę członków uprawnionych do udziału w Zgromadzeniu Walnym z głosem decydującym.\n\nPunkt 5. Zarząd O.S.P. przyjął do wiadomości protokół Komisji Rewizyjnej z dnia 12 i 13 lipca 1947 r., lecz wobec nieobecności Prezesa Ob. Moskwy Bolesława niektórych braków nie może wyjaśnić.\n\n{{strona:26}}\n\nPunkt 6. Zarząd O.S.P. ustalił następujący porządek dzienny Walnego Zgromadzenia:\n\n1. Zagajenie.\n2. Sprawdzenie listy obecności.\n3. Wybór Przewodniczącego i powołanie członków do prezydium Walnego Zgromadzenia.\n4. Odczytanie protokołu z ostatniego Walnego Zgromadzenia.\n5. Sprawozdanie Zarządu i Komendanta.\n6. Sprawozdanie Komisji Rewizyjnej.\n7. Dokooptowanie Zarządu.\n8. Uchwalenie składek członkowskich.\n9. Uchwalenie budżetu.\n10. Wolne wnioski.\n\nPunkt 7. W wolnych wnioskach wyłoniła się kwestia wysłania delegatów do Pow. Kom. Straży Poż. w Złotoryi celem sprawdzenia rachunków oraz zgłoszenia w Urzędzie Bezpieczeństwa o mającym się odbyć Walnym Zgromadzeniu w dniu 31.7.47 r.\n\nPunkt 8. Zarząd uchwala wypłacić delegowanym ustalone diety i koszta podróży.\n\nNa tym zebranie zakończono.\n\nŚwierzawa, dnia 25.7.47 r.\n\n> Sekretarz: Polański\n> Prezes: [brak podpisu]"
+        }
+    ]
+}

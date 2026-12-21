@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Wirtualne muzeum (/historia) – galeria protokołów i czytelnia (public/js/muzeum.js)
+   ========================================================================== */
+:root{
+    --muz-papier:#f4ead5;
+    --muz-papier-ciemny:#e6d6b4;
+    --muz-atrament:#2b2a3a;
+    --muz-sala:#14171b;
+    --muz-zloto:#d9a441;
+}
+[v-cloak] .muz-statyczny{opacity:.001;}
+.muz{float:left;width:100%;}
+.muz-statyczny{padding:24px 0;border-bottom:1px solid var(--osp-line);}
+.muz-statyczny img{margin:0 8px 8px 0;border-radius:4px;}
+
+/* ---------- Wstęp ---------- */
+.muz-wejscie{float:left;width:100%;padding:80px 0 60px;}
+.muz-wejscie-uklad{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;}
+.muz-wejscie h2{font-size:clamp(28px, 3.4vw, 40px);line-height:1.2;font-weight:700;margin:0 0 18px;}
+.muz-wejscie p{font-size:17px;line-height:1.7;}
+.muz-lead{font-size:19px !important;color:var(--osp-ink);}
+.muz-liczby{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.muz-liczby div{padding:24px 22px;border-radius:var(--osp-radius);background:var(--osp-bg);border:1px solid var(--osp-line);}
+.muz-liczby strong{display:block;font-family:Anton, sans-serif;font-weight:400;font-size:46px;line-height:1;color:var(--osp-red);}
+.muz-liczby span{display:block;margin-top:8px;font-size:14px;color:var(--osp-muted);}
+
+/* ---------- Pasek lat (przyklejony) ---------- */
+.muz-pasek-lat{position:sticky;top:0;z-index:40;float:left;width:100%;padding:14px 0;background:rgba(20,23,27,.94);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);}
+.muz-pasek-lat .container{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+.muz-lata{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.muz-lata button{position:relative;white-space:nowrap;flex:0 0 auto;padding:9px 16px;border:0;border-radius:999px;background:transparent;color:#c9ced4;
+    font-family:montserrat, sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:background .25s, color .25s, transform .25s;}
+.muz-lata button small{margin-left:4px;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.12);font-size:11px;}
+.muz-lata button:hover{color:#fff;background:rgba(255,255,255,.08);}
+.muz-lata button.aktywny{background:var(--osp-red);color:#fff;transform:translateY(-1px);box-shadow:0 6px 18px rgba(211,20,27,.35);}
+.muz-lata-wkrotce{white-space:nowrap;padding:9px 12px;color:#7d858e;font-size:14px;font-weight:600;}
+.muz-szukaj{position:relative;margin:0;flex:0 1 380px;}
+.muz-szukaj i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#8b939c;}
+.muz-szukaj input{width:100%;height:42px;padding:0 14px 0 40px;border-radius:999px;border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.06);color:#fff;font-size:15px;outline:0;transition:border-color .2s, background .2s;}
+.muz-szukaj input::placeholder{color:#8b939c;}
+.muz-szukaj input:focus{border-color:var(--muz-zloto);background:rgba(255,255,255,.1);}
+
+/* ---------- Sala z gablotami ---------- */
+.muz-galeria{background:radial-gradient(ellipse at 50% 0, #262b31 0, var(--muz-sala) 65%);color:#c9ced4;padding:60px 0 90px !important;}
+.muz-rok{margin-bottom:56px;}
+.muz-rok-naglowek{display:flex;align-items:baseline;gap:18px;margin-bottom:26px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:10px;}
+.muz-rok-liczba{font-family:Anton, sans-serif;font-size:clamp(56px, 8vw, 96px);line-height:.9;color:transparent;
+    -webkit-text-stroke:1.5px var(--muz-zloto);letter-spacing:2px;}
+.muz-rok-opis{color:#8b939c;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;font-size:13px;}
+.muz-gablota{display:grid;grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));gap:28px;}
+
+.muz-karta{display:flex;flex-direction:column;padding:0;border:0;text-align:left;background:transparent;cursor:pointer;color:inherit;
+    animation:muz-wejscie-karty .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--opoznienie, 0ms);}
+.muz-karta-skan{position:relative;display:block;aspect-ratio:2496/3507;overflow:hidden;border-radius:3px;background:var(--muz-papier);
+    transform:rotate(var(--obrot, 0deg));box-shadow:0 18px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.05);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s;}
+.muz-karta-skan::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg, rgba(255,230,180,.0) 40%, rgba(0,0,0,.25));pointer-events:none;}
+.muz-karta-skan img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1);}
+.muz-karta-strony{position:absolute;right:10px;bottom:10px;z-index:1;padding:4px 9px;border-radius:6px;background:rgba(20,23,27,.8);color:#fff;font-size:12px;font-weight:700;}
+.muz-karta-tresc{display:block;padding:18px 4px 0;}
+.muz-karta-data{display:block;color:var(--muz-zloto);font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;}
+.muz-karta strong{display:block;margin:6px 0 8px;color:#fff;font-size:19px;line-height:1.3;}
+.muz-karta-opis,.muz-karta-fragment{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.6;color:#aab1b9;}
+.muz-karta-fragment mark{background:var(--muz-zloto);color:var(--muz-sala);padding:0 2px;border-radius:2px;}
+.muz-karta-akcja{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:#fff;font-weight:700;font-size:14px;opacity:.7;transition:opacity .3s, gap .3s;}
+.muz-karta:hover .muz-karta-skan,.muz-karta:focus-visible .muz-karta-skan{transform:rotate(0) translateY(-8px) scale(1.02);box-shadow:0 30px 60px rgba(0,0,0,.65), 0 0 0 2px var(--muz-zloto);}
+.muz-karta:hover .muz-karta-skan img{transform:scale(1.06);}
+.muz-karta:hover .muz-karta-akcja{opacity:1;gap:12px;}
+.muz-karta:focus-visible{outline:0;}
+@keyframes muz-wejscie-karty{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
+
+.muz-pusto{text-align:center;padding:40px 0;color:#aab1b9;font-size:17px;}
+.muz-pusto i{margin-right:8px;color:var(--muz-zloto);}
+.muz-wkrotce{display:flex;gap:18px;align-items:center;max-width:720px;margin:10px auto 0;padding:22px 26px;border:1px dashed rgba(217,164,65,.45);border-radius:var(--osp-radius);}
+.muz-wkrotce > i{font-size:26px;color:var(--muz-zloto);}
+.muz-wkrotce strong{display:block;color:#fff;font-size:17px;margin-bottom:4px;}
+.muz-wkrotce span{color:#aab1b9;font-size:14.5px;line-height:1.6;}
+
+/* przejścia filtrowania */
+.muz-rok-enter-active,.muz-rok-leave-active{transition:opacity .35s, transform .35s;}
+.muz-rok-enter-from,.muz-rok-leave-to{opacity:0;transform:translateY(20px);}
+.muz-karta-move{transition:transform .45s cubic-bezier(.2,.7,.2,1);}
+/* znikające karty od razu wypadają z siatki - reszta przesuwa się (.muz-karta-move), nowe wjeżdżają animacją wejścia */
+.muz-karta-leave-active{display:none;}
+
+/* ---------- Czytelnia ---------- */
+html.muz-zablokowany,html.muz-zablokowany body{overflow:hidden;}
+.muz-czytelnia{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:#0f1114;color:#dfe3e7;}
+.muz-czytelnia-enter-active,.muz-czytelnia-leave-active{transition:opacity .3s, transform .35s cubic-bezier(.2,.7,.2,1);}
+.muz-czytelnia-enter-from,.muz-czytelnia-leave-to{opacity:0;transform:scale(.985);}
+.muz-cz-gora{display:flex;align-items:center;gap:18px;padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.08);background:#15181c;}
+.muz-cz-tytul{flex:1;min-width:0;}
+.muz-cz-tytul span{display:block;color:var(--muz-zloto);font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;}
+.muz-cz-tytul h2{margin:2px 0 0;color:#fff;font-size:20px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.muz-cz-widoki{display:flex;padding:4px;border-radius:10px;background:rgba(255,255,255,.06);}
+.muz-cz-widoki button,.muz-cz-nawigacja button,.muz-cz-pasek button,.muz-skan-narzedzia button,.muz-skan-narzedzia a{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:38px;height:38px;padding:0 12px;border:0;border-radius:8px;
+    background:transparent;color:#c9ced4;font-weight:600;font-size:14px;cursor:pointer;transition:background .2s, color .2s;text-decoration:none;}
+.muz-cz-widoki button:hover,.muz-cz-nawigacja button:hover:not(:disabled),.muz-cz-pasek button:hover,.muz-skan-narzedzia button:hover:not(:disabled),.muz-skan-narzedzia a:hover{background:rgba(255,255,255,.1);color:#fff;}
+.muz-cz-widoki button.aktywny{background:#fff;color:var(--muz-sala);}
+.muz-cz-nawigacja{display:flex;gap:4px;}
+.muz-cz-nawigacja button:disabled,.muz-skan-narzedzia button:disabled{opacity:.3;cursor:default;}
+.muz-zamknij{background:rgba(255,255,255,.08) !important;}
+
+.muz-cz-tresc{flex:1;min-height:0;display:grid;grid-template-columns:1fr;}
+.muz-cz-tresc.muz-widok-obok{grid-template-columns:minmax(0, 1.05fr) minmax(0, 1fr);}
+.muz-cz-skan{position:relative;display:flex;flex-direction:column;min-height:0;background:radial-gradient(circle at 50% 40%, #23272c, #0f1114 75%);}
+.muz-skan{flex:1;min-height:0;display:flex;flex-direction:column;}
+.muz-skan-pole{position:relative;flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:18px;cursor:zoom-in;touch-action:none;}
+.muz-skan-pole.muz-przyblizony{cursor:grab;}
+.muz-skan-pole.muz-przyblizony:active{cursor:grabbing;}
+.muz-skan-pole img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.6);transform-origin:center;transition:transform .18s ease-out;user-select:none;}
+.muz-skan-ladowanie{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--muz-zloto);}
+.muz-skan-narzedzia{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:4px;border-radius:12px;
+    background:rgba(20,23,27,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.4);}
+.muz-cz-strony ~ .muz-skan .muz-skan-narzedzia,.muz-cz-skan:has(.muz-cz-strony) .muz-skan-narzedzia{bottom:112px;}
+.muz-skan-narzedzia span{min-width:48px;text-align:center;font-size:13px;color:#aab1b9;}
+.muz-cz-strony{display:flex;gap:10px;justify-content:center;padding:12px;border-top:1px solid rgba(255,255,255,.06);overflow-x:auto;}
+.muz-cz-strony button{position:relative;flex:0 0 auto;width:58px;padding:0;border:2px solid transparent;border-radius:4px;background:none;cursor:pointer;opacity:.55;transition:opacity .2s, border-color .2s, transform .2s;}
+.muz-cz-strony button img{display:block;width:100%;border-radius:2px;}
+.muz-cz-strony button span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);color:#fff;font-size:10px;font-weight:700;text-align:center;}
+.muz-cz-strony button:hover{opacity:.9;transform:translateY(-2px);}
+.muz-cz-strony button.aktywny{opacity:1;border-color:var(--muz-zloto);}
+.muz-kartka-enter-active,.muz-kartka-leave-active{transition:opacity .25s, transform .3s cubic-bezier(.2,.7,.2,1);}
+.muz-kartka-enter-from{opacity:0;transform:translateX(24px) rotateY(-8deg);}
+.muz-kartka-leave-to{opacity:0;transform:translateX(-24px) rotateY(8deg);}
+
+.muz-cz-tekst{display:flex;flex-direction:column;min-height:0;background:#1a1d21;border-left:1px solid rgba(255,255,255,.06);}
+.muz-cz-pasek{display:flex;align-items:center;gap:6px;padding:10px 18px;border-bottom:1px solid rgba(255,255,255,.06);}
+.muz-odstep{flex:1;}
+.muz-lektor{background:var(--osp-red) !important;color:#fff !important;padding:0 16px !important;}
+.muz-lektor.gra{background:var(--muz-zloto) !important;color:var(--muz-sala) !important;}
+.muz-lektor.gra i{animation:muz-puls 1.2s ease-in-out infinite;}
+@keyframes muz-puls{50%{opacity:.4;}}
+.muz-tempo{display:inline-flex;align-items:center;gap:6px;margin:0 0 0 6px;font-size:13px;font-weight:600;color:#8b939c;}
+.muz-tempo select{height:32px;padding:0 6px;border-radius:6px;border:1px solid rgba(255,255,255,.14);background:#22262b;color:#fff;font-size:13px;}
+.muz-cz-przewijane{flex:1;min-height:0;overflow-y:auto;padding:26px clamp(18px, 3vw, 44px) 60px;scroll-behavior:smooth;}
+.muz-cz-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px;padding:0;list-style:none;font-size:13.5px;color:#8b939c;}
+.muz-cz-meta i{margin-right:6px;color:var(--muz-zloto);}
+.muz-cz-opis{color:#dfe3e7;font-size:16px;line-height:1.7;}
+.muz-ciekawostka{display:flex;gap:12px;margin:16px 0 26px;padding:14px 16px;border-radius:10px;background:rgba(217,164,65,.12);border:1px solid rgba(217,164,65,.3);font-size:15px;line-height:1.6;color:#efe2c6;}
+.muz-ciekawostka i{margin-top:4px;color:var(--muz-zloto);}
+
+/* kartka z transkrypcją */
+.muz-papier{position:relative;padding:clamp(22px, 4vw, 48px);border-radius:4px;color:var(--muz-atrament);background:var(--muz-papier);
+    box-shadow:0 20px 50px rgba(0,0,0,.45), inset 0 0 80px rgba(160,120,60,.18);font-family:Georgia, "Times New Roman", serif;line-height:1.75;}
+.muz-papier::before{content:"";position:absolute;top:0;bottom:0;left:clamp(12px, 2.4vw, 30px);width:1px;background:rgba(211,20,27,.35);}
+.muz-papier p,.muz-papier ol,.muz-papier ul{margin:0 0 1.75em;color:var(--muz-atrament);white-space:pre-line;border-radius:4px;transition:background .3s, box-shadow .3s;}
+.muz-papier ol,.muz-papier ul{padding-left:1.6em;white-space:normal;}
+.muz-papier p,.muz-papier li{color:var(--muz-atrament);font-family:Georgia, "Times New Roman", serif;font-size:1em;line-height:1.75;}
+.muz-papier .muz-podpis{font-style:italic;text-align:right;}
+.muz-papier .muz-czytany{background:rgba(217,164,65,.32);box-shadow:0 0 0 6px rgba(217,164,65,.32);}
+.muz-papier [data-akapit]{cursor:default;}
+.muz-znacznik-strony{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 1.75em;padding:0;border:0;background:none;cursor:pointer;
+    font-family:montserrat, sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(43,42,58,.45);}
+.muz-znacznik-strony::before,.muz-znacznik-strony::after{content:"";flex:1;height:1px;background:rgba(43,42,58,.2);}
+.muz-znacznik-strony:first-child{display:none;}
+.muz-znacznik-strony.aktywny,.muz-znacznik-strony:hover{color:var(--osp-red);}
+.muz-urwany{font-style:italic;color:rgba(43,42,58,.6) !important;}
+.muz-cz-przypis{margin-top:18px;font-size:13px;color:#7d858e;}
+.muz-cz-przypis a{color:var(--muz-zloto);}
+
+@media (max-width: 991px){
+    .muz-wejscie-uklad{grid-template-columns:1fr;gap:30px;}
+    .muz-tylko-duze{display:none !important;}
+    .muz-cz-tresc.muz-widok-obok{grid-template-columns:1fr;}
+    .muz-cz-tresc.muz-widok-obok .muz-cz-skan{display:none !important;}
+    .muz-cz-gora{flex-wrap:wrap;gap:10px;padding:10px 12px;}
+    .muz-cz-tytul{flex-basis:calc(100% - 140px);}
+    .muz-cz-tytul h2{font-size:17px;}
+    .muz-cz-widoki{order:3;flex-basis:100%;}
+    .muz-cz-widoki button{flex:1;}
+    .muz-cz-tekst{border-left:0;}
+}
+@media (max-width: 640px){
+    .muz-pasek-lat .container{gap:10px;}
+    .muz-lata{flex-wrap:nowrap;overflow-x:auto;width:100%;}
+    .muz-szukaj{flex-basis:100%;}
+    .muz-gablota{grid-template-columns:1fr 1fr;gap:18px;}
+    .muz-karta strong{font-size:16px;}
+    .muz-karta-opis{display:none;}
+    .muz-tempo{display:none;}
+}
+@media (prefers-reduced-motion: reduce){
+    .muz-karta,.muz-karta-skan,.muz-karta-skan img,.muz-skan-pole img{animation:none;transition:none;}
+}
